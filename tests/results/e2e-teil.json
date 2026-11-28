@@ -1,17 +1,17 @@
 {
  "base": "http://127.0.0.1:8767/",
- "date": "2026-11-28T17:45:26.004Z",
+ "date": "2026-11-28T17:59:16.095Z",
  "passed": 21,
  "failed": 0,
  "perf": {
-  "loadMs": 177,
-  "readyMs": 220,
-  "lcp": 84,
+  "loadMs": 185,
+  "readyMs": 234,
+  "lcp": 108,
   "cls": 0.003672884554738816,
-  "dcl": 170.90000000037253,
+  "dcl": 179,
   "transfer": 835345,
-  "tipMaxMs": 190,
-  "tipAvgMs": 38
+  "tipMaxMs": 206,
+  "tipAvgMs": 34
  },
  "tests": [
   {
@@ -20,9 +20,9 @@
    "ok": true,
    "checks": 3,
    "notes": [
-    "Ladezeit 177 ms, bereit nach 220 ms, LCP 84 ms, CLS 0.004"
+    "Ladezeit 185 ms, bereit nach 234 ms, LCP 108 ms, CLS 0.004"
    ],
-   "ms": 1038
+   "ms": 1053
   },
   {
    "name": "Hand spielen: Tipp „vorher“ erscheint binnen 2 Sekunden, keine neue Hand ohne „Nächste Hand“",
@@ -30,9 +30,9 @@
    "ok": true,
    "checks": 15,
    "notes": [
-    "66 Tipps, Ø 38 ms, max. 190 ms"
+    "62 Tipps, Ø 34 ms, max. 206 ms"
    ],
-   "ms": 23014
+   "ms": 23071
   },
   {
    "name": "Ungültiger Betrag, Tastatursteuerung, Tipp-Modi „nachher“ und „aus“",
@@ -40,7 +40,7 @@
    "ok": true,
    "checks": 15,
    "notes": [],
-   "ms": 6235
+   "ms": 5898
   },
   {
    "name": "Modus „nachher“: verspätetes Urteil erscheint auch, wenn der Held schon wieder am Zug ist (2.3.2, Befund N-1)",
@@ -48,7 +48,7 @@
    "ok": true,
    "checks": 2,
    "notes": [],
-   "ms": 2719
+   "ms": 3060
   },
   {
    "name": "Live-Anzeige und Gegnerdetails, Dialog mit Esc schließen",
@@ -56,7 +56,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 122
+   "ms": 120
   },
   {
    "name": "Alle Bereiche öffnen; Range-Matrix, Gegnerliste, Fortschritt, Hilfe",
@@ -64,7 +64,7 @@
    "ok": true,
    "checks": 13,
    "notes": [],
-   "ms": 4749
+   "ms": 4751
   },
   {
    "name": "Export und Import der Datenbank, beschädigte Datei wird abgelehnt",
@@ -72,7 +72,7 @@
    "ok": true,
    "checks": 8,
    "notes": [],
-   "ms": 2696
+   "ms": 2719
   },
   {
    "name": "Sicherheit: manipulierte Sicherung mit Skript in Lerndaten wird abgelehnt (keine Ausführung)",
@@ -80,7 +80,7 @@
    "ok": true,
    "checks": 2,
    "notes": [],
-   "ms": 326
+   "ms": 329
   },
   {
    "name": "Handhistorie und Replayer: vor, zurück, damals/später bekannt, Entscheidung erneut treffen",
@@ -88,7 +88,7 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 4901
+   "ms": 4991
   },
   {
    "name": "Training: Kategorie starten, Situation bewerten, Quiz",
@@ -96,7 +96,7 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 1437
+   "ms": 1469
   },
   {
    "name": "Einstellungen: Darstellung, neue Session mit Seed",
@@ -104,7 +104,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 917
+   "ms": 905
   },
   {
    "name": "Neuladen während einer laufenden Hand: exakte Wiederaufnahme",
@@ -112,7 +112,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 2314
+   "ms": 2334
   },
   {
    "name": "Mehrere Tabs: zweiter Tab ist schreibgeschützt",
@@ -120,7 +120,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 644
+   "ms": 638
   },
   {
    "name": "Daten bleiben nach Neustart erhalten",
@@ -128,7 +128,7 @@
    "ok": true,
    "checks": 1,
    "notes": [],
-   "ms": 385
+   "ms": 380
   },
   {
    "name": "Offline: Service Worker installiert, Seite lädt und spielt ohne Netz",
@@ -136,7 +136,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 2549
+   "ms": 2600
   },
   {
    "name": "Browser ohne Sprachfunktion: Meldung, Trainer läuft weiter",
@@ -144,7 +144,7 @@
    "ok": true,
    "checks": 2,
    "notes": [],
-   "ms": 7830
+   "ms": 6132
   },
   {
    "name": "Darstellung auf Smartphone, Tablet und Desktop (kein horizontales Scrollen)",
@@ -152,7 +152,7 @@
    "ok": true,
    "checks": 40,
    "notes": [],
-   "ms": 29671
+   "ms": 28288
   },
   {
    "name": "Barrierefreiheit: Namen für Bedienelemente, Bilder mit Alt, Fokusreihenfolge, Kontrast",
@@ -162,7 +162,7 @@
    "notes": [
     "Kontrast Nebentext 6.48:1, Text 17.07:1"
    ],
-   "ms": 409
+   "ms": 407
   },
   {
    "name": "Portable Einzeldatei (file://): lädt, spielt, Coach per Blob-Worker",
@@ -170,7 +170,7 @@
    "ok": true,
    "checks": 2,
    "notes": [],
-   "ms": 6483
+   "ms": 6477
   },
   {
    "name": "Netzwerk: keine Verbindung zu fremden Adressen (alle Seiten, alle Tests)",

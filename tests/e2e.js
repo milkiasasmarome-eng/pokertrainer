@@ -344,6 +344,7 @@ async function playHand(page, policy) {
     await seedHeroFirst(page); await page.click('#bNext'); const st = await waitTurnOrNext(page);   /* 2.3.2: fester Seed statt Wiederholung */
     ok(st.my, 'Held am Zug');
     const before = await page.evaluate(() => ({ no: window.PTUI.S.hand.no, acts: window.PTUI.S.hand.actions.length, cards: window.PT.cardsStr(window.PTUI.S.hand.p[0].cards) }));
+    await page.evaluate(() => window.PTUI.flushWrites(3000));   /* 2.3.2: wie der Neuladen-Knopf erst ausstehende Schreibvorgänge abwarten (im CI lud der Test sonst vor dem Speichern des Handstarts neu) */
     await page.reload(); await page.waitForFunction(() => window.PTUI && window.PTUI.S.ready);
     await page.waitForTimeout(500);
     const after = await page.evaluate(() => window.PTUI.S.hand ? ({ no: window.PTUI.S.hand.no, acts: window.PTUI.S.hand.actions.length, cards: window.PT.cardsStr(window.PTUI.S.hand.p[0].cards) }) : null);

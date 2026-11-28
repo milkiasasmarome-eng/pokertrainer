@@ -39,6 +39,10 @@ und behoben, statt sie durch Wiederholen zu überdecken:
   Korrektur, viermal wiederholt). Korrektur: eine Zeile in `app.js`, das Urteil wird angezeigt (als „Urteil zur vorigen Entscheidung“), aber nicht
   gesprochen – gesprochen wird weiter nur der jüngste Tipp. Bestand schon in 2.3.1.
 - Der Test für Modus „nachher“ stellt den Modus jetzt auch im Fehlerfall zurück; vorher erzeugte ein Fehler fünf Folgefehler.
+- Im CI waren die Läufe zu `c593225` und `62f2709` rot (PWA-Update-Test, s. o., und „Neuladen während einer laufenden Hand“: Neuladen, bevor der
+  Handstart gespeichert war – durch den festen Seed lag der Handstart unmittelbar vor dem Neuladen). Der Test wartet jetzt auf ausstehende
+  Schreibvorgänge wie der Neuladen-Knopf der App. Restrisiko im Produkt: Lädt man in den wenigen Millisekunden nach einer Aktion neu, bevor der
+  Browser gespeichert hat, wird die Hand nicht fortgesetzt (Browsergrenze, unverändert seit 2.0).
 Übrige Browsertests suchen über 6–12 Hände eine Lage (IP-9), Restrisiko gering.
 
 ## 3. Strategische Prüfung (Aufgaben B, D, finale Nachweise)
