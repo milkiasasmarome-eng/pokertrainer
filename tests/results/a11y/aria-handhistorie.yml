@@ -19,6 +19,7 @@
 - button "Export JSON"
 - button "Export Text"
 - button "Export Benchmark"
+- button "Export Ereignisse (PAI)"
 - paragraph: 2 Hände
 - table:
   - rowgroup:
@@ -31,55 +32,55 @@
       - columnheader "Ergebnis"
       - columnheader "Bewertung"
   - rowgroup:
-    - 'row "Hand #2 vom 27.11.26, 10:59 öffnen #2 HJ Neun Kreuz Neun Pik Ass Kreuz Vier Kreuz Bube Karo König Pik Vier Karo +1,50 Ungenau (vertretbar)"':
-      - 'cell "Hand #2 vom 27.11.26, 10:59 öffnen"':
-        - 'button "Hand #2 vom 27.11.26, 10:59 öffnen"': 27.11.26, 10:59
+    - 'row "Hand #2 vom 28.11.26, 18:14 öffnen #2 HJ Zehn Karo Acht Kreuz Dame Pik Sieben Kreuz Ass Kreuz Ass Herz Sechs Herz −5,50 Schwerer Fehler (Fehler)"':
+      - 'cell "Hand #2 vom 28.11.26, 18:14 öffnen"':
+        - 'button "Hand #2 vom 28.11.26, 18:14 öffnen"': 28.11.26, 18:14
       - cell "#2"
       - cell "HJ"
-      - cell "Neun Kreuz Neun Pik":
-        - img "Neun Kreuz"
-        - img "Neun Pik"
-      - cell "Ass Kreuz Vier Kreuz Bube Karo König Pik Vier Karo":
+      - cell "Zehn Karo Acht Kreuz":
+        - img "Zehn Karo"
+        - img "Acht Kreuz"
+      - cell "Dame Pik Sieben Kreuz Ass Kreuz Ass Herz Sechs Herz":
+        - img "Dame Pik"
+        - img "Sieben Kreuz"
         - img "Ass Kreuz"
-        - img "Vier Kreuz"
-        - img "Bube Karo"
-        - img "König Pik"
-        - img "Vier Karo"
-      - cell "+1,50"
-      - cell "Ungenau (vertretbar)"
-    - 'row "Hand #1 vom 27.11.26, 10:59 öffnen #1 CO Zehn Kreuz Sieben Karo Sechs Karo Ass Herz Zehn Pik König Pik Acht Karo −14,00 Fehler"':
-      - 'cell "Hand #1 vom 27.11.26, 10:59 öffnen"':
-        - 'button "Hand #1 vom 27.11.26, 10:59 öffnen"': 27.11.26, 10:59
+        - img "Ass Herz"
+        - img "Sechs Herz"
+      - cell "−5,50"
+      - cell "Schwerer Fehler (Fehler)"
+    - 'row "Hand #1 vom 28.11.26, 18:14 öffnen #1 CO Ass Karo Sechs Herz Zwei Pik Zwei Kreuz Sechs Pik König Pik Dame Herz −7,00 Fehler"':
+      - 'cell "Hand #1 vom 28.11.26, 18:14 öffnen"':
+        - 'button "Hand #1 vom 28.11.26, 18:14 öffnen"': 28.11.26, 18:14
       - cell "#1"
       - cell "CO"
-      - cell "Zehn Kreuz Sieben Karo":
-        - img "Zehn Kreuz"
-        - img "Sieben Karo"
-      - cell "Sechs Karo Ass Herz Zehn Pik König Pik Acht Karo":
-        - img "Sechs Karo"
-        - img "Ass Herz"
-        - img "Zehn Pik"
+      - cell "Ass Karo Sechs Herz":
+        - img "Ass Karo"
+        - img "Sechs Herz"
+      - cell "Zwei Pik Zwei Kreuz Sechs Pik König Pik Dame Herz":
+        - img "Zwei Pik"
+        - img "Zwei Kreuz"
+        - img "Sechs Pik"
         - img "König Pik"
-        - img "Acht Karo"
-      - cell "−14,00"
+        - img "Dame Herz"
+      - cell "−7,00"
       - cell "Fehler"
-- 'heading "Replayer – Hand #2 (27.11.26, 10:59)" [level=2]'
-- text: Pot 1,50 Du HJ 86,00
-- img "Neun Kreuz"
-- img "Neun Pik"
-- text: Ivo CO 100,00
+- 'heading "Replayer – Hand #2 (28.11.26, 18:14)" [level=2]'
+- text: Pot 1,50 Du HJ 93,00
+- img "Zehn Karo"
+- img "Acht Kreuz"
+- text: Clea CO 111,00
 - img "verdeckte Karte"
 - img "verdeckte Karte"
-- text: Frieda BTN 99,50
+- text: Jasper BTN 99,50
 - img "verdeckte Karte"
 - img "verdeckte Karte"
-- text: D Lina SB 98,50
+- text: D Lotte SB 98,50
 - img "verdeckte Karte"
 - img "verdeckte Karte"
-- text: 0,50 Ines BB 114,50
+- text: 0,50 Berta BB 99,00
 - img "verdeckte Karte"
 - img "verdeckte Karte"
-- text: 1,00 Finn UTG 100,00
+- text: 1,00 Tilda UTG 97,50
 - img "verdeckte Karte"
 - img "verdeckte Karte"
 - button "Zum Anfang": ⏮
@@ -88,11 +89,11 @@
 - button "Pause": ⏸
 - button "Schritt vor": ▶
 - button "Zum Ende": ⏭
-- status: "Schritt 1 von 13: Blinds"
+- status: "Schritt 1 von 14: Blinds"
 - button "Später bekannte Infos einblenden"
 - heading "Damals bekannt" [level=3]
 - paragraph: Deine Karten, Board bis hier, alle Aktionen bis hier.
-- paragraph: "Nächste Aktion: Finn"
+- paragraph: "Nächste Aktion: Tilda"
 - heading "Später bekannt" [level=3]
 - paragraph: Ausgeblendet, damit du die Entscheidung ohne Kenntnis des Ausgangs prüfen kannst.
 - group: Handverlauf als Text

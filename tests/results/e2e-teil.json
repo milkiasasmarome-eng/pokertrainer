@@ -1,0 +1,75 @@
+{
+ "base": "http://127.0.0.1:8767/",
+ "date": "2026-11-28T18:09:38.976Z",
+ "passed": 8,
+ "failed": 0,
+ "perf": {},
+ "tests": [
+  {
+   "name": "Prüfung C10: Handende liest nicht alle gespeicherten Hände (kein getAll), Obergrenze 3.000 bleibt, älteste werden entfernt",
+   "part": "cd",
+   "ok": true,
+   "checks": 2,
+   "notes": [
+    "Hand mit 3.006 gespeicherten Händen in 508 ms"
+   ],
+   "ms": 2525
+  },
+  {
+   "name": "Prüfung C12: beschädigte lokale Einträge – Rohsicherung vor dem ersten Überschreiben (Start, einmal je Befund) und vor dem Import",
+   "part": "cd",
+   "ok": true,
+   "checks": 5,
+   "notes": [],
+   "ms": 9633
+  },
+  {
+   "name": "Prüfung C15: ohne Web Locks – neuer Tab gibt das Schreiben ab, wenn der beschäftigte schreibende Tab verspätet antwortet",
+   "part": "cd",
+   "ok": true,
+   "checks": 2,
+   "notes": [],
+   "ms": 3532
+  },
+  {
+   "name": "Prüfung C16: Neu geladener schreibender Tab (Update) übernimmt die Sperre vom wartenden Tab; alter Programmstand startet keinen neuen Worker",
+   "part": "cd",
+   "ok": true,
+   "checks": 5,
+   "notes": [],
+   "ms": 1931
+  },
+  {
+   "name": "Prüfung D (t1/t1b): Fokus bleibt beim Neuzeichnen erhalten – Gegnerplatz, Hinweisleiste, eigene Aktion, Replayer, Gegnerliste",
+   "part": "cd",
+   "ok": true,
+   "checks": 6,
+   "notes": [],
+   "ms": 7666
+  },
+  {
+   "name": "Prüfung D (t6, t10, t2, t5): Quiz-Fokus und -Ansage, Sprunglink, Kürzel auf Knöpfen, einmalige Zug-Ansage, Statusmeldungen, Handverlauf per Tastatur, noscript",
+   "part": "cd",
+   "ok": true,
+   "checks": 12,
+   "notes": [],
+   "ms": 3804
+  },
+  {
+   "name": "Prüfung D (t4/t7): Tisch ohne Überdeckungen (eigene Karten, Pot, Board, Einsätze, Marker) bei 320–1366 px; Werte am Platz mit Textabständen nicht abgeschnitten",
+   "part": "cd",
+   "ok": true,
+   "checks": 1,
+   "notes": [],
+   "ms": 3848
+  },
+  {
+   "name": "Prüfung C3: Rohsicherung ohne lesbare IndexedDB gilt als unvollständig – Zurücksetzen nur nach ausdrücklicher Bestätigung; Fokus nach „Weiter warten“ (D t12)",
+   "part": "cd",
+   "ok": true,
+   "checks": 6,
+   "notes": [],
+   "ms": 3575
+  }
+ ]
+}

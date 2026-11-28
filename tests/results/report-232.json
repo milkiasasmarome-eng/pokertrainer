@@ -1,0 +1,96 @@
+{
+ "date": "2026-11-28T16:49:46.294Z",
+ "method": "all-in-bereinigt, gepaart nach Seed, Block-Bootstrap 500 Hände; Nichtunterlegenheit: konservativeres Verfahren (geschichtet/zweistufig), einseitig; Holm über F1, F3",
+ "results": [
+  {
+   "id": "F1",
+   "title": "F1: Coach 2.3.2 gegen 2.1.0, F25",
+   "seedsPlanned": 40,
+   "seeds": 40,
+   "hands": 100000,
+   "blocks": 200,
+   "diff": -0.68,
+   "lo": -3.07,
+   "hi": 1.7,
+   "verdict": "nicht belegt",
+   "invalid": 0,
+   "ni": {
+    "delta": 5,
+    "lo": -4.09,
+    "loStrat": -3.16,
+    "loHier": -4.09,
+    "p": 0.0065,
+    "holmLevel": 0.0125,
+    "verdict": "nicht unterlegen (Holm)"
+   },
+   "criterion": "nicht unterlegen, δ = 5"
+  },
+  {
+   "id": "F3",
+   "title": "F3: gleichgewichtsnah 2.3.2 gegen 2.0.1, F25",
+   "seedsPlanned": 24,
+   "seeds": 24,
+   "hands": 60000,
+   "blocks": 120,
+   "diff": 1.28,
+   "lo": -5.27,
+   "hi": 8.11,
+   "verdict": "nicht belegt",
+   "invalid": 0,
+   "ni": {
+    "delta": 8,
+    "lo": -7.46,
+    "loStrat": -5.3,
+    "loHier": -7.46,
+    "p": 0.0194,
+    "holmLevel": 0.025,
+    "verdict": "nicht unterlegen (Holm)"
+   },
+   "criterion": "nicht unterlegen, δ = 8"
+  },
+  {
+   "id": "F2",
+   "title": "F2: Coach 2.3.2 gegen 2.2.0, F25 (beschreibend)",
+   "seedsPlanned": 6,
+   "seeds": 6,
+   "hands": 15000,
+   "blocks": 30,
+   "diff": 13.63,
+   "lo": 1.71,
+   "hi": 25.67,
+   "verdict": "belegt besser",
+   "invalid": 0,
+   "criterion": "beschreibend"
+  },
+  {
+   "id": "E1",
+   "title": "E1: Coach 2.3.2 gegen 2.3.1, Gegner-KI",
+   "seedsPlanned": 20,
+   "seeds": 20,
+   "hands": 50000,
+   "blocks": 100,
+   "diff": -0.07,
+   "lo": -1.43,
+   "hi": 1.31,
+   "verdict": "nicht belegt",
+   "invalid": 0,
+   "criterion": "untere Grenze > −5",
+   "regression": "keine wesentliche Regression"
+  },
+  {
+   "id": "G1",
+   "title": "G1: gleichgewichtsnah 2.3.2 gegen 2.3.1, Gegner-KI",
+   "seedsPlanned": 20,
+   "seeds": 20,
+   "hands": 50000,
+   "blocks": 100,
+   "diff": 0.33,
+   "lo": -0.73,
+   "hi": 1.33,
+   "verdict": "nicht belegt",
+   "invalid": 0,
+   "criterion": "untere Grenze > −5",
+   "regression": "keine wesentliche Regression"
+  }
+ ]
+}

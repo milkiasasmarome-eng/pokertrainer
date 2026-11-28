@@ -4,7 +4,7 @@
    Werkzeuge: npm --prefix tests ci (Playwright, axe-core). Browser: CHROME=Pfad, CHROME= (leer) für das Chromium von Playwright.
    Teile: diese Datei (Grundfunktionen), tests/e2e/robust.js (Start, Sicherheit, Daten), tests/e2e/a11y.js (Barrierefreiheit),
    tests/e2e/pruefung-cd.js (Regressionen der Prüfung 2.1, Prüfer C und D).
-   Ergebnis: tests/results/e2e.json, Screenshots in tests/results/screens/, Barrierefreiheit in tests/results/a11y/ */
+   Ergebnis: tests/results/e2e.json (Teilläufe mit --nur: e2e-teil.json), Screenshots in tests/results/screens/, Barrierefreiheit in tests/results/a11y/ */
 'use strict';
 const path = require('path'), fs = require('fs'), http = require('http');
 const LOCAL_PW = path.join(__dirname, 'node_modules', 'playwright');
@@ -34,6 +34,13 @@ async function waitTurnOrNext(page, ms) {
     await page.waitForTimeout(80);
   }
   return { my: false, next: false };
+}
+/* 2.3.2 (deterministische Ausgangslage): neue Session mit festem Seed, bei dem der Held in Hand 1 UTG sitzt und als Erster handelt –
+   unabhängig von Gegnerverhalten und gespeicherten Daten. Der Seed ist im Node-Test „Browsertest-Seed“ (tests/unit/pruefung-25.js) geprüft. */
+const HERO_FIRST_SEED = 2;
+async function seedHeroFirst(page) {
+  await page.evaluate(seed => { const S = window.PTUI.S; S.settings.seed = seed; S.table = window.PT.session.newTable(window.PT.session.defaultConfig(), S.db, seed); S.hand = null; S.training = null; return window.PTUI.persist([]); }, HERO_FIRST_SEED);
+  await page.evaluate(() => { location.hash = '#tisch'; }); await page.waitForTimeout(200);
 }
 async function playHand(page, policy) {
   const nextBtn = page.locator('#bNext');
@@ -97,7 +104,7 @@ async function playHand(page, policy) {
     Object.assign(perf, p);
     ok(perf.lcp < 2500, 'LCP ' + perf.lcp); ok(perf.cls < 0.1, 'CLS ' + perf.cls);
     note('Ladezeit ' + perf.loadMs + ' ms, bereit nach ' + perf.readyMs + ' ms, LCP ' + Math.round(perf.lcp) + ' ms, CLS ' + perf.cls.toFixed(3));
-    ok(await page.title() === "PokerTrainer 2.1 – No-Limit Hold'em Trainer mit Coach", 'Titel');
+    ok(await page.title() === 'PokerTrainer ' + require('../tools/check-version.js').check().version.split('.').slice(0, 2).join('.') + " – No-Limit Hold'em Trainer mit Coach", 'Titel');
   });
 
   await test('Hand spielen: Tipp „vorher“ erscheint binnen 2 Sekunden, keine neue Hand ohne „Nächste Hand“', async () => {
@@ -142,6 +149,7 @@ async function playHand(page, policy) {
       }
     }
     ok(raised, 'Raise-Situation gefunden');
+    try {   /* 2.3.2: Modus auch im Fehlerfall zurückstellen (sonst Folgefehler in späteren Tests) */
     await page.click('#modes button[data-mode="nachher"]');
     await waitTurnOrNext(page);
     let graded = false;
@@ -150,15 +158,53 @@ async function playHand(page, policy) {
       for (let i = 0; i < 40; i++) {
         const st = await waitTurnOrNext(page); if (st.next) break;
         ok(!/badge c-/.test(await page.innerHTML('#tipBox')) || graded, 'im Modus „nachher“ kein Tipp vor der Aktion');
+        if (graded) ok(/Urteil zur vorigen Entscheidung/.test(await page.innerHTML('#tipBox')), 'E23-12: stehendes Urteil beim eigenen Zug als vorige Entscheidung gekennzeichnet');
         await page.click('#bCall');
-        await page.waitForFunction(() => /class="grade /.test(document.getElementById('tipBox').innerHTML), null, { timeout: 5000 }); graded = true;
+        try { await page.waitForFunction(() => /class="grade /.test(document.getElementById('tipBox').innerHTML), null, { timeout: 5000 }); }
+        catch (e) { const d = await page.evaluate(() => { const S = window.PTUI.S; return { tip: document.getElementById('tipBox').innerHTML.slice(0, 300), mode: S.settings.tipMode, done: !!(S.hand && S.hand.done), verdict: !!S.verdict, pending: (S.pendingGrades || []).length, cur: !!S.cur, analysis: !!S.analysis, msg: (document.getElementById('msg') || {}).textContent }; });
+          throw new Error('kein Urteil nach 5 s: ' + JSON.stringify(d)); }
+        graded = true;
       }
     }
     ok(graded, 'Urteil nach der Aktion');
+    } finally { await page.click('#modes button[data-mode="vorher"]'); }
     await page.click('#modes button[data-mode="aus"]');
     ok(/Tipps sind aus/.test(await page.textContent('#tipBox')), 'Modus aus');
     await page.click('#modes button[data-mode="vorher"]');
     await playHand(page);
+  });
+
+  await test('Modus „nachher“: verspätetes Urteil erscheint auch, wenn der Held schon wieder am Zug ist (2.3.2, Befund N-1)', async () => {
+    /* Reproduktion: Analyse künstlich um 1,5 s verzögert, Gegner sehr schnell → das Urteil zur vorigen Entscheidung trifft erst ein, wenn der Held
+       erneut am Zug ist. Vor der Korrektur blieb „Das Urteil erscheint, nachdem du gehandelt hast“ stehen, obwohl das Urteil vorlag. */
+    const old = await page.evaluate(() => { const P = window.PTUI, o = { mode: P.S.settings.tipMode, speed: P.S.settings.speed }; P.__run = P.Analyzer.run;
+      P.Analyzer.run = function () { return P.__run.apply(P.Analyzer, arguments).then(x => new Promise(r => setTimeout(() => r(x), 1500))); }; P.setSetting('speed', 'sehrschnell'); return o; });
+    try {
+      await page.click('#modes button[data-mode="nachher"]');
+      let found = false;
+      for (let h = 0; h < 12 && !found; h++) {
+        if (await page.locator('#bNext').isEnabled()) await page.click('#bNext');
+        for (let i = 0; i < 40 && !found; i++) {
+          const st = await waitTurnOrNext(page); if (st.next) break;
+          const id = await page.evaluate(() => window.PTUI.S.cur && window.PTUI.S.cur.id);
+          await page.click('#bCall');
+          const s2 = await waitTurnOrNext(page);
+          if (!s2.my) continue;
+          const late = await page.evaluate(id => { const S = window.PTUI.S; return S.cur && S.cur.id !== id && !(S.verdict && S.verdict.decision === id); }, id);
+          if (!late) continue;
+          found = true;
+          let shown = true;
+          try { await page.waitForFunction(id => { const S = window.PTUI.S, t = document.getElementById('tipBox').innerHTML; return S.verdict && S.verdict.decision === id && /class="grade /.test(t) && /Urteil zur vorigen Entscheidung/.test(t); }, id, { timeout: 8000 }); }
+          catch (e) { shown = false; }
+          ok(shown, 'verspätetes Urteil sichtbar und als vorige Entscheidung gekennzeichnet');
+        }
+      }
+      ok(found, 'Lage „Urteil trifft nach erneutem Zug ein“ erzeugt');
+    } finally {
+      await page.evaluate(o => { const P = window.PTUI; P.Analyzer.run = P.__run; delete P.__run; P.setSetting('speed', o.speed); }, old);
+      await page.click('#modes button[data-mode="' + old.mode + '"]');
+      await playHand(page);
+    }
   });
 
   await test('Live-Anzeige und Gegnerdetails, Dialog mit Esc schließen', async () => {
@@ -295,9 +341,10 @@ async function playHand(page, policy) {
 
   await test('Neuladen während einer laufenden Hand: exakte Wiederaufnahme', async () => {
     await page.evaluate(() => { location.hash = '#tisch'; }); await page.waitForTimeout(300);
-    await page.click('#bNext'); const st = await waitTurnOrNext(page);
+    await seedHeroFirst(page); await page.click('#bNext'); const st = await waitTurnOrNext(page);   /* 2.3.2: fester Seed statt Wiederholung */
     ok(st.my, 'Held am Zug');
     const before = await page.evaluate(() => ({ no: window.PTUI.S.hand.no, acts: window.PTUI.S.hand.actions.length, cards: window.PT.cardsStr(window.PTUI.S.hand.p[0].cards) }));
+    await page.evaluate(() => window.PTUI.flushWrites(3000));   /* 2.3.2: wie der Neuladen-Knopf erst ausstehende Schreibvorgänge abwarten (im CI lud der Test sonst vor dem Speichern des Handstarts neu) */
     await page.reload(); await page.waitForFunction(() => window.PTUI && window.PTUI.S.ready);
     await page.waitForTimeout(500);
     const after = await page.evaluate(() => window.PTUI.S.hand ? ({ no: window.PTUI.S.hand.no, acts: window.PTUI.S.hand.actions.length, cards: window.PT.cardsStr(window.PTUI.S.hand.p[0].cards) }) : null);
@@ -385,11 +432,11 @@ async function playHand(page, policy) {
   });
 
   await test('Portable Einzeldatei (file://): lädt, spielt, Coach per Blob-Worker', async () => {
-    const file = 'file://' + path.join(__dirname, '..', 'dist', 'PokerTrainer_2.1.html');
+    const file = 'file://' + path.join(__dirname, '..', 'dist', 'PokerTrainer_' + require('../tools/check-version.js').check().version.split('.').slice(0, 2).join('.') + '.html');
     const c = await browser.newContext(), p = await c.newPage(); watch(p, 'einzeldatei');
     await p.goto(file + '#tisch'); await p.waitForFunction(() => window.PTUI && window.PTUI.S.ready, null, { timeout: 15000 });
-    await p.click('#bNext');
     let tip = false;
+    await seedHeroFirst(p); await p.click('#bNext');   /* 2.3.2: fester Seed, Held handelt in Hand 1 als Erster */
     for (let i = 0; i < 30; i++) {
       const st = await waitTurnOrNext(p); if (st.next) break;
       await p.waitForFunction(() => /badge c-/.test(document.getElementById('tipBox').innerHTML), null, { timeout: 5000 }); tip = true;
@@ -401,7 +448,7 @@ async function playHand(page, policy) {
     await c.close();
   });
 
-  const H = { browser, BASE, OUT, SHOTS, test, ok, note, watch, watchNet, waitTurnOrNext, playHand, UPDATE_BASE,
+  const H = { browser, BASE, OUT, SHOTS, test, ok, note, watch, watchNet, waitTurnOrNext, playHand, seedHeroFirst, UPDATE_BASE,
     resetUpdateSite: copySite,
     bumpUpdateSite: () => { const f = path.join(UPD_DIR, 'sw.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(CACHE = 'pokertrainer-' \+ VERSION \+ '-[0-9a-f]+)'/, "$1-neu'") + '/* Update ' + Date.now() + ' */\n'); } };
   PART = 'robust'; await require('./e2e/robust.js')(H);
@@ -419,7 +466,7 @@ async function playHand(page, policy) {
 
   await browser.close(); updServer.close(); fs.rmSync(UPD_DIR, { recursive: true, force: true });
   const out = { base: BASE, date: new Date().toISOString(), passed: results.filter(r => r.ok).length, failed: results.filter(r => !r.ok).length, perf, tests: results };
-  fs.writeFileSync(path.join(OUT, /127\.0\.0\.1|localhost/.test(BASE) ? 'e2e.json' : 'e2e-live.json'), JSON.stringify(out, null, 1));
+  fs.writeFileSync(path.join(OUT, /127\.0\.0\.1|localhost/.test(BASE) ? (ONLY ? 'e2e-teil.json' : 'e2e.json') : (ONLY ? 'e2e-live-teil.json' : 'e2e-live.json')), JSON.stringify(out, null, 1));
   console.log('\n' + out.passed + ' bestanden, ' + out.failed + ' fehlgeschlagen · ' + JSON.stringify(perf));
   process.exit(out.failed ? 1 : 0);
 })();
