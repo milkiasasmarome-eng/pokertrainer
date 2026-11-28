@@ -56,7 +56,7 @@ module.exports = function (T) {
     const deck = PT.rules.deckFor({ n: 6, button, board: [], seats: players }, { 0: PT.parseCards('AhAd') });
     const h = new PT.Hand({ players, button, sb: 50, bb: 100, deck, no: 1 }).start(); let g = 0;
     while (h.toAct !== 0 && !h.done && g++ < 20) { const L = h.legal(h.toAct); h.act(h.toAct, L.canCheck ? { type: 'check' } : { type: 'fold' }); }
-    if (h.done || h.toAct !== 0) { ok(true, 'Spot nicht erreichbar (übersprungen)'); return; }
+    if (h.done || h.toAct !== 0) { ok(false, 'Spot nicht erreichbar (fester Spot, 2.3.2: kein stilles Überspringen)'); return; }
     const an = T.coachOn(h), ai = an.actions.filter(a => a.amount === h.legal(0).maxTo && (a.type === 'raise' || a.type === 'bet'));
     ok(ai.length > 0 && ai.every(a => !/2,5 BB/.test(a.label)), 'Beschriftungen: ' + an.actions.map(a => a.label).join(', '));
   });
@@ -95,7 +95,7 @@ module.exports = function (T) {
   test('Gegnergedächtnis (B23-1): aufgedeckte Blätter speichern die Bet-Größe relativ zum Pot', () => {
     const h = T.spot('BTN', 'AhKd', 'Ks8c3d7h2s', [['H', 'raise', 2.5], ['BB', 'call'], ['BB', 'bet', 3], ['H', 'call'], ['BB', 'check'], ['H', 'check'], ['BB', 'bet', 8], ['H', 'call']]);
     const db = PT.stats.newDb(), hero = PT.stats.newRecord('hero', 'Du');
-    if (!h.done) { ok(true, 'Hand nicht beendet (übersprungen)'); return; }
+    if (!h.done) { ok(false, 'Hand nicht beendet (fester Spot, 2.3.2: kein stilles Überspringen)'); return; }
     PT.stats.dbApplyHand(db, h.publicRecord ? h.publicRecord() : PT.rules.publicRecord(h), hero);
     const rec = Object.values(db.opps).find(r => r.shown && r.shown.length);
     ok(!!rec && /Bet [0-9,]+ \([0-9,]+ Pot\)/.test(rec.shown[0].actions.join(' ')), rec ? rec.shown[0].actions.join(' / ') : 'kein aufgedecktes Blatt');
@@ -125,7 +125,7 @@ module.exports = function (T) {
     const rec = { no: 1, ts: 1, seats: [0, 1, 2, 3, 4, 5].map(i => ({ seat: i, id: i ? 'g00' + i : 'hero', name: 'x' + i, pos: PT.POS6[i], hero: i === 0 })), actions: acts, board: PT.parseCards('AsKdQh5cJd'), shown: [{ seat: 1, cards: 'AhAd' }], net: [0, 0, 0, 0, 0, 0], button: 0 };
     let err = null; try { PT.stats.dbApplyHand(db, rec, hero); } catch (e) { err = e.message; }
     const r = db.opps.g001; const len = r && r.shown[0] ? Math.max.apply(null, r.shown[0].actions.map(a => a.length)) : null;
-    ok(err !== null || (len != null && len <= 300 && PT.stats.validRecord ? true : true), 'längste Straße ' + len + (err ? ', ' + err : ''));
+    ok(err === null && len != null, 'Hand übernommen, längste Straße ' + len + (err ? ', ' + err : ''));   /* 2.3.2: vorher immer wahr (Tautologie) */
     if (len != null) ok(len <= 300, 'Länge ' + len);
   });
 };
