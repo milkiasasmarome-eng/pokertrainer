@@ -10,7 +10,7 @@ Details: `docs/TESTBERICHT_2.3.2.md` (Zahlen), `docs/ABNAHMEKRITERIEN_2.3.2.md` 
 | Finale Version | **2.3.2** (Release-Kandidat, nicht veröffentlicht), Datenformat 3 unverändert |
 | Branch | `entwicklung-2.3` (PR #3 nur für das CI, nicht gemergt) |
 | Commit | Code-Stand `3be1def` (getestet), Engine eingefroren `6f4b42b`; danach Hilfetext und Doku. Letzter Commit: siehe `git log` auf `entwicklung-2.3` |
-| CI-Status | siehe Abschnitt D (CI auf PR #3). Zwei frühere Läufe dieser Runde (`c593225`, `62f2709`) waren rot (Testfehler, behoben, Testbericht §2). Veröffentlichung läuft nur von `main` und wurde in allen Läufen übersprungen |
+| CI-Status | **grün** zu `597c578` (letzter Code-/Teststand; danach nur dieser Bericht). Drei frühere Läufe dieser Runde (`c593225`, `62f2709`, `d27c11e`) waren rot (Testfehler, behoben, Testbericht §2). Veröffentlichung läuft nur von `main` und wurde in allen Läufen übersprungen |
 | Öffentliche Seite | unverändert **2.1.0** (`main` = `sicherung-2.1.0`, `gh-pages` unverändert) |
 | Sicherung | Zweig `Sicherung_PokerTrainer_2026-11-28_RC_2.3.1` (= `a3d5a16`), `archiv/PokerTrainer_2.3.1.html`; Referenzen `sicherung-2.0.1/2.1.0/2.2.0` unverändert |
 | Wiederherstellungsweg | Entwicklungsstand: `git checkout Sicherung_PokerTrainer_2026-11-28_RC_2.3.1` (geprüft: frischer Klon, check-build OK, 140/140). Nach einem Go-live: Merge mit `git revert` zurücknehmen → CI veröffentlicht 2.1.0 |
@@ -63,7 +63,7 @@ messbare Änderung der Spielstärke, wie erwartet. **Auswirkungen auf andere Fun
 | PAI-eigener Kompatibilitätstest | **bestanden** 18 + 1 beschreibend, 0 Fehler, je Stand |
 | Langläufer Teil `coach` (Budget, Laufzeit) | **bestanden** (≤ 5.000 Simulationen, ≤ 486 ms) |
 | Strategievergleiche F1, F3, E1, G1 | **bestanden**; F2, K beschreibend |
-| CI auf PR #3 | siehe Abschlussmeldung der Sitzung (Lauf zum letzten Commit) |
+| CI auf PR #3 | **bestanden** zu `597c578` (Lauf 22: Schnelltests, volle Suite, Browser-, Gedächtnistests; Veröffentlichung übersprungen). Rot waren die Läufe zu `c593225`, `62f2709`, `d27c11e` (drei Testfehler, behoben) |
 | Langläufer 1 Mio. Hände, 7-Karten-Enumeration, evalref, mccov | **nicht durchgeführt** (begründet: betroffener Code unverändert seit 2.3.0, Ergebnisse 2.3.0 gelten) |
 | Unabhängige KI-Prüfung | **nicht durchgeführt** (Verbrauchsschutz); interne Prüfung, gekennzeichnet nicht unabhängig; externer Prüfprompt liegt bereit |
 | Screenreader, deutsche Systemstimme, echtes Smartphone, Lernwirkung | **technisch nicht durchführbar** in dieser Umgebung → FAT Teil B |
