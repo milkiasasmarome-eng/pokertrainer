@@ -157,6 +157,7 @@ async function playHand(page, policy) {
       for (let i = 0; i < 40; i++) {
         const st = await waitTurnOrNext(page); if (st.next) break;
         ok(!/badge c-/.test(await page.innerHTML('#tipBox')) || graded, 'im Modus „nachher“ kein Tipp vor der Aktion');
+        if (graded) ok(/Urteil zur vorigen Entscheidung/.test(await page.innerHTML('#tipBox')), 'E23-12: stehendes Urteil beim eigenen Zug als vorige Entscheidung gekennzeichnet');
         await page.click('#bCall');
         await page.waitForFunction(() => /class="grade /.test(document.getElementById('tipBox').innerHTML), null, { timeout: 5000 }); graded = true;
       }

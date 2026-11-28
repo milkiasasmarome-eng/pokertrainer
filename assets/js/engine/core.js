@@ -3,7 +3,7 @@
 (function (G) {
 'use strict';
 var PT = G.PT || (G.PT = {});
-PT.VERSION = '2.3.1';
+PT.VERSION = '2.3.2';
 PT.BUILD = '2026-11-28';
 
 // ---------- Hilfen ----------

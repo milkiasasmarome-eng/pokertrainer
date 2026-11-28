@@ -257,11 +257,19 @@ function prepare(input, v, L0, budget, rng, deadlineAll) {
   }
   var seats = Object.keys(out), share = Math.floor(Math.min(budget.left, 2000 * (budget.scale || 1)) / Math.max(1, seats.length));
   seats.forEach(function (k) {
-    var o = out[k], u = new Float64Array(NC);
-    for (var i = 0; i < NC; i++) { var a = o.ex.w[i], b = o.gto.w[i], c = o.defW ? o.defW[i] : 0; if (a > 0 || b > 0 || c > 0) u[i] = 1; }
-    var tg = String(input.seed != null ? input.seed : 'coach') + '|ce|' + R.hash(u), rc = PT.makeRng(tg); rc.tag = tg;
-    var ce = X.comboEquities(v.cards, v.board, u, { budget: budget, rng: rc, exactMax: L0.exactMax, maxIter: share, deadline: deadlineAll });
+    var o = out[k], ug = new Float64Array(NC), ux = new Float64Array(NC), nx = 0;
+    /* 2.3.2 (Prüfbefund B23-9): Die Equity je Kombination der gleichgewichtsnahen Range (und der Verteidigungsrange) wird für sich mit eigenem
+       Zufallsstrom berechnet; danach nur die zusätzlichen Kombinationen der exploitativen Range. Vorher lief alles über die Vereinigung beider
+       Ranges, sodass Stichprobenzuteilung und Zufallsstrom des gleichgewichtsnahen Modus von den Gegnerwerten (VPIP/PFR) abhingen. */
+    for (var i = 0; i < NC; i++) { var a = o.ex.w[i], b = o.gto.w[i], c = o.defW ? o.defW[i] : 0; if (b > 0 || c > 0) ug[i] = 1; else if (a > 0) { ux[i] = 1; nx++; } }
+    var shG = Math.max(1, Math.round(share * 0.75));   /* fester Anteil, unabhängig von Gegnerdaten; der Rest für die exploitativen Zusatzkombinationen */
+    var tg = String(input.seed != null ? input.seed : 'coach') + '|ce|' + R.hash(ug), rc = PT.makeRng(tg); rc.tag = tg;
+    var ce = X.comboEquities(v.cards, v.board, ug, { budget: budget, rng: rc, exactMax: L0.exactMax, maxIter: shG, deadline: deadlineAll });
     o.e = ce.e; o.eqInfo = ce.info;
+    if (nx) { var tx = tg + '|x|' + R.hash(ux), rx = PT.makeRng(tx); rx.tag = tx;
+      var cx = X.comboEquities(v.cards, v.board, ux, { budget: budget, rng: rx, exactMax: L0.exactMax, maxIter: Math.max(1, share - shG), deadline: deadlineAll });
+      var e2 = new Float32Array(NC); for (var j = 0; j < NC; j++) e2[j] = ug[j] ? ce.e[j] : ux[j] ? cx.e[j] : 0; o.e = e2;
+      if (o.eqInfo && cx.info && cx.info.method !== o.eqInfo.method && cx.info.method !== 'leere Range') o.eqInfo = Object.assign({}, o.eqInfo, { method: o.eqInfo.method + '/' + cx.info.method }); }
     o.floor = { ex: floorParts(o.ex.w, v.board), gto: floorParts(o.gto.w, v.board) };
   });
   return out;

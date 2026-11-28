@@ -2,6 +2,22 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.3.2] – 2026-11-28
+
+Fehlerbehebungen, neue versiegelte Gegnergruppe, deterministische Browsertests. Datenformat unverändert 3. Nicht freigegeben, solange der Final
+Acceptance Test aussteht. Kriterien: `docs/ABNAHMEKRITERIEN_2.3.2.md`, Bericht: `docs/TESTBERICHT_2.3.2.md`.
+
+### Korrekturen
+- B23-9: Der gleichgewichtsnahe Modus hing über das Monte-Carlo-Rauschen von VPIP/PFR der Gegner ab (Equity je Kombination wurde für die
+  Vereinigung beider Ranges berechnet). Jetzt eigener Zufallsstrom und fester Budgetanteil; Empfehlungen des Modus sind unabhängig von Gegnerwerten.
+- E23-12: Im Modus „nachher“ ist das stehende Urteil beim eigenen Zug als „Urteil zur vorigen Entscheidung“ gekennzeichnet.
+- Browsertests: feste Ausgangslage (Seed, bei dem der Held in Hand 1 als Erster handelt) statt Wiederholung über mehrere Hände.
+
+### Prüfung
+- Neue synthetische Gegnerfamilie `synth25` (D25, V25, F25); F25 ist technisch versiegelt (Parameter aus dem Commit des eingefrorenen Stands).
+- River-Equity: Ursachenhypothesen H-C2 und Kandidat C1 widerlegt, keine Änderung am Coach (Kriterien §2).
+- Gleichgewichtsnaher Modus: Varianten D1/D2 ohne Vorteil auf D25, Produktstand bleibt.
+
 ## [2.3.1] – 2026-11-28
 
 Übernahme in Claude Code, Reproduzierbarkeit, offene Prüfbefunde, PAI-Schnittstelle, Untersuchung von P4. Keine Änderung an Strategie, Gegner-KI

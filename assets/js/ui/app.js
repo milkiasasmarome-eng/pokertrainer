@@ -470,7 +470,8 @@ function renderTip() {
       : '<p class="tipreason muted">Der Tipp erscheint, sobald du am Zug bist.</p>';
   } else {
     var vd = S.verdict;
-    if (vd) html = '<div class="tipaction">' + gradeHtml(vd.g) + '</div><p class="tipreason">' + termify(esc(vd.g.text)) + '</p><p class="small">Empfohlen: ' + esc(vd.g.bestLabel) + ' · Gespielt: ' + esc(vd.g.chosenLabel) + '</p>' + (vd.a ? analysisHtml(vd.a, true).replace(/^<div class="tipaction">.*?<\/div>/, '') : '');
+    /* 2.3.2 (E23-12): Beim eigenen Zug ist das stehende Urteil ausdrücklich das der vorigen Entscheidung (Vorgabe: Urteil bleibt bis zum nächsten stehen) */
+    if (vd) html = (my ? '<p class="small prevverdict"><b>Urteil zur vorigen Entscheidung</b> (nicht die aktuelle Lage)</p>' : '') + '<div class="tipaction">' + gradeHtml(vd.g) + '</div><p class="tipreason">' + termify(esc(vd.g.text)) + '</p><p class="small">Empfohlen: ' + esc(vd.g.bestLabel) + ' · Gespielt: ' + esc(vd.g.chosenLabel) + '</p>' + (vd.a ? analysisHtml(vd.a, true).replace(/^<div class="tipaction">.*?<\/div>/, '') : '');
     else html = '<p class="tipreason muted">Das Urteil erscheint, nachdem du gehandelt hast.</p>';
     if (my) html += '<p class="small">Du bist am Zug – das Urteil folgt nach deiner Aktion.</p>';
   }

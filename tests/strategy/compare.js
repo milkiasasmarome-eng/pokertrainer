@@ -75,6 +75,8 @@ const HEROES = {
   'gD1': { kind: 'coach', root: ROOT, mode: 'gto', abl: { gtoBetAlpha: true }, name: 'gleichgewichtsnah, D1: Größenkorrektur auch für Bets' },
   'gD2': { kind: 'coach', root: ROOT, mode: 'gto', abl: { gtoPopAdj: true }, name: 'gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1' },
   'c232': { kind: 'coach', root: ROOT, mode: 'exploit', name: 'Coach 2.3.2 (exploitativ, Produkt)' },
+  'c231': { kind: 'coach', root: process.env.PT_V231 || path.join(ROOT, '..', 'wt-v231rc'), mode: 'exploit', name: 'Coach 2.3.1 (exploitativ, Sicherung RC 2.3.1)' },
+  'g231': { kind: 'coach', root: process.env.PT_V231 || path.join(ROOT, '..', 'wt-v231rc'), mode: 'gto', name: 'gleichgewichtsnah 2.3.1 (Sicherung RC 2.3.1)' },
   'coach220': { kind: 'coach', root: V220, mode: 'exploit', name: 'Coach 2.2.0 (exploitativ)' },
   'coach220-gto': { kind: 'coach', root: V220, mode: 'gto', name: 'Coach 2.2.0 (gleichgewichtsnah)' },
   'coach210': { kind: 'coach', root: V210, mode: 'exploit', name: 'Coach 2.1.0 (exploitativ)' },
@@ -139,6 +141,7 @@ function plan(name) {
       G('fF1', ['c232', 'coach210'], { comp: 'p25:F25' }, range(25501, 40));
       G('fF1', ['coach220'], { comp: 'p25:F25' }, range(25501, 6));   /* F2: gleiche Seeds wie F1 */
       G('fF3', ['gR', 'coach201-gto'].concat(process.env.PT_FIN25_GTO ? [process.env.PT_FIN25_GTO] : []), { comp: 'p25:F25' }, range(25541, 24));
+      G('fReg', ['c232', 'c231', 'gR', 'g231'], { comp: 'bots' }, range(25651, 20));
       if (process.env.PT_FIN25_GTO) G('fP4N', [process.env.PT_FIN25_GTO, 'coach201-gto'], { comp: 'bots' }, range(25601, 24));
     }
   }
@@ -313,7 +316,7 @@ function aggregate(planName, runs, h) {
   if (planName === 'sel25') { const c = process.env.PT_SEL25 || 'gD1'; ['sV25', 'sV'].forEach(g => { compare(g + '-c', g + ': ' + HEROES[c].name + ' gegen R', g, c, 'gR', []); compare(g + '-201', g + ': R gegen 2.0.1', g, 'gR', 'coach201-gto', []); compare(g + '-c201', g + ': ' + HEROES[c].name + ' gegen 2.0.1', g, c, 'coach201-gto', []); }); }
   if (planName === 'fin25') { const gt = process.env.PT_FIN25_GTO || 'gR';
     compare('F1', 'F1: Coach 2.3.2 gegen 2.1.0, F25', 'fF1', 'c232', 'coach210', [], 5); compare('F2', 'F2: Coach 2.3.2 gegen 2.2.0, F25', 'fF1', 'c232', 'coach220', []);
-    compare('F3', 'F3: gleichgewichtsnah gegen 2.0.1, F25', 'fF3', gt, 'coach201-gto', [], 8); if (gt !== 'gR') { compare('F4', 'F4: gleichgewichtsnah neu gegen R, F25', 'fF3', gt, 'gR', []); compare('P4N', 'P4N: gleichgewichtsnah neu gegen 2.0.1, Gegner-KI', 'fP4N', gt, 'coach201-gto', [], 8); } }
+    compare('F3', 'F3: gleichgewichtsnah gegen 2.0.1, F25', 'fF3', gt, 'coach201-gto', [], 8); compare('E1', 'E1: Coach 2.3.2 gegen 2.3.1, Gegner-KI', 'fReg', 'c232', 'c231', []); compare('G1', 'G1: gleichgewichtsnah 2.3.2 gegen 2.3.1, Gegner-KI', 'fReg', 'gR', 'g231', []); if (gt !== 'gR') { compare('F4', 'F4: gleichgewichtsnah neu gegen R, F25', 'fF3', gt, 'gR', []); compare('P4N', 'P4N: gleichgewichtsnah neu gegen 2.0.1, Gegner-KI', 'fP4N', gt, 'coach201-gto', [], 8); } }
   if (planName === 'tune23') ['t-C', 't-w0', 't-z', 't-zr', 't-zsq', 't-z1', 'varC7'].forEach(a => { compare('tuTr-' + a, 'Abstimmung Tr23: ' + HEROES[a].name + ' gegen 2.1.0', 'tuTr', a, 'coach210', []); compare('tuE-' + a, 'Abstimmung Gegner-KI E: ' + HEROES[a].name + ' gegen 2.1.0', 'tuE', a, 'coach210', []); });
   if (planName === 'sel23') {
     [['varA', 'coach210'], ['varB', 'coach210'], ['varC', 'coach210'], ['varS', 'coach210'], ['varC2', 'coach210'], ['varC', 'varB'], ['varC', 'varA'], ['varB', 'varA'], ['varS', 'varB'], ['varC2', 'varB'], ['varC3', 'coach210'], ['varC3', 'varB'], ['varC5', 'coach210'], ['varC5', 'varB'], ['varC5', 'varC'], ['varCz', 'coach210'], ['varCz', 'varB'], ['varCz', 'varA'], ['varCz1', 'coach210'], ['varCz1', 'varB'], ['varCz1', 'varA'], ['varC7', 'coach210'], ['varC7', 'varB7'], ['varC7', 'varCz'], ['varB7', 'varB']].forEach(([a, b]) => {

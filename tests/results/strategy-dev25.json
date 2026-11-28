@@ -1,0 +1,3091 @@
+{
+ "app": "2.3.1",
+ "date": "2026-11-28T15:00:20.578Z",
+ "node": "v22.23.5",
+ "cpus": 4,
+ "plan": "dev25",
+ "method": {
+  "primary": "All-in-bereinigte BB/100 (unverzerrt, vor den Hauptläufen festgelegt); Rohwerte zusätzlich",
+  "bootstrap": {
+   "blockHands": 500,
+   "reps": 2000,
+   "stratified": "je Lauf"
+  },
+  "verdict": "belegt, wenn das 95-%-Intervall der Differenz ganz über 0 liegt",
+  "stacks": "Alle Stacks werden vor jeder Hand auf die Starttiefe gesetzt",
+  "clock": "Uhr im Coach-Kontext fest (keine Zeitbremse), Rechenzeit außerhalb gemessen",
+  "streams": "Karten: deal; Gegner: bots; Tisch/Rotation: tisch; Coach: Tisch-Seed|Hand|Aktionszahl"
+ },
+ "versions": {
+  "v21": {
+   "root": ".",
+   "version": "2.3.1",
+   "coachHash": "5c1d55d54f40"
+  },
+  "v210": {
+   "root": "/home/user/wt-v210",
+   "version": "2.1.0",
+   "coachHash": "8aeb416982fb"
+  },
+  "v201": {
+   "root": "/home/user/wt-v201",
+   "version": "2.0.1",
+   "coachHash": "8977eca6b2c0"
+  },
+  "envHash": "ed79556ac3a3"
+ },
+ "heroes": {
+  "coach21": "Coach 2.1 (exploitativ)",
+  "coach201": "Coach 2.0.1 (exploitativ)",
+  "coach21-gto": "Coach 2.1 (gleichgewichtsnah)",
+  "coach21-rein": "Coach 2.1, reines Populationsmodell (Entwicklungsvariante)",
+  "coach201-gto": "Coach 2.0.1 (gleichgewichtsnah)",
+  "coach22": "Coach 2.2 (exploitativ)",
+  "coach22-gto": "Coach 2.2 (gleichgewichtsnah)",
+  "coach23": "Coach 2.3 (exploitativ)",
+  "coach23-gto": "Coach 2.3 (gleichgewichtsnah)",
+  "fA": "Robustes Basismodell (A)",
+  "fB": "Adaptives Modell (B)",
+  "fC": "Hybrides Modell (C)",
+  "varA": "Variante A: robustes Basismodell",
+  "varB": "Variante B: adaptives Modell",
+  "varC": "Variante C: kontrolliertes hybrides Modell",
+  "varS": "Variante S: Tabellen-Range, Reaktionsmodell 2.1 (aus der Ablation)",
+  "varC3": "Variante C3: hybrid, Reaktion mit robustem Vorwissen",
+  "t-C": "Abstimmung: C (Standard)",
+  "t-w0": "Abstimmung: C, Vorwissen 0,5",
+  "t-z": "Abstimmung: C, empfindlichere Schwellen",
+  "t-zr": "Abstimmung: C, empfindlich, Vorwissen 0,5, Reaktion robust vorab",
+  "varC5": "Variante C5: hybrid mit robuster Entscheidungsregel",
+  "varCz": "Variante C (abgestimmt auf Tr23): hybrid, empfindlichere Schwellen",
+  "t-zsq": "Abstimmung: C empfindlich, Reaktion quadratisch",
+  "t-z1": "Abstimmung: C sehr empfindlich",
+  "varCz1": "Variante C (abgestimmt auf Tr23/E): hybrid, sehr empfindliche Schwellen",
+  "varC7": "Variante C nach Prüfung A/B (Größensignale, aggressive und passive Aktionen getrennt geprüft)",
+  "varB7": "Variante B (Stand nach Prüfung A/B)",
+  "varC2": "Variante C2: hybride Range, Reaktionsmodell 2.1",
+  "abl-R": "Ablation: Range-Eingrenzung 2.1",
+  "abl-S": "Ablation: Reaktionsmodell 2.1",
+  "abl-A": "Ablation: ohne Gegneranpassung der Tabelle",
+  "abl-D": "Ablation: Datenlage nach Händen (2.1)",
+  "abl-RS": "Ablation: Range und Reaktion 2.1",
+  "abl-RSD": "Ablation: Range, Reaktion, Datenlage 2.1",
+  "g24-0": "gleichgewichtsnah, Stand 2.3",
+  "g24-R": "gleichgewichtsnah, Fold-Korrektur für Raises (2.0.1)",
+  "g24-P": "gleichgewichtsnah, alle Fold-Korrekturen 2.0.1",
+  "gR": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+  "gD1": "gleichgewichtsnah, D1: Größenkorrektur auch für Bets",
+  "gD2": "gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1",
+  "c232": "Coach 2.3.2 (exploitativ, Produkt)",
+  "coach220": "Coach 2.2.0 (exploitativ)",
+  "coach220-gto": "Coach 2.2.0 (gleichgewichtsnah)",
+  "coach210": "Coach 2.1.0 (exploitativ)",
+  "coach210-gto": "Coach 2.1.0 (gleichgewichtsnah)",
+  "bot": "Gegner-KI als Held (Profil g004, Stil ausgeglichen)",
+  "potodds": "Referenz: Pot-Odds-Schwelle",
+  "pushfold": "Referenz: Push/Fold-Chart (≤ 20 BB), sonst Pot-Odds-Schwelle"
+ },
+ "runs": [
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+   "group": "eD25",
+   "hero": "gR",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25201,
+   "hands": 2500,
+   "decisions": 3349,
+   "invalid": 0,
+   "bb100": 60.38,
+   "bb100Adj": 130.45,
+   "sdHand": 17.32,
+   "sdHandAdj": 14.37,
+   "allinHands": 39,
+   "avgMs": 22.3,
+   "maxMs": 184,
+   "maxIters": 4342,
+   "labels": {
+    "call": 33,
+    "check": 315,
+    "fold": 139,
+    "½": 40,
+    "¾": 35,
+    "⅓": 60,
+    "Pot": 101,
+    "All-in": 43,
+    "Raise Pot": 2,
+    "Raise 2,5×": 5,
+    "Overbet": 23
+   },
+   "preLabels": {
+    "call": 140,
+    "fold": 1951,
+    "Open": 337,
+    "3-Bet": 80,
+    "Iso-Raise": 12,
+    "All-in": 13,
+    "4-Bet": 9,
+    "check": 11
+   },
+   "classes": {
+    "klar": 1257,
+    "mehrere": 799,
+    "knapp": 928,
+    "eindeutig": 365
+   },
+   "chartApplied": 1047,
+   "chartGapBB": 225.14,
+   "wallMs": 77409,
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gD1_p25-D25_gemischt_100BB_s25201_2500",
+   "group": "eD25",
+   "hero": "gD1",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25201,
+   "hands": 2500,
+   "decisions": 3349,
+   "invalid": 0,
+   "bb100": 57.15,
+   "bb100Adj": 121.76,
+   "sdHand": 16.8,
+   "sdHandAdj": 14.03,
+   "allinHands": 38,
+   "avgMs": 23.4,
+   "maxMs": 216,
+   "maxIters": 4342,
+   "labels": {
+    "call": 33,
+    "check": 327,
+    "fold": 140,
+    "½": 35,
+    "Overbet": 35,
+    "⅓": 58,
+    "Pot": 76,
+    "All-in": 43,
+    "¾": 42,
+    "Raise Pot": 2,
+    "Raise 2,5×": 5
+   },
+   "preLabels": {
+    "call": 140,
+    "fold": 1951,
+    "Open": 337,
+    "3-Bet": 80,
+    "Iso-Raise": 12,
+    "All-in": 13,
+    "4-Bet": 9,
+    "check": 11
+   },
+   "classes": {
+    "klar": 1245,
+    "mehrere": 807,
+    "knapp": 926,
+    "eindeutig": 371
+   },
+   "chartApplied": 1047,
+   "chartGapBB": 225.14,
+   "wallMs": 81044,
+   "usedIn": [
+    "eD25-gD1"
+   ]
+  },
+  {
+   "id": "eD25_gD2_p25-D25_gemischt_100BB_s25201_2500",
+   "group": "eD25",
+   "hero": "gD2",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25201,
+   "hands": 2500,
+   "decisions": 3370,
+   "invalid": 0,
+   "bb100": 55.32,
+   "bb100Adj": 113.14,
+   "sdHand": 16.5,
+   "sdHandAdj": 13.85,
+   "allinHands": 37,
+   "avgMs": 23.2,
+   "maxMs": 225,
+   "maxIters": 5000,
+   "labels": {
+    "call": 33,
+    "check": 358,
+    "fold": 145,
+    "Pot": 91,
+    "Overbet": 42,
+    "⅓": 59,
+    "½": 27,
+    "All-in": 40,
+    "Raise Pot": 3,
+    "Raise 2,5×": 5,
+    "¾": 14
+   },
+   "preLabels": {
+    "call": 140,
+    "fold": 1951,
+    "Open": 337,
+    "3-Bet": 80,
+    "Iso-Raise": 12,
+    "All-in": 13,
+    "4-Bet": 9,
+    "check": 11
+   },
+   "classes": {
+    "klar": 1241,
+    "mehrere": 736,
+    "knapp": 1009,
+    "eindeutig": 384
+   },
+   "chartApplied": 1047,
+   "chartGapBB": 225.14,
+   "wallMs": 80723,
+   "usedIn": [
+    "eD25-gD2"
+   ]
+  },
+  {
+   "id": "eD25_coach201-gto_p25-D25_gemischt_100BB_s25201_2500",
+   "group": "eD25",
+   "hero": "coach201-gto",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25201,
+   "hands": 2500,
+   "decisions": 3325,
+   "invalid": 0,
+   "bb100": 64.06,
+   "bb100Adj": 125.57,
+   "sdHand": 16.87,
+   "sdHandAdj": 14.38,
+   "allinHands": 36,
+   "avgMs": 13.3,
+   "maxMs": 188,
+   "maxIters": 5000,
+   "labels": {
+    "call": 21,
+    "check": 330,
+    "fold": 134,
+    "Pot": 83,
+    "Overbet": 34,
+    "⅓": 61,
+    "½": 27,
+    "All-in": 43,
+    "Raise 2,5×": 12,
+    "Raise Pot": 4,
+    "¾": 26
+   },
+   "preLabels": {
+    "call": 117,
+    "fold": 1972,
+    "Open": 337,
+    "3-Bet": 80,
+    "Iso-Raise": 11,
+    "All-in": 13,
+    "4-Bet": 9,
+    "check": 11
+   },
+   "classes": {
+    "klar": 1233,
+    "mehrere": 729,
+    "knapp": 1005,
+    "eindeutig": 358
+   },
+   "chartApplied": 1035,
+   "chartGapBB": 216.76,
+   "wallMs": 46603,
+   "usedIn": [
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+   "group": "eD25",
+   "hero": "gR",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25202,
+   "hands": 2500,
+   "decisions": 3539,
+   "invalid": 0,
+   "bb100": 105.02,
+   "bb100Adj": 115.21,
+   "sdHand": 17.82,
+   "sdHandAdj": 15.59,
+   "allinHands": 29,
+   "avgMs": 23.6,
+   "maxMs": 242,
+   "maxIters": 5000,
+   "labels": {
+    "All-in": 39,
+    "fold": 158,
+    "check": 396,
+    "Pot": 118,
+    "⅓": 73,
+    "½": 49,
+    "call": 45,
+    "Overbet": 20,
+    "¾": 37,
+    "Raise Pot": 5,
+    "Raise 2,5×": 7,
+    "andere": 1
+   },
+   "preLabels": {
+    "fold": 1940,
+    "Open": 335,
+    "3-Bet": 91,
+    "4-Bet": 16,
+    "call": 175,
+    "check": 17,
+    "Iso-Raise": 13,
+    "All-in": 4
+   },
+   "classes": {
+    "eindeutig": 368,
+    "klar": 1327,
+    "knapp": 1012,
+    "mehrere": 832
+   },
+   "chartApplied": 1069,
+   "chartGapBB": 240.14,
+   "wallMs": 86170,
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gD1_p25-D25_gemischt_100BB_s25202_2500",
+   "group": "eD25",
+   "hero": "gD1",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25202,
+   "hands": 2500,
+   "decisions": 3540,
+   "invalid": 0,
+   "bb100": 105.24,
+   "bb100Adj": 120.21,
+   "sdHand": 17.73,
+   "sdHandAdj": 15.26,
+   "allinHands": 32,
+   "avgMs": 23.5,
+   "maxMs": 268,
+   "maxIters": 5000,
+   "labels": {
+    "All-in": 41,
+    "fold": 161,
+    "check": 408,
+    "¾": 41,
+    "⅓": 73,
+    "½": 39,
+    "Overbet": 37,
+    "call": 45,
+    "Pot": 91,
+    "andere": 1,
+    "Raise Pot": 5,
+    "Raise 2,5×": 7
+   },
+   "preLabels": {
+    "fold": 1940,
+    "Open": 335,
+    "3-Bet": 91,
+    "4-Bet": 16,
+    "call": 175,
+    "check": 17,
+    "Iso-Raise": 13,
+    "All-in": 4
+   },
+   "classes": {
+    "eindeutig": 381,
+    "klar": 1317,
+    "knapp": 1005,
+    "mehrere": 837
+   },
+   "chartApplied": 1069,
+   "chartGapBB": 240.14,
+   "wallMs": 85945,
+   "usedIn": [
+    "eD25-gD1"
+   ]
+  },
+  {
+   "id": "eD25_gD2_p25-D25_gemischt_100BB_s25202_2500",
+   "group": "eD25",
+   "hero": "gD2",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25202,
+   "hands": 2500,
+   "decisions": 3556,
+   "invalid": 0,
+   "bb100": 93.37,
+   "bb100Adj": 105.7,
+   "sdHand": 17.4,
+   "sdHandAdj": 14.72,
+   "allinHands": 33,
+   "avgMs": 23.6,
+   "maxMs": 205,
+   "maxIters": 5000,
+   "labels": {
+    "All-in": 46,
+    "fold": 171,
+    "check": 447,
+    "¾": 13,
+    "⅓": 53,
+    "½": 27,
+    "Overbet": 37,
+    "call": 47,
+    "Pot": 109,
+    "andere": 2,
+    "Raise Pot": 6,
+    "Raise 2,5×": 6,
+    "Raise 3,5×": 1
+   },
+   "preLabels": {
+    "fold": 1940,
+    "Open": 335,
+    "3-Bet": 91,
+    "4-Bet": 16,
+    "call": 175,
+    "check": 17,
+    "Iso-Raise": 13,
+    "All-in": 4
+   },
+   "classes": {
+    "eindeutig": 395,
+    "klar": 1324,
+    "knapp": 1105,
+    "mehrere": 732
+   },
+   "chartApplied": 1069,
+   "chartGapBB": 240.14,
+   "wallMs": 86575,
+   "usedIn": [
+    "eD25-gD2"
+   ]
+  },
+  {
+   "id": "eD25_coach201-gto_p25-D25_gemischt_100BB_s25202_2500",
+   "group": "eD25",
+   "hero": "coach201-gto",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25202,
+   "hands": 2500,
+   "decisions": 3491,
+   "invalid": 0,
+   "bb100": 107.44,
+   "bb100Adj": 113.7,
+   "sdHand": 17.08,
+   "sdHandAdj": 14.51,
+   "allinHands": 31,
+   "avgMs": 13.3,
+   "maxMs": 156,
+   "maxIters": 5000,
+   "labels": {
+    "All-in": 46,
+    "fold": 153,
+    "⅓": 61,
+    "check": 407,
+    "¾": 15,
+    "½": 30,
+    "Overbet": 40,
+    "call": 35,
+    "Pot": 94,
+    "Raise 2,5×": 12,
+    "Raise Pot": 4,
+    "Raise 3,5×": 1,
+    "andere": 2
+   },
+   "preLabels": {
+    "fold": 1970,
+    "Open": 335,
+    "3-Bet": 91,
+    "4-Bet": 16,
+    "call": 148,
+    "check": 17,
+    "Iso-Raise": 10,
+    "All-in": 4
+   },
+   "classes": {
+    "eindeutig": 368,
+    "klar": 1313,
+    "knapp": 1072,
+    "mehrere": 738
+   },
+   "chartApplied": 1056,
+   "chartGapBB": 229.38,
+   "wallMs": 48956,
+   "usedIn": [
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+   "group": "eD25",
+   "hero": "gR",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25203,
+   "hands": 2500,
+   "decisions": 3512,
+   "invalid": 0,
+   "bb100": 133.12,
+   "bb100Adj": 135.98,
+   "sdHand": 19.1,
+   "sdHandAdj": 16.07,
+   "allinHands": 31,
+   "avgMs": 22.2,
+   "maxMs": 254,
+   "maxIters": 5000,
+   "labels": {
+    "¾": 34,
+    "Pot": 110,
+    "½": 41,
+    "All-in": 40,
+    "check": 342,
+    "fold": 150,
+    "⅓": 80,
+    "Raise 3,5×": 1,
+    "Overbet": 36,
+    "Raise 2,5×": 7,
+    "call": 51,
+    "Raise Pot": 6,
+    "andere": 3
+   },
+   "preLabels": {
+    "fold": 1969,
+    "3-Bet": 96,
+    "All-in": 7,
+    "Open": 327,
+    "call": 173,
+    "check": 11,
+    "Iso-Raise": 20,
+    "4-Bet": 8
+   },
+   "classes": {
+    "mehrere": 849,
+    "eindeutig": 357,
+    "klar": 1307,
+    "knapp": 999
+   },
+   "chartApplied": 1063,
+   "chartGapBB": 245.25,
+   "wallMs": 80614,
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gD1_p25-D25_gemischt_100BB_s25203_2500",
+   "group": "eD25",
+   "hero": "gD1",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25203,
+   "hands": 2500,
+   "decisions": 3520,
+   "invalid": 0,
+   "bb100": 131.08,
+   "bb100Adj": 132.06,
+   "sdHand": 18.99,
+   "sdHandAdj": 16.17,
+   "allinHands": 29,
+   "avgMs": 22,
+   "maxMs": 202,
+   "maxIters": 5000,
+   "labels": {
+    "¾": 42,
+    "Pot": 88,
+    "½": 36,
+    "All-in": 41,
+    "check": 357,
+    "fold": 155,
+    "⅓": 80,
+    "Raise 3,5×": 1,
+    "andere": 5,
+    "Raise 2,5×": 8,
+    "Overbet": 41,
+    "call": 49,
+    "Raise Pot": 6
+   },
+   "preLabels": {
+    "fold": 1969,
+    "3-Bet": 96,
+    "All-in": 7,
+    "Open": 327,
+    "call": 173,
+    "check": 11,
+    "Iso-Raise": 20,
+    "4-Bet": 8
+   },
+   "classes": {
+    "mehrere": 860,
+    "eindeutig": 358,
+    "klar": 1299,
+    "knapp": 1003
+   },
+   "chartApplied": 1063,
+   "chartGapBB": 245.25,
+   "wallMs": 79962,
+   "usedIn": [
+    "eD25-gD1"
+   ]
+  },
+  {
+   "id": "eD25_gD2_p25-D25_gemischt_100BB_s25203_2500",
+   "group": "eD25",
+   "hero": "gD2",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25203,
+   "hands": 2500,
+   "decisions": 3525,
+   "invalid": 0,
+   "bb100": 139.14,
+   "bb100Adj": 140.7,
+   "sdHand": 19.1,
+   "sdHandAdj": 16.28,
+   "allinHands": 29,
+   "avgMs": 22.3,
+   "maxMs": 247,
+   "maxIters": 5000,
+   "labels": {
+    "¾": 21,
+    "Pot": 98,
+    "½": 31,
+    "All-in": 44,
+    "check": 375,
+    "fold": 154,
+    "⅓": 73,
+    "Raise 3,5×": 1,
+    "andere": 4,
+    "Raise 2,5×": 8,
+    "Overbet": 46,
+    "call": 53,
+    "Raise Pot": 6
+   },
+   "preLabels": {
+    "fold": 1969,
+    "3-Bet": 96,
+    "All-in": 7,
+    "Open": 327,
+    "call": 173,
+    "check": 11,
+    "Iso-Raise": 20,
+    "4-Bet": 8
+   },
+   "classes": {
+    "mehrere": 763,
+    "eindeutig": 368,
+    "klar": 1301,
+    "knapp": 1093
+   },
+   "chartApplied": 1063,
+   "chartGapBB": 245.25,
+   "wallMs": 81341,
+   "usedIn": [
+    "eD25-gD2"
+   ]
+  },
+  {
+   "id": "eD25_coach201-gto_p25-D25_gemischt_100BB_s25203_2500",
+   "group": "eD25",
+   "hero": "coach201-gto",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25203,
+   "hands": 2500,
+   "decisions": 3464,
+   "invalid": 0,
+   "bb100": 110.68,
+   "bb100Adj": 127.74,
+   "sdHand": 19.3,
+   "sdHandAdj": 16.48,
+   "allinHands": 32,
+   "avgMs": 13.5,
+   "maxMs": 172,
+   "maxIters": 5000,
+   "labels": {
+    "Pot": 102,
+    "½": 27,
+    "All-in": 47,
+    "check": 333,
+    "fold": 134,
+    "⅓": 82,
+    "Raise 2,5×": 15,
+    "andere": 3,
+    "call": 46,
+    "Overbet": 42,
+    "¾": 15,
+    "Raise Pot": 8
+   },
+   "preLabels": {
+    "fold": 1997,
+    "3-Bet": 96,
+    "All-in": 7,
+    "Open": 327,
+    "call": 145,
+    "check": 11,
+    "Iso-Raise": 19,
+    "4-Bet": 8
+   },
+   "classes": {
+    "mehrere": 775,
+    "eindeutig": 357,
+    "klar": 1283,
+    "knapp": 1049
+   },
+   "chartApplied": 1040,
+   "chartGapBB": 234.18,
+   "wallMs": 49235,
+   "usedIn": [
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+   "group": "eD25",
+   "hero": "gR",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25204,
+   "hands": 2500,
+   "decisions": 3578,
+   "invalid": 0,
+   "bb100": 81.03,
+   "bb100Adj": 90.68,
+   "sdHand": 18.97,
+   "sdHandAdj": 16.03,
+   "allinHands": 28,
+   "avgMs": 22.5,
+   "maxMs": 238,
+   "maxIters": 5000,
+   "labels": {
+    "check": 385,
+    "Pot": 111,
+    "fold": 196,
+    "½": 40,
+    "¾": 31,
+    "Overbet": 18,
+    "call": 56,
+    "⅓": 71,
+    "Raise 2,5×": 5,
+    "Raise 3,5×": 1,
+    "All-in": 53,
+    "andere": 1,
+    "Raise Pot": 4
+   },
+   "preLabels": {
+    "fold": 1940,
+    "3-Bet": 99,
+    "call": 201,
+    "Open": 325,
+    "Iso-Raise": 10,
+    "4-Bet": 17,
+    "check": 11,
+    "All-in": 3
+   },
+   "classes": {
+    "mehrere": 857,
+    "knapp": 980,
+    "klar": 1337,
+    "eindeutig": 404
+   },
+   "chartApplied": 1048,
+   "chartGapBB": 314.65,
+   "wallMs": 83034,
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gD1_p25-D25_gemischt_100BB_s25204_2500",
+   "group": "eD25",
+   "hero": "gD1",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25204,
+   "hands": 2500,
+   "decisions": 3582,
+   "invalid": 0,
+   "bb100": 95.72,
+   "bb100Adj": 101.38,
+   "sdHand": 18.95,
+   "sdHandAdj": 15.98,
+   "allinHands": 26,
+   "avgMs": 23,
+   "maxMs": 201,
+   "maxIters": 5000,
+   "labels": {
+    "check": 396,
+    "Pot": 90,
+    "fold": 198,
+    "½": 37,
+    "Overbet": 35,
+    "call": 54,
+    "⅓": 70,
+    "¾": 28,
+    "Raise 2,5×": 6,
+    "Raise 3,5×": 1,
+    "All-in": 54,
+    "andere": 3,
+    "Raise Pot": 4
+   },
+   "preLabels": {
+    "fold": 1940,
+    "3-Bet": 99,
+    "call": 201,
+    "Open": 325,
+    "Iso-Raise": 10,
+    "4-Bet": 17,
+    "check": 11,
+    "All-in": 3
+   },
+   "classes": {
+    "mehrere": 862,
+    "knapp": 985,
+    "klar": 1324,
+    "eindeutig": 411
+   },
+   "chartApplied": 1048,
+   "chartGapBB": 314.65,
+   "wallMs": 85232,
+   "usedIn": [
+    "eD25-gD1"
+   ]
+  },
+  {
+   "id": "eD25_gD2_p25-D25_gemischt_100BB_s25204_2500",
+   "group": "eD25",
+   "hero": "gD2",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25204,
+   "hands": 2500,
+   "decisions": 3596,
+   "invalid": 0,
+   "bb100": 76.14,
+   "bb100Adj": 83.8,
+   "sdHand": 18.58,
+   "sdHandAdj": 15.97,
+   "allinHands": 30,
+   "avgMs": 23,
+   "maxMs": 207,
+   "maxIters": 5000,
+   "labels": {
+    "check": 421,
+    "Pot": 103,
+    "fold": 205,
+    "½": 26,
+    "Overbet": 37,
+    "call": 58,
+    "⅓": 58,
+    "¾": 14,
+    "Raise 2,5×": 6,
+    "Raise 3,5×": 1,
+    "All-in": 54,
+    "andere": 2,
+    "Raise Pot": 5
+   },
+   "preLabels": {
+    "fold": 1940,
+    "3-Bet": 99,
+    "call": 201,
+    "Open": 325,
+    "Iso-Raise": 10,
+    "4-Bet": 17,
+    "check": 11,
+    "All-in": 3
+   },
+   "classes": {
+    "mehrere": 759,
+    "knapp": 1082,
+    "klar": 1333,
+    "eindeutig": 422
+   },
+   "chartApplied": 1048,
+   "chartGapBB": 314.65,
+   "wallMs": 85452,
+   "usedIn": [
+    "eD25-gD2"
+   ]
+  },
+  {
+   "id": "eD25_coach201-gto_p25-D25_gemischt_100BB_s25204_2500",
+   "group": "eD25",
+   "hero": "coach201-gto",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25204,
+   "hands": 2500,
+   "decisions": 3500,
+   "invalid": 0,
+   "bb100": 109,
+   "bb100Adj": 98.69,
+   "sdHand": 18.8,
+   "sdHandAdj": 14.93,
+   "allinHands": 32,
+   "avgMs": 13.5,
+   "maxMs": 178,
+   "maxIters": 5000,
+   "labels": {
+    "check": 371,
+    "Pot": 96,
+    "fold": 167,
+    "½": 25,
+    "Overbet": 39,
+    "call": 50,
+    "⅓": 61,
+    "¾": 14,
+    "Raise 2,5×": 10,
+    "All-in": 52,
+    "Raise Pot": 8,
+    "Raise 3,5×": 1,
+    "andere": 3
+   },
+   "preLabels": {
+    "fold": 1980,
+    "3-Bet": 99,
+    "call": 159,
+    "Open": 325,
+    "Iso-Raise": 9,
+    "4-Bet": 17,
+    "check": 11,
+    "All-in": 3
+   },
+   "classes": {
+    "mehrere": 749,
+    "knapp": 1046,
+    "klar": 1306,
+    "eindeutig": 399
+   },
+   "chartApplied": 1024,
+   "chartGapBB": 228.14,
+   "wallMs": 49742,
+   "usedIn": [
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+   "group": "eD25",
+   "hero": "gR",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25205,
+   "hands": 2500,
+   "decisions": 3464,
+   "invalid": 0,
+   "bb100": 51.03,
+   "bb100Adj": 75.97,
+   "sdHand": 14.12,
+   "sdHandAdj": 11.88,
+   "allinHands": 26,
+   "avgMs": 21.9,
+   "maxMs": 227,
+   "maxIters": 5000,
+   "labels": {
+    "fold": 166,
+    "½": 43,
+    "Pot": 107,
+    "Overbet": 33,
+    "All-in": 31,
+    "check": 348,
+    "⅓": 74,
+    "Raise Pot": 5,
+    "call": 47,
+    "Raise 3,5×": 4,
+    "¾": 41,
+    "andere": 2,
+    "Raise 2,5×": 2
+   },
+   "preLabels": {
+    "Open": 369,
+    "fold": 1886,
+    "Iso-Raise": 12,
+    "call": 191,
+    "3-Bet": 77,
+    "check": 11,
+    "4-Bet": 10,
+    "All-in": 5
+   },
+   "classes": {
+    "knapp": 998,
+    "eindeutig": 386,
+    "klar": 1300,
+    "mehrere": 780
+   },
+   "chartApplied": 1094,
+   "chartGapBB": 249.02,
+   "wallMs": 78224,
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gD1_p25-D25_gemischt_100BB_s25205_2500",
+   "group": "eD25",
+   "hero": "gD1",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25205,
+   "hands": 2500,
+   "decisions": 3471,
+   "invalid": 0,
+   "bb100": 53.19,
+   "bb100Adj": 76.47,
+   "sdHand": 14.53,
+   "sdHandAdj": 12.15,
+   "allinHands": 26,
+   "avgMs": 22,
+   "maxMs": 203,
+   "maxIters": 5000,
+   "labels": {
+    "fold": 169,
+    "½": 34,
+    "¾": 47,
+    "Pot": 89,
+    "Overbet": 38,
+    "All-in": 35,
+    "check": 364,
+    "⅓": 72,
+    "Raise 2,5×": 3,
+    "call": 47,
+    "Raise Pot": 4,
+    "Raise 3,5×": 4,
+    "andere": 4
+   },
+   "preLabels": {
+    "Open": 369,
+    "fold": 1886,
+    "Iso-Raise": 12,
+    "call": 191,
+    "3-Bet": 77,
+    "check": 11,
+    "4-Bet": 10,
+    "All-in": 5
+   },
+   "classes": {
+    "knapp": 1003,
+    "eindeutig": 390,
+    "klar": 1293,
+    "mehrere": 785
+   },
+   "chartApplied": 1094,
+   "chartGapBB": 249.02,
+   "wallMs": 78906,
+   "usedIn": [
+    "eD25-gD1"
+   ]
+  },
+  {
+   "id": "eD25_gD2_p25-D25_gemischt_100BB_s25205_2500",
+   "group": "eD25",
+   "hero": "gD2",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25205,
+   "hands": 2500,
+   "decisions": 3497,
+   "invalid": 0,
+   "bb100": 62.59,
+   "bb100Adj": 87.29,
+   "sdHand": 14.68,
+   "sdHandAdj": 12.38,
+   "allinHands": 27,
+   "avgMs": 22.1,
+   "maxMs": 249,
+   "maxIters": 5000,
+   "labels": {
+    "fold": 174,
+    "¾": 22,
+    "Pot": 101,
+    "Overbet": 48,
+    "All-in": 38,
+    "check": 411,
+    "⅓": 51,
+    "call": 48,
+    "Raise 2,5×": 7,
+    "Raise Pot": 5,
+    "Raise 3,5×": 4,
+    "½": 25,
+    "andere": 2
+   },
+   "preLabels": {
+    "Open": 369,
+    "fold": 1886,
+    "Iso-Raise": 12,
+    "call": 191,
+    "3-Bet": 77,
+    "check": 11,
+    "4-Bet": 10,
+    "All-in": 5
+   },
+   "classes": {
+    "knapp": 1106,
+    "eindeutig": 403,
+    "klar": 1291,
+    "mehrere": 697
+   },
+   "chartApplied": 1094,
+   "chartGapBB": 249.02,
+   "wallMs": 79602,
+   "usedIn": [
+    "eD25-gD2"
+   ]
+  },
+  {
+   "id": "eD25_coach201-gto_p25-D25_gemischt_100BB_s25205_2500",
+   "group": "eD25",
+   "hero": "coach201-gto",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25205,
+   "hands": 2500,
+   "decisions": 3406,
+   "invalid": 0,
+   "bb100": 45.89,
+   "bb100Adj": 73.66,
+   "sdHand": 14.37,
+   "sdHandAdj": 11.91,
+   "allinHands": 27,
+   "avgMs": 13.2,
+   "maxMs": 153,
+   "maxIters": 5000,
+   "labels": {
+    "fold": 144,
+    "¾": 24,
+    "Pot": 95,
+    "Overbet": 41,
+    "All-in": 34,
+    "check": 358,
+    "⅓": 64,
+    "call": 46,
+    "Raise 2,5×": 14,
+    "Raise Pot": 6,
+    "Raise 3,5×": 2,
+    "½": 17,
+    "andere": 3
+   },
+   "preLabels": {
+    "Open": 369,
+    "fold": 1923,
+    "Iso-Raise": 11,
+    "3-Bet": 75,
+    "check": 11,
+    "call": 154,
+    "4-Bet": 10,
+    "All-in": 5
+   },
+   "classes": {
+    "knapp": 1055,
+    "eindeutig": 373,
+    "klar": 1272,
+    "mehrere": 706
+   },
+   "chartApplied": 1081,
+   "chartGapBB": 224.99,
+   "wallMs": 47371,
+   "usedIn": [
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25206_2500",
+   "group": "eD25",
+   "hero": "gR",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25206,
+   "hands": 2500,
+   "decisions": 3410,
+   "invalid": 0,
+   "bb100": 141.88,
+   "bb100Adj": 126.93,
+   "sdHand": 18.14,
+   "sdHandAdj": 14.46,
+   "allinHands": 26,
+   "avgMs": 22.7,
+   "maxMs": 181,
+   "maxIters": 5000,
+   "labels": {
+    "¾": 32,
+    "All-in": 38,
+    "⅓": 61,
+    "fold": 147,
+    "½": 42,
+    "check": 341,
+    "Pot": 107,
+    "call": 41,
+    "Overbet": 25,
+    "Raise 2,5×": 8,
+    "Raise Pot": 4,
+    "andere": 1,
+    "Raise 3,5×": 1
+   },
+   "preLabels": {
+    "fold": 1953,
+    "3-Bet": 83,
+    "Open": 336,
+    "call": 162,
+    "All-in": 4,
+    "Iso-Raise": 7,
+    "4-Bet": 11,
+    "check": 6
+   },
+   "classes": {
+    "mehrere": 833,
+    "knapp": 906,
+    "klar": 1298,
+    "eindeutig": 373
+   },
+   "chartApplied": 1060,
+   "chartGapBB": 229.08,
+   "wallMs": 80137,
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gD1_p25-D25_gemischt_100BB_s25206_2500",
+   "group": "eD25",
+   "hero": "gD1",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25206,
+   "hands": 2500,
+   "decisions": 3409,
+   "invalid": 0,
+   "bb100": 138.1,
+   "bb100Adj": 115.53,
+   "sdHand": 17.77,
+   "sdHandAdj": 13.98,
+   "allinHands": 25,
+   "avgMs": 22.5,
+   "maxMs": 175,
+   "maxIters": 5000,
+   "labels": {
+    "Pot": 82,
+    "All-in": 48,
+    "⅓": 61,
+    "fold": 147,
+    "½": 35,
+    "check": 348,
+    "¾": 40,
+    "call": 37,
+    "Overbet": 36,
+    "Raise 2,5×": 8,
+    "Raise Pot": 4,
+    "Raise 3,5×": 1
+   },
+   "preLabels": {
+    "fold": 1953,
+    "3-Bet": 83,
+    "Open": 336,
+    "call": 162,
+    "All-in": 4,
+    "Iso-Raise": 7,
+    "4-Bet": 11,
+    "check": 6
+   },
+   "classes": {
+    "mehrere": 833,
+    "knapp": 912,
+    "klar": 1282,
+    "eindeutig": 382
+   },
+   "chartApplied": 1060,
+   "chartGapBB": 229.08,
+   "wallMs": 79456,
+   "usedIn": [
+    "eD25-gD1"
+   ]
+  },
+  {
+   "id": "eD25_gD2_p25-D25_gemischt_100BB_s25206_2500",
+   "group": "eD25",
+   "hero": "gD2",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25206,
+   "hands": 2500,
+   "decisions": 3430,
+   "invalid": 0,
+   "bb100": 137.2,
+   "bb100Adj": 110.82,
+   "sdHand": 17.92,
+   "sdHandAdj": 14.17,
+   "allinHands": 28,
+   "avgMs": 22.4,
+   "maxMs": 233,
+   "maxIters": 5000,
+   "labels": {
+    "Pot": 98,
+    "All-in": 53,
+    "check": 385,
+    "fold": 154,
+    "½": 23,
+    "⅓": 46,
+    "call": 39,
+    "Overbet": 38,
+    "Raise 2,5×": 11,
+    "¾": 17,
+    "Raise Pot": 4
+   },
+   "preLabels": {
+    "fold": 1953,
+    "3-Bet": 83,
+    "Open": 336,
+    "call": 162,
+    "All-in": 4,
+    "Iso-Raise": 7,
+    "4-Bet": 11,
+    "check": 6
+   },
+   "classes": {
+    "mehrere": 729,
+    "knapp": 1030,
+    "klar": 1277,
+    "eindeutig": 394
+   },
+   "chartApplied": 1060,
+   "chartGapBB": 229.08,
+   "wallMs": 79475,
+   "usedIn": [
+    "eD25-gD2"
+   ]
+  },
+  {
+   "id": "eD25_coach201-gto_p25-D25_gemischt_100BB_s25206_2500",
+   "group": "eD25",
+   "hero": "coach201-gto",
+   "cond": "p25:D25|gemischt|100",
+   "seed": 25206,
+   "hands": 2500,
+   "decisions": 3357,
+   "invalid": 0,
+   "bb100": 140.78,
+   "bb100Adj": 116.5,
+   "sdHand": 17.45,
+   "sdHandAdj": 13.53,
+   "allinHands": 28,
+   "avgMs": 13.4,
+   "maxMs": 189,
+   "maxIters": 5000,
+   "labels": {
+    "Pot": 96,
+    "All-in": 48,
+    "⅓": 63,
+    "call": 39,
+    "Raise 2,5×": 7,
+    "check": 343,
+    "¾": 16,
+    "½": 21,
+    "fold": 117,
+    "Overbet": 37,
+    "Raise 3,5×": 1,
+    "andere": 1,
+    "Raise Pot": 4
+   },
+   "preLabels": {
+    "fold": 1993,
+    "3-Bet": 82,
+    "Open": 336,
+    "call": 125,
+    "All-in": 4,
+    "Iso-Raise": 7,
+    "4-Bet": 11,
+    "check": 6
+   },
+   "classes": {
+    "mehrere": 724,
+    "knapp": 988,
+    "klar": 1278,
+    "eindeutig": 367
+   },
+   "chartApplied": 1046,
+   "chartGapBB": 207.08,
+   "wallMs": 47400,
+   "usedIn": [
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+   "group": "eE",
+   "hero": "gR",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25211,
+   "hands": 2500,
+   "decisions": 3533,
+   "invalid": 0,
+   "bb100": 66.38,
+   "bb100Adj": 52.95,
+   "sdHand": 12.05,
+   "sdHandAdj": 10.68,
+   "allinHands": 20,
+   "avgMs": 21.4,
+   "maxMs": 219,
+   "maxIters": 5000,
+   "labels": {
+    "fold": 119,
+    "Pot": 126,
+    "call": 50,
+    "¾": 39,
+    "Overbet": 33,
+    "All-in": 22,
+    "Raise 2,5×": 9,
+    "check": 395,
+    "Raise Pot": 6,
+    "½": 66,
+    "⅓": 101,
+    "Raise 3,5×": 2
+   },
+   "preLabels": {
+    "fold": 1893,
+    "Iso-Raise": 56,
+    "Open": 321,
+    "call": 155,
+    "3-Bet": 71,
+    "check": 54,
+    "4-Bet": 8,
+    "All-in": 7
+   },
+   "classes": {
+    "knapp": 1036,
+    "klar": 1256,
+    "mehrere": 910,
+    "eindeutig": 331
+   },
+   "chartApplied": 1034,
+   "chartGapBB": 257.65,
+   "wallMs": 78264,
+   "usedIn": [
+    "eE-gD1",
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gD1_bots_gemischt_100BB_poolE_s25211_2500",
+   "group": "eE",
+   "hero": "gD1",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25211,
+   "hands": 2500,
+   "decisions": 3529,
+   "invalid": 0,
+   "bb100": 66.62,
+   "bb100Adj": 51.13,
+   "sdHand": 12.21,
+   "sdHandAdj": 10.77,
+   "allinHands": 21,
+   "avgMs": 22.8,
+   "maxMs": 163,
+   "maxIters": 5000,
+   "labels": {
+    "fold": 118,
+    "Pot": 94,
+    "call": 50,
+    "Raise 2,5×": 9,
+    "check": 400,
+    "Raise Pot": 6,
+    "½": 55,
+    "⅓": 102,
+    "Overbet": 52,
+    "¾": 45,
+    "All-in": 31,
+    "Raise 3,5×": 2
+   },
+   "preLabels": {
+    "fold": 1893,
+    "Iso-Raise": 56,
+    "Open": 321,
+    "call": 155,
+    "3-Bet": 71,
+    "check": 54,
+    "4-Bet": 8,
+    "All-in": 7
+   },
+   "classes": {
+    "knapp": 1033,
+    "klar": 1246,
+    "mehrere": 913,
+    "eindeutig": 337
+   },
+   "chartApplied": 1034,
+   "chartGapBB": 257.65,
+   "wallMs": 83083,
+   "usedIn": [
+    "eE-gD1"
+   ]
+  },
+  {
+   "id": "eE_gD2_bots_gemischt_100BB_poolE_s25211_2500",
+   "group": "eE",
+   "hero": "gD2",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25211,
+   "hands": 2500,
+   "decisions": 3541,
+   "invalid": 0,
+   "bb100": 62.72,
+   "bb100Adj": 51.31,
+   "sdHand": 12.3,
+   "sdHandAdj": 10.83,
+   "allinHands": 22,
+   "avgMs": 21.9,
+   "maxMs": 192,
+   "maxIters": 5000,
+   "labels": {
+    "fold": 121,
+    "Pot": 113,
+    "call": 52,
+    "Raise 2,5×": 12,
+    "check": 436,
+    "Raise Pot": 6,
+    "¾": 18,
+    "⅓": 86,
+    "Overbet": 58,
+    "All-in": 35,
+    "½": 37,
+    "Raise 3,5×": 2
+   },
+   "preLabels": {
+    "fold": 1893,
+    "Iso-Raise": 56,
+    "Open": 321,
+    "call": 155,
+    "3-Bet": 71,
+    "check": 54,
+    "4-Bet": 8,
+    "All-in": 7
+   },
+   "classes": {
+    "knapp": 1115,
+    "klar": 1244,
+    "mehrere": 839,
+    "eindeutig": 343
+   },
+   "chartApplied": 1034,
+   "chartGapBB": 257.65,
+   "wallMs": 80111,
+   "usedIn": [
+    "eE-gD2"
+   ]
+  },
+  {
+   "id": "eE_coach201-gto_bots_gemischt_100BB_poolE_s25211_2500",
+   "group": "eE",
+   "hero": "coach201-gto",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25211,
+   "hands": 2500,
+   "decisions": 3469,
+   "invalid": 0,
+   "bb100": 46.15,
+   "bb100Adj": 42.25,
+   "sdHand": 12.33,
+   "sdHandAdj": 10.94,
+   "allinHands": 22,
+   "avgMs": 14,
+   "maxMs": 194,
+   "maxIters": 5000,
+   "labels": {
+    "fold": 100,
+    "Pot": 102,
+    "call": 50,
+    "Raise 2,5×": 11,
+    "check": 391,
+    "Raise Pot": 6,
+    "¾": 21,
+    "⅓": 97,
+    "Overbet": 55,
+    "½": 39,
+    "All-in": 32,
+    "Raise 3,5×": 2
+   },
+   "preLabels": {
+    "fold": 1929,
+    "Open": 319,
+    "Iso-Raise": 42,
+    "call": 133,
+    "3-Bet": 71,
+    "check": 54,
+    "4-Bet": 11,
+    "All-in": 4
+   },
+   "classes": {
+    "knapp": 1084,
+    "klar": 1223,
+    "mehrere": 828,
+    "eindeutig": 334
+   },
+   "chartApplied": 1016,
+   "chartGapBB": 220.57,
+   "wallMs": 51408,
+   "usedIn": [
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+   "group": "eE",
+   "hero": "gR",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25212,
+   "hands": 2500,
+   "decisions": 3517,
+   "invalid": 0,
+   "bb100": -3.91,
+   "bb100Adj": -0.71,
+   "sdHand": 10.21,
+   "sdHandAdj": 8.95,
+   "allinHands": 14,
+   "avgMs": 20.1,
+   "maxMs": 165,
+   "maxIters": 5000,
+   "labels": {
+    "Pot": 105,
+    "⅓": 78,
+    "check": 388,
+    "¾": 34,
+    "All-in": 16,
+    "fold": 154,
+    "Overbet": 27,
+    "call": 66,
+    "½": 40,
+    "Raise 2,5×": 9,
+    "Raise Pot": 7,
+    "Raise 3,5×": 1
+   },
+   "preLabels": {
+    "fold": 1919,
+    "3-Bet": 84,
+    "Open": 289,
+    "call": 203,
+    "4-Bet": 16,
+    "check": 45,
+    "Iso-Raise": 33,
+    "All-in": 3
+   },
+   "classes": {
+    "mehrere": 866,
+    "klar": 1269,
+    "knapp": 1071,
+    "eindeutig": 311
+   },
+   "chartApplied": 1043,
+   "chartGapBB": 259.29,
+   "wallMs": 73203,
+   "usedIn": [
+    "eE-gD1",
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gD1_bots_gemischt_100BB_poolE_s25212_2500",
+   "group": "eE",
+   "hero": "gD1",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25212,
+   "hands": 2500,
+   "decisions": 3517,
+   "invalid": 0,
+   "bb100": -19.41,
+   "bb100Adj": -14.88,
+   "sdHand": 10.44,
+   "sdHandAdj": 9.1,
+   "allinHands": 15,
+   "avgMs": 20.6,
+   "maxMs": 159,
+   "maxIters": 5000,
+   "labels": {
+    "Pot": 76,
+    "⅓": 78,
+    "check": 392,
+    "Overbet": 44,
+    "All-in": 19,
+    "fold": 156,
+    "call": 65,
+    "Raise 2,5×": 9,
+    "½": 36,
+    "¾": 42,
+    "Raise Pot": 7,
+    "Raise 3,5×": 1
+   },
+   "preLabels": {
+    "fold": 1919,
+    "3-Bet": 84,
+    "Open": 289,
+    "call": 203,
+    "4-Bet": 16,
+    "check": 45,
+    "Iso-Raise": 33,
+    "All-in": 3
+   },
+   "classes": {
+    "mehrere": 867,
+    "klar": 1255,
+    "knapp": 1070,
+    "eindeutig": 325
+   },
+   "chartApplied": 1043,
+   "chartGapBB": 259.29,
+   "wallMs": 74849,
+   "usedIn": [
+    "eE-gD1"
+   ]
+  },
+  {
+   "id": "eE_gD2_bots_gemischt_100BB_poolE_s25212_2500",
+   "group": "eE",
+   "hero": "gD2",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25212,
+   "hands": 2500,
+   "decisions": 3521,
+   "invalid": 0,
+   "bb100": -20.55,
+   "bb100Adj": -16.47,
+   "sdHand": 10.29,
+   "sdHandAdj": 8.88,
+   "allinHands": 16,
+   "avgMs": 19.6,
+   "maxMs": 204,
+   "maxIters": 5000,
+   "labels": {
+    "Pot": 84,
+    "⅓": 75,
+    "check": 405,
+    "Overbet": 52,
+    "All-in": 24,
+    "fold": 159,
+    "call": 65,
+    "Raise 2,5×": 11,
+    "¾": 23,
+    "½": 23,
+    "Raise Pot": 7,
+    "Raise 3,5×": 1
+   },
+   "preLabels": {
+    "fold": 1919,
+    "3-Bet": 84,
+    "Open": 289,
+    "call": 203,
+    "4-Bet": 16,
+    "check": 45,
+    "Iso-Raise": 33,
+    "All-in": 3
+   },
+   "classes": {
+    "mehrere": 764,
+    "klar": 1254,
+    "knapp": 1170,
+    "eindeutig": 333
+   },
+   "chartApplied": 1043,
+   "chartGapBB": 259.29,
+   "wallMs": 71320,
+   "usedIn": [
+    "eE-gD2"
+   ]
+  },
+  {
+   "id": "eE_coach201-gto_bots_gemischt_100BB_poolE_s25212_2500",
+   "group": "eE",
+   "hero": "coach201-gto",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25212,
+   "hands": 2500,
+   "decisions": 3410,
+   "invalid": 0,
+   "bb100": -20.39,
+   "bb100Adj": -18.88,
+   "sdHand": 10.56,
+   "sdHandAdj": 9.12,
+   "allinHands": 16,
+   "avgMs": 11.3,
+   "maxMs": 164,
+   "maxIters": 4200,
+   "labels": {
+    "Pot": 80,
+    "⅓": 79,
+    "check": 342,
+    "Overbet": 46,
+    "fold": 131,
+    "All-in": 23,
+    "Raise 2,5×": 12,
+    "call": 55,
+    "½": 26,
+    "¾": 18,
+    "Raise Pot": 9,
+    "Raise 3,5×": 1
+   },
+   "preLabels": {
+    "fold": 1968,
+    "3-Bet": 84,
+    "Open": 289,
+    "call": 165,
+    "4-Bet": 15,
+    "check": 42,
+    "Iso-Raise": 23,
+    "All-in": 2
+   },
+   "classes": {
+    "mehrere": 752,
+    "klar": 1227,
+    "knapp": 1102,
+    "eindeutig": 329
+   },
+   "chartApplied": 1023,
+   "chartGapBB": 220.18,
+   "wallMs": 40753,
+   "usedIn": [
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+   "group": "eE",
+   "hero": "gR",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25213,
+   "hands": 2500,
+   "decisions": 3528,
+   "invalid": 0,
+   "bb100": 11.91,
+   "bb100Adj": 23.61,
+   "sdHand": 11.15,
+   "sdHandAdj": 8.84,
+   "allinHands": 18,
+   "avgMs": 19.3,
+   "maxMs": 172,
+   "maxIters": 5000,
+   "labels": {
+    "check": 423,
+    "fold": 132,
+    "Pot": 126,
+    "⅓": 69,
+    "Overbet": 30,
+    "call": 69,
+    "¾": 33,
+    "½": 47,
+    "All-in": 21,
+    "Raise Pot": 8,
+    "Raise 2,5×": 5
+   },
+   "preLabels": {
+    "check": 36,
+    "call": 187,
+    "fold": 1876,
+    "Open": 330,
+    "Iso-Raise": 39,
+    "3-Bet": 88,
+    "All-in": 4,
+    "4-Bet": 5
+   },
+   "classes": {
+    "klar": 1264,
+    "mehrere": 837,
+    "knapp": 1113,
+    "eindeutig": 314
+   },
+   "chartApplied": 1039,
+   "chartGapBB": 257.97,
+   "wallMs": 70585,
+   "usedIn": [
+    "eE-gD1",
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gD1_bots_gemischt_100BB_poolE_s25213_2500",
+   "group": "eE",
+   "hero": "gD1",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25213,
+   "hands": 2500,
+   "decisions": 3524,
+   "invalid": 0,
+   "bb100": 25.99,
+   "bb100Adj": 25.82,
+   "sdHand": 10.72,
+   "sdHandAdj": 8.68,
+   "allinHands": 17,
+   "avgMs": 19.7,
+   "maxMs": 172,
+   "maxIters": 5000,
+   "labels": {
+    "check": 428,
+    "fold": 133,
+    "Pot": 93,
+    "⅓": 68,
+    "Overbet": 46,
+    "call": 63,
+    "¾": 39,
+    "½": 44,
+    "All-in": 32,
+    "Raise Pot": 8,
+    "Raise 2,5×": 5
+   },
+   "preLabels": {
+    "check": 36,
+    "call": 187,
+    "fold": 1876,
+    "Open": 330,
+    "Iso-Raise": 39,
+    "3-Bet": 88,
+    "All-in": 4,
+    "4-Bet": 5
+   },
+   "classes": {
+    "klar": 1240,
+    "mehrere": 838,
+    "knapp": 1122,
+    "eindeutig": 324
+   },
+   "chartApplied": 1039,
+   "chartGapBB": 257.97,
+   "wallMs": 71608,
+   "usedIn": [
+    "eE-gD1"
+   ]
+  },
+  {
+   "id": "eE_gD2_bots_gemischt_100BB_poolE_s25213_2500",
+   "group": "eE",
+   "hero": "gD2",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25213,
+   "hands": 2500,
+   "decisions": 3539,
+   "invalid": 0,
+   "bb100": 18.89,
+   "bb100Adj": 18.72,
+   "sdHand": 11.09,
+   "sdHandAdj": 9.12,
+   "allinHands": 17,
+   "avgMs": 20,
+   "maxMs": 165,
+   "maxIters": 5000,
+   "labels": {
+    "check": 447,
+    "fold": 135,
+    "Pot": 97,
+    "⅓": 65,
+    "Overbet": 57,
+    "call": 67,
+    "½": 39,
+    "All-in": 31,
+    "¾": 21,
+    "Raise Pot": 9,
+    "Raise 2,5×": 6
+   },
+   "preLabels": {
+    "check": 36,
+    "call": 187,
+    "fold": 1876,
+    "Open": 330,
+    "Iso-Raise": 39,
+    "3-Bet": 88,
+    "All-in": 4,
+    "4-Bet": 5
+   },
+   "classes": {
+    "klar": 1242,
+    "mehrere": 771,
+    "knapp": 1192,
+    "eindeutig": 334
+   },
+   "chartApplied": 1039,
+   "chartGapBB": 257.97,
+   "wallMs": 73012,
+   "usedIn": [
+    "eE-gD2"
+   ]
+  },
+  {
+   "id": "eE_coach201-gto_bots_gemischt_100BB_poolE_s25213_2500",
+   "group": "eE",
+   "hero": "coach201-gto",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25213,
+   "hands": 2500,
+   "decisions": 3430,
+   "invalid": 0,
+   "bb100": 16.42,
+   "bb100Adj": 11.62,
+   "sdHand": 9.92,
+   "sdHandAdj": 8.65,
+   "allinHands": 16,
+   "avgMs": 12.4,
+   "maxMs": 248,
+   "maxIters": 4096,
+   "labels": {
+    "check": 391,
+    "fold": 106,
+    "Pot": 92,
+    "call": 54,
+    "⅓": 61,
+    "Overbet": 54,
+    "½": 35,
+    "All-in": 22,
+    "¾": 24,
+    "Raise 2,5×": 10,
+    "Raise Pot": 8
+   },
+   "preLabels": {
+    "check": 36,
+    "call": 155,
+    "fold": 1932,
+    "Open": 325,
+    "3-Bet": 92,
+    "Iso-Raise": 24,
+    "4-Bet": 6,
+    "All-in": 3
+   },
+   "classes": {
+    "klar": 1217,
+    "mehrere": 756,
+    "knapp": 1125,
+    "eindeutig": 332
+   },
+   "chartApplied": 1013,
+   "chartGapBB": 220.89,
+   "wallMs": 44735,
+   "usedIn": [
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gR_bots_gemischt_100BB_poolE_s25214_2500",
+   "group": "eE",
+   "hero": "gR",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25214,
+   "hands": 2500,
+   "decisions": 3538,
+   "invalid": 0,
+   "bb100": 10.84,
+   "bb100Adj": 7.45,
+   "sdHand": 10.3,
+   "sdHandAdj": 9.2,
+   "allinHands": 14,
+   "avgMs": 20.5,
+   "maxMs": 272,
+   "maxIters": 5000,
+   "labels": {
+    "⅓": 79,
+    "½": 43,
+    "check": 452,
+    "¾": 41,
+    "fold": 128,
+    "Pot": 109,
+    "All-in": 17,
+    "Overbet": 34,
+    "call": 58,
+    "Raise 2,5×": 8,
+    "Raise Pot": 4
+   },
+   "preLabels": {
+    "fold": 1902,
+    "3-Bet": 90,
+    "Open": 304,
+    "call": 174,
+    "check": 46,
+    "Iso-Raise": 38,
+    "4-Bet": 7,
+    "All-in": 4
+   },
+   "classes": {
+    "mehrere": 846,
+    "knapp": 1095,
+    "klar": 1303,
+    "eindeutig": 294
+   },
+   "chartApplied": 1072,
+   "chartGapBB": 254.36,
+   "wallMs": 74839,
+   "usedIn": [
+    "eE-gD1",
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gD1_bots_gemischt_100BB_poolE_s25214_2500",
+   "group": "eE",
+   "hero": "gD1",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25214,
+   "hands": 2500,
+   "decisions": 3536,
+   "invalid": 0,
+   "bb100": 12.83,
+   "bb100Adj": 3.24,
+   "sdHand": 10.03,
+   "sdHandAdj": 8.79,
+   "allinHands": 14,
+   "avgMs": 20,
+   "maxMs": 160,
+   "maxIters": 5000,
+   "labels": {
+    "⅓": 79,
+    "½": 40,
+    "check": 464,
+    "¾": 39,
+    "fold": 131,
+    "Overbet": 49,
+    "All-in": 19,
+    "Pot": 86,
+    "call": 53,
+    "Raise 2,5×": 8,
+    "Raise Pot": 3
+   },
+   "preLabels": {
+    "fold": 1902,
+    "3-Bet": 90,
+    "Open": 304,
+    "call": 174,
+    "check": 46,
+    "Iso-Raise": 38,
+    "4-Bet": 7,
+    "All-in": 4
+   },
+   "classes": {
+    "mehrere": 854,
+    "knapp": 1092,
+    "klar": 1297,
+    "eindeutig": 293
+   },
+   "chartApplied": 1072,
+   "chartGapBB": 254.36,
+   "wallMs": 73219,
+   "usedIn": [
+    "eE-gD1"
+   ]
+  },
+  {
+   "id": "eE_gD2_bots_gemischt_100BB_poolE_s25214_2500",
+   "group": "eE",
+   "hero": "gD2",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25214,
+   "hands": 2500,
+   "decisions": 3550,
+   "invalid": 0,
+   "bb100": 5.05,
+   "bb100Adj": -2.75,
+   "sdHand": 10.51,
+   "sdHandAdj": 9.19,
+   "allinHands": 15,
+   "avgMs": 20.1,
+   "maxMs": 194,
+   "maxIters": 5000,
+   "labels": {
+    "check": 481,
+    "⅓": 74,
+    "Pot": 103,
+    "fold": 133,
+    "Overbet": 54,
+    "All-in": 20,
+    "Raise 2,5×": 10,
+    "call": 53,
+    "½": 34,
+    "¾": 20,
+    "Raise Pot": 3
+   },
+   "preLabels": {
+    "fold": 1902,
+    "3-Bet": 90,
+    "Open": 304,
+    "call": 174,
+    "check": 46,
+    "Iso-Raise": 38,
+    "4-Bet": 7,
+    "All-in": 4
+   },
+   "classes": {
+    "mehrere": 774,
+    "knapp": 1180,
+    "klar": 1290,
+    "eindeutig": 306
+   },
+   "chartApplied": 1072,
+   "chartGapBB": 254.36,
+   "wallMs": 73900,
+   "usedIn": [
+    "eE-gD2"
+   ]
+  },
+  {
+   "id": "eE_coach201-gto_bots_gemischt_100BB_poolE_s25214_2500",
+   "group": "eE",
+   "hero": "coach201-gto",
+   "cond": "bots|gemischt|100|E",
+   "seed": 25214,
+   "hands": 2500,
+   "decisions": 3452,
+   "invalid": 0,
+   "bb100": -3.05,
+   "bb100Adj": -8.3,
+   "sdHand": 10.52,
+   "sdHandAdj": 9.16,
+   "allinHands": 16,
+   "avgMs": 13,
+   "maxMs": 150,
+   "maxIters": 4800,
+   "labels": {
+    "check": 436,
+    "⅓": 66,
+    "Pot": 94,
+    "Raise 2,5×": 24,
+    "Overbet": 52,
+    "All-in": 23,
+    "¾": 21,
+    "call": 41,
+    "fold": 95,
+    "½": 38,
+    "Raise Pot": 3
+   },
+   "preLabels": {
+    "fold": 1946,
+    "3-Bet": 91,
+    "Open": 304,
+    "call": 139,
+    "check": 46,
+    "Iso-Raise": 23,
+    "4-Bet": 7,
+    "All-in": 3
+   },
+   "classes": {
+    "mehrere": 776,
+    "knapp": 1136,
+    "klar": 1251,
+    "eindeutig": 289
+   },
+   "chartApplied": 1043,
+   "chartGapBB": 205.15,
+   "wallMs": 47203,
+   "usedIn": [
+    "eE-coach201-gto"
+   ]
+  }
+ ],
+ "absolute": [
+  {
+   "group": "eD25",
+   "hero": "coach201-gto",
+   "heroName": "Coach 2.0.1 (gleichgewichtsnah)",
+   "cond": "p25:D25|gemischt|100",
+   "condName": "p25:D25, 100 BB",
+   "startBB": 100,
+   "runs": [
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "seeds": [
+    25201,
+    25202,
+    25203,
+    25204,
+    25205,
+    25206
+   ],
+   "adj": {
+    "bb100": 109.31,
+    "lo": 88.44,
+    "hi": 131.63,
+    "se": 11.02,
+    "hands": 15000,
+    "blocks": 30
+   },
+   "raw": {
+    "bb100": 96.31,
+    "lo": 71.95,
+    "hi": 122.18,
+    "se": 13.15,
+    "hands": 15000,
+    "blocks": 30
+   },
+   "decisions": 20543,
+   "invalid": 0
+  },
+  {
+   "group": "eD25",
+   "hero": "gD1",
+   "heroName": "gleichgewichtsnah, D1: Größenkorrektur auch für Bets",
+   "cond": "p25:D25|gemischt|100",
+   "condName": "p25:D25, 100 BB",
+   "startBB": 100,
+   "runs": [
+    "eD25_gD1_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "seeds": [
+    25201,
+    25202,
+    25203,
+    25204,
+    25205,
+    25206
+   ],
+   "adj": {
+    "bb100": 111.23,
+    "lo": 85.73,
+    "hi": 136.26,
+    "se": 12.99,
+    "hands": 15000,
+    "blocks": 30
+   },
+   "raw": {
+    "bb100": 96.75,
+    "lo": 66.62,
+    "hi": 126.55,
+    "se": 15.66,
+    "hands": 15000,
+    "blocks": 30
+   },
+   "decisions": 20871,
+   "invalid": 0
+  },
+  {
+   "group": "eD25",
+   "hero": "gD2",
+   "heroName": "gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1",
+   "cond": "p25:D25|gemischt|100",
+   "condName": "p25:D25, 100 BB",
+   "startBB": 100,
+   "runs": [
+    "eD25_gD2_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "seeds": [
+    25201,
+    25202,
+    25203,
+    25204,
+    25205,
+    25206
+   ],
+   "adj": {
+    "bb100": 106.91,
+    "lo": 84.31,
+    "hi": 129.7,
+    "se": 11.64,
+    "hands": 15000,
+    "blocks": 30
+   },
+   "raw": {
+    "bb100": 93.96,
+    "lo": 66.67,
+    "hi": 123.09,
+    "se": 14.55,
+    "hands": 15000,
+    "blocks": 30
+   },
+   "decisions": 20974,
+   "invalid": 0
+  },
+  {
+   "group": "eD25",
+   "hero": "gR",
+   "heroName": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+   "cond": "p25:D25|gemischt|100",
+   "condName": "p25:D25, 100 BB",
+   "startBB": 100,
+   "runs": [
+    "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "seeds": [
+    25201,
+    25202,
+    25203,
+    25204,
+    25205,
+    25206
+   ],
+   "adj": {
+    "bb100": 112.54,
+    "lo": 89.06,
+    "hi": 137.45,
+    "se": 12.26,
+    "hands": 15000,
+    "blocks": 30
+   },
+   "raw": {
+    "bb100": 95.41,
+    "lo": 64.9,
+    "hi": 126.99,
+    "se": 15.93,
+    "hands": 15000,
+    "blocks": 30
+   },
+   "decisions": 20852,
+   "invalid": 0
+  },
+  {
+   "group": "eE",
+   "hero": "coach201-gto",
+   "heroName": "Coach 2.0.1 (gleichgewichtsnah)",
+   "cond": "bots|gemischt|100|E",
+   "condName": "Gegner-KI, gemischt, 100 BB",
+   "startBB": 100,
+   "runs": [
+    "eE_coach201-gto_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_coach201-gto_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_coach201-gto_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_coach201-gto_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "seeds": [
+    25211,
+    25212,
+    25213,
+    25214
+   ],
+   "adj": {
+    "bb100": 6.67,
+    "lo": -9.15,
+    "hi": 23.68,
+    "se": 8.09,
+    "hands": 10000,
+    "blocks": 20
+   },
+   "raw": {
+    "bb100": 9.78,
+    "lo": -4.77,
+    "hi": 23.56,
+    "se": 7.27,
+    "hands": 10000,
+    "blocks": 20
+   },
+   "decisions": 13761,
+   "invalid": 0
+  },
+  {
+   "group": "eE",
+   "hero": "gD1",
+   "heroName": "gleichgewichtsnah, D1: Größenkorrektur auch für Bets",
+   "cond": "bots|gemischt|100|E",
+   "condName": "Gegner-KI, gemischt, 100 BB",
+   "startBB": 100,
+   "runs": [
+    "eE_gD1_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gD1_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gD1_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gD1_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "seeds": [
+    25211,
+    25212,
+    25213,
+    25214
+   ],
+   "adj": {
+    "bb100": 16.33,
+    "lo": 2.07,
+    "hi": 31.4,
+    "se": 7.58,
+    "hands": 10000,
+    "blocks": 20
+   },
+   "raw": {
+    "bb100": 21.5,
+    "lo": 5.99,
+    "hi": 37.57,
+    "se": 8.33,
+    "hands": 10000,
+    "blocks": 20
+   },
+   "decisions": 14106,
+   "invalid": 0
+  },
+  {
+   "group": "eE",
+   "hero": "gD2",
+   "heroName": "gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1",
+   "cond": "bots|gemischt|100|E",
+   "condName": "Gegner-KI, gemischt, 100 BB",
+   "startBB": 100,
+   "runs": [
+    "eE_gD2_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gD2_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gD2_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gD2_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "seeds": [
+    25211,
+    25212,
+    25213,
+    25214
+   ],
+   "adj": {
+    "bb100": 12.7,
+    "lo": -3.35,
+    "hi": 30.21,
+    "se": 8.47,
+    "hands": 10000,
+    "blocks": 20
+   },
+   "raw": {
+    "bb100": 16.53,
+    "lo": 0.44,
+    "hi": 33.05,
+    "se": 8.36,
+    "hands": 10000,
+    "blocks": 20
+   },
+   "decisions": 14151,
+   "invalid": 0
+  },
+  {
+   "group": "eE",
+   "hero": "gR",
+   "heroName": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+   "cond": "bots|gemischt|100|E",
+   "condName": "Gegner-KI, gemischt, 100 BB",
+   "startBB": 100,
+   "runs": [
+    "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "seeds": [
+    25211,
+    25212,
+    25213,
+    25214
+   ],
+   "adj": {
+    "bb100": 20.83,
+    "lo": 4.23,
+    "hi": 37.01,
+    "se": 8.32,
+    "hands": 10000,
+    "blocks": 20
+   },
+   "raw": {
+    "bb100": 21.3,
+    "lo": 4.71,
+    "hi": 38.72,
+    "se": 8.73,
+    "hands": 10000,
+    "blocks": 20
+   },
+   "decisions": 14116,
+   "invalid": 0
+  }
+ ],
+ "comparisons": [
+  {
+   "id": "eD25-gD1",
+   "title": "eD25: gleichgewichtsnah, D1: Größenkorrektur auch für Bets gegen R",
+   "group": "eD25",
+   "a": "gD1",
+   "b": "gR",
+   "aName": "gleichgewichtsnah, D1: Größenkorrektur auch für Bets",
+   "bName": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+   "adj": {
+    "diff": -1.3,
+    "lo": -7.23,
+    "hi": 4.61,
+    "se": 2.96,
+    "hands": 15000,
+    "pairs": 6,
+    "blocks": 30
+   },
+   "raw": {
+    "diff": 1.34,
+    "lo": -4.65,
+    "hi": 6.76,
+    "se": 2.87,
+    "hands": 15000,
+    "pairs": 6,
+    "blocks": 30
+   },
+   "decisionsA": 20871,
+   "decisionsB": 20852,
+   "invalidA": 0,
+   "invalidB": 0,
+   "seeds": [
+    25201,
+    25202,
+    25203,
+    25204,
+    25205,
+    25206
+   ],
+   "runsA": [
+    "eD25_gD1_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gD1_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "runsB": [
+    "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "verdict": "nicht belegt",
+   "aAhead": 3,
+   "split": {},
+   "sharedRuns": [
+    "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "sharedWith": [
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE-gD1",
+   "title": "eE: gleichgewichtsnah, D1: Größenkorrektur auch für Bets gegen R",
+   "group": "eE",
+   "a": "gD1",
+   "b": "gR",
+   "aName": "gleichgewichtsnah, D1: Größenkorrektur auch für Bets",
+   "bName": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+   "adj": {
+    "diff": -4.5,
+    "lo": -10.31,
+    "hi": 0.35,
+    "se": 2.78,
+    "hands": 10000,
+    "pairs": 4,
+    "blocks": 20
+   },
+   "raw": {
+    "diff": 0.2,
+    "lo": -6.13,
+    "hi": 5.91,
+    "se": 3.13,
+    "hands": 10000,
+    "pairs": 4,
+    "blocks": 20
+   },
+   "decisionsA": 14106,
+   "decisionsB": 14116,
+   "invalidA": 0,
+   "invalidB": 0,
+   "seeds": [
+    25211,
+    25212,
+    25213,
+    25214
+   ],
+   "runsA": [
+    "eE_gD1_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gD1_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gD1_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gD1_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "runsB": [
+    "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "verdict": "nicht belegt",
+   "aAhead": 1,
+   "split": {},
+   "sharedRuns": [
+    "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "sharedWith": [
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25-gD2",
+   "title": "eD25: gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1 gegen R",
+   "group": "eD25",
+   "a": "gD2",
+   "b": "gR",
+   "aName": "gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1",
+   "bName": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+   "adj": {
+    "diff": -5.63,
+    "lo": -12.1,
+    "hi": 1.38,
+    "se": 3.51,
+    "hands": 15000,
+    "pairs": 6,
+    "blocks": 30
+   },
+   "raw": {
+    "diff": -1.45,
+    "lo": -9.09,
+    "hi": 6.79,
+    "se": 4.06,
+    "hands": 15000,
+    "pairs": 6,
+    "blocks": 30
+   },
+   "decisionsA": 20974,
+   "decisionsB": 20852,
+   "invalidA": 0,
+   "invalidB": 0,
+   "seeds": [
+    25201,
+    25202,
+    25203,
+    25204,
+    25205,
+    25206
+   ],
+   "runsA": [
+    "eD25_gD2_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gD2_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "runsB": [
+    "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "verdict": "nicht belegt",
+   "aAhead": 2,
+   "split": {},
+   "sharedRuns": [
+    "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "sharedWith": [
+    "eD25-gD1",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE-gD2",
+   "title": "eE: gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1 gegen R",
+   "group": "eE",
+   "a": "gD2",
+   "b": "gR",
+   "aName": "gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1",
+   "bName": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+   "adj": {
+    "diff": -8.12,
+    "lo": -15.5,
+    "hi": -1.14,
+    "se": 3.71,
+    "hands": 10000,
+    "pairs": 4,
+    "blocks": 20
+   },
+   "raw": {
+    "diff": -4.78,
+    "lo": -12.12,
+    "hi": 1.86,
+    "se": 3.61,
+    "hands": 10000,
+    "pairs": 4,
+    "blocks": 20
+   },
+   "decisionsA": 14151,
+   "decisionsB": 14116,
+   "invalidA": 0,
+   "invalidB": 0,
+   "seeds": [
+    25211,
+    25212,
+    25213,
+    25214
+   ],
+   "runsA": [
+    "eE_gD2_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gD2_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gD2_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gD2_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "runsB": [
+    "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "verdict": "belegt schlechter",
+   "aAhead": 0,
+   "split": {},
+   "sharedRuns": [
+    "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "sharedWith": [
+    "eE-gD1",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25-coach201-gto",
+   "title": "eD25: R gegen 2.0.1",
+   "group": "eD25",
+   "a": "gR",
+   "b": "coach201-gto",
+   "aName": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+   "bName": "Coach 2.0.1 (gleichgewichtsnah)",
+   "adj": {
+    "diff": 3.23,
+    "lo": -5.83,
+    "hi": 12.88,
+    "se": 4.85,
+    "hands": 15000,
+    "pairs": 6,
+    "blocks": 30
+   },
+   "raw": {
+    "diff": -0.9,
+    "lo": -12.73,
+    "hi": 11.74,
+    "se": 6.45,
+    "hands": 15000,
+    "pairs": 6,
+    "blocks": 30
+   },
+   "decisionsA": 20852,
+   "decisionsB": 20543,
+   "invalidA": 0,
+   "invalidB": 0,
+   "seeds": [
+    25201,
+    25202,
+    25203,
+    25204,
+    25205,
+    25206
+   ],
+   "runsA": [
+    "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "runsB": [
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_coach201-gto_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "verdict": "nicht belegt",
+   "aAhead": 5,
+   "split": {},
+   "sharedRuns": [
+    "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+    "eD25_gR_p25-D25_gemischt_100BB_s25206_2500"
+   ],
+   "sharedWith": [
+    "eD25-gD1",
+    "eD25-gD2"
+   ]
+  },
+  {
+   "id": "eE-coach201-gto",
+   "title": "eE: R gegen 2.0.1",
+   "group": "eE",
+   "a": "gR",
+   "b": "coach201-gto",
+   "aName": "gleichgewichtsnah, Produkt 2.3.1 (R)",
+   "bName": "Coach 2.0.1 (gleichgewichtsnah)",
+   "adj": {
+    "diff": 14.15,
+    "lo": 6.52,
+    "hi": 22.04,
+    "se": 3.99,
+    "hands": 10000,
+    "pairs": 4,
+    "blocks": 20
+   },
+   "raw": {
+    "diff": 11.52,
+    "lo": 0.52,
+    "hi": 21.55,
+    "se": 5.48,
+    "hands": 10000,
+    "pairs": 4,
+    "blocks": 20
+   },
+   "decisionsA": 14116,
+   "decisionsB": 13761,
+   "invalidA": 0,
+   "invalidB": 0,
+   "seeds": [
+    25211,
+    25212,
+    25213,
+    25214
+   ],
+   "runsA": [
+    "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "runsB": [
+    "eE_coach201-gto_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_coach201-gto_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_coach201-gto_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_coach201-gto_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "verdict": "belegt besser",
+   "aAhead": 4,
+   "split": {},
+   "sharedRuns": [
+    "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+    "eE_gR_bots_gemischt_100BB_poolE_s25214_2500"
+   ],
+   "sharedWith": [
+    "eE-gD1",
+    "eE-gD2"
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25201_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25202_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25203_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25204_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25205_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eD25_gR_p25-D25_gemischt_100BB_s25206_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eD25-gD1",
+    "eD25-gD2",
+    "eD25-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gR_bots_gemischt_100BB_poolE_s25211_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eE-gD1",
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gR_bots_gemischt_100BB_poolE_s25212_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eE-gD1",
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gR_bots_gemischt_100BB_poolE_s25213_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eE-gD1",
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  },
+  {
+   "id": "eE_gR_bots_gemischt_100BB_poolE_s25214_2500",
+   "hero": "gR",
+   "usedIn": [
+    "eE-gD1",
+    "eE-gD2",
+    "eE-coach201-gto"
+   ]
+  }
+ ],
+ "totals": {
+  "runs": 40,
+  "hands": 100000,
+  "coachDecisions": 139374,
+  "invalidCoach": 0,
+  "cpuSeconds": 2841
+ }
+}

@@ -76,3 +76,26 @@ Kriterien oder erneute Optimierung auf F25 umgedeutet; F25 ist nach der Auswertu
 Lauf mit 2.500 Händen ≈ 55–70 s, 3 Prozesse parallel. Entwicklung 40 Läufe (≈ 15 min), Wahl 30 Läufe (≈ 11 min), Finale 80 + 48 (+ 24 + 48)
 Läufe (≈ 50–75 min). Fehler im Lauf: drei Versuche, danach entfällt der Seed für alle Helden. Während der finalen Läufe keine Änderung an Engine-
 oder Testdateien (eigener Arbeitsbaum des eingefrorenen Commits). Höchstens zwei Entwicklungszyklen für D; bei Abbruch bleibt R.
+
+## 6. Ergebnis der Entwicklung und Ergänzung vor dem Einfrieren (nach dev25)
+
+dev25 (`tests/results/strategy-dev25.json`), Differenzen BB/100:
+
+| Gruppe | D1 − R | D2 − R | R − 2.0.1 |
+|---|---|---|---|
+| D25 | −1,30 [−7,23; 4,61] | −5,63 [−12,10; 1,38] | +3,23 [−5,83; 12,88] |
+| E (Gegner-KI) | −4,50 [−10,31; 0,35] | −8,12 [−15,50; −1,14] | +14,15 [6,52; 22,04] |
+
+Regel aus §3: Keine Variante liegt auf D25 über R → **kein Kandidat, R bleibt**, der Wahlzyklus (sel25) entfällt. Auf der neuen Familie D25 zeigt
+R keinen Rückstand gegen 2.0.1; der Rückstand auf Va23 (−25,3) hängt von der Gegnerfamilie ab.
+
+**Prüfbefund B23-9 behoben** (`coach.js`, Equity je Kombination der gleichgewichtsnahen Range mit eigenem Zufallsstrom und festem Budgetanteil
+75 %). Die Korrektur ändert die Monte-Carlo-Ströme **beider** Modi; der exploitative Modus ist damit nicht mehr bitgleich mit 2.3.1.
+Zusätzliche Prüfungen in fin25 (Gegner-KI 2.2, ganzer Pool, Seeds 25651–25670, je 50.000 Hände, 2.3.1 aus `Sicherung_…_RC_2.3.1`):
+
+| Kennung | Vergleich | Kriterium |
+|---|---|---|
+| E1 | Coach 2.3.2 gegen Coach 2.3.1 (exploitativ) | keine wesentliche Regression: untere Grenze > −5 BB/100 |
+| G1 | gleichgewichtsnah 2.3.2 gegen 2.3.1 | keine wesentliche Regression: untere Grenze > −5 BB/100 |
+
+F4 entfällt (kein neuer Kandidat); F3 prüft den Produktstand. P4N entfällt. Version 2.3.2.
