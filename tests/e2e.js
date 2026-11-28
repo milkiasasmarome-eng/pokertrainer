@@ -149,6 +149,7 @@ async function playHand(page, policy) {
       }
     }
     ok(raised, 'Raise-Situation gefunden');
+    try {   /* 2.3.2: Modus auch im Fehlerfall zurückstellen (sonst Folgefehler in späteren Tests) */
     await page.click('#modes button[data-mode="nachher"]');
     await waitTurnOrNext(page);
     let graded = false;
@@ -159,14 +160,51 @@ async function playHand(page, policy) {
         ok(!/badge c-/.test(await page.innerHTML('#tipBox')) || graded, 'im Modus „nachher“ kein Tipp vor der Aktion');
         if (graded) ok(/Urteil zur vorigen Entscheidung/.test(await page.innerHTML('#tipBox')), 'E23-12: stehendes Urteil beim eigenen Zug als vorige Entscheidung gekennzeichnet');
         await page.click('#bCall');
-        await page.waitForFunction(() => /class="grade /.test(document.getElementById('tipBox').innerHTML), null, { timeout: 5000 }); graded = true;
+        try { await page.waitForFunction(() => /class="grade /.test(document.getElementById('tipBox').innerHTML), null, { timeout: 5000 }); }
+        catch (e) { const d = await page.evaluate(() => { const S = window.PTUI.S; return { tip: document.getElementById('tipBox').innerHTML.slice(0, 300), mode: S.settings.tipMode, done: !!(S.hand && S.hand.done), verdict: !!S.verdict, pending: (S.pendingGrades || []).length, cur: !!S.cur, analysis: !!S.analysis, msg: (document.getElementById('msg') || {}).textContent }; });
+          throw new Error('kein Urteil nach 5 s: ' + JSON.stringify(d)); }
+        graded = true;
       }
     }
     ok(graded, 'Urteil nach der Aktion');
+    } finally { await page.click('#modes button[data-mode="vorher"]'); }
     await page.click('#modes button[data-mode="aus"]');
     ok(/Tipps sind aus/.test(await page.textContent('#tipBox')), 'Modus aus');
     await page.click('#modes button[data-mode="vorher"]');
     await playHand(page);
+  });
+
+  await test('Modus „nachher“: verspätetes Urteil erscheint auch, wenn der Held schon wieder am Zug ist (2.3.2, Befund N-1)', async () => {
+    /* Reproduktion: Analyse künstlich um 1,5 s verzögert, Gegner sehr schnell → das Urteil zur vorigen Entscheidung trifft erst ein, wenn der Held
+       erneut am Zug ist. Vor der Korrektur blieb „Das Urteil erscheint, nachdem du gehandelt hast“ stehen, obwohl das Urteil vorlag. */
+    const old = await page.evaluate(() => { const P = window.PTUI, o = { mode: P.S.settings.tipMode, speed: P.S.settings.speed }; P.__run = P.Analyzer.run;
+      P.Analyzer.run = function () { return P.__run.apply(P.Analyzer, arguments).then(x => new Promise(r => setTimeout(() => r(x), 1500))); }; P.setSetting('speed', 'sehrschnell'); return o; });
+    try {
+      await page.click('#modes button[data-mode="nachher"]');
+      let found = false;
+      for (let h = 0; h < 12 && !found; h++) {
+        if (await page.locator('#bNext').isEnabled()) await page.click('#bNext');
+        for (let i = 0; i < 40 && !found; i++) {
+          const st = await waitTurnOrNext(page); if (st.next) break;
+          const id = await page.evaluate(() => window.PTUI.S.cur && window.PTUI.S.cur.id);
+          await page.click('#bCall');
+          const s2 = await waitTurnOrNext(page);
+          if (!s2.my) continue;
+          const late = await page.evaluate(id => { const S = window.PTUI.S; return S.cur && S.cur.id !== id && !(S.verdict && S.verdict.decision === id); }, id);
+          if (!late) continue;
+          found = true;
+          let shown = true;
+          try { await page.waitForFunction(id => { const S = window.PTUI.S, t = document.getElementById('tipBox').innerHTML; return S.verdict && S.verdict.decision === id && /class="grade /.test(t) && /Urteil zur vorigen Entscheidung/.test(t); }, id, { timeout: 8000 }); }
+          catch (e) { shown = false; }
+          ok(shown, 'verspätetes Urteil sichtbar und als vorige Entscheidung gekennzeichnet');
+        }
+      }
+      ok(found, 'Lage „Urteil trifft nach erneutem Zug ein“ erzeugt');
+    } finally {
+      await page.evaluate(o => { const P = window.PTUI; P.Analyzer.run = P.__run; delete P.__run; P.setSetting('speed', o.speed); }, old);
+      await page.click('#modes button[data-mode="' + old.mode + '"]');
+      await playHand(page);
+    }
   });
 
   await test('Live-Anzeige und Gegnerdetails, Dialog mit Esc schließen', async () => {

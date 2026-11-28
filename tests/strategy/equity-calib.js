@@ -59,7 +59,7 @@ function run(seed, hands, group, root, mode) {
   const recs = [], C = HS.loadEngine(root || path.join(__dirname, '..', '..')), rng = PT.makeRng('calib|' + seed);
   const opts = { seed, hands, startBB: 100, difficulty: 'gemischt', comp: 'bots', hero: { kind: 'coach', root: root || path.join(__dirname, '..', '..'), mode: mode || 'exploit' } };
   if (/^[EVT]$/.test(group)) opts.pool = GROUPS[group];
-  else if (/^(synth:|final|p23|f23)/.test(group)) opts.comp = group;
+  else if (/^(synth:|final|p23|f23|p25)/.test(group)) opts.comp = group;
   if (process.env.PT_ABL) { opts.hero.abl = JSON.parse(process.env.PT_ABL); if (C.ranges.ABL) Object.assign(C.ranges.ABL, opts.hero.abl); }   // 2.3: Variante A/B/C
   opts.onDecision = ({ an, v, h, db }) => {
     if (v.street === 0) return;

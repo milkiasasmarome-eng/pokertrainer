@@ -431,7 +431,7 @@ module.exports = async function (H) {
     await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(1200);
     await p.evaluate(() => window.PTUI.setSetting('speed', 'sehrschnell'));
     await playHand(p); await p.waitForTimeout(500);
-    await seedHeroFirst(p); await p.click('#bNext'); const st = await waitTurnOrNext(p); ok(st.my, 'Hand läuft, Held am Zug');   /* 2.3.2: fester Seed statt Wiederholung */
+    await seedHeroFirst(p); const h0 = await p.evaluate(() => window.PTUI.loadHands().then(h => h.length)); await p.click('#bNext'); const st = await waitTurnOrNext(p); ok(st.my, 'Hand läuft, Held am Zug');   /* 2.3.2: fester Seed statt Wiederholung */
     H.bumpUpdateSite();
     await p.evaluate(() => window.PTUI.swReg.update());
     await p.waitForSelector('#notice [data-act="swupdate"]', { timeout: 20000 });
@@ -440,8 +440,10 @@ module.exports = async function (H) {
     ok(/laufende Hand beenden/.test(await p.textContent('#toast')) && await p.evaluate(() => window.__marker) === 1, 'Update während der Hand zurückgestellt');
     for (let i = 0; i < 40; i++) { const s2 = await waitTurnOrNext(p); if (s2.next) break; await p.click('#bCall'); }
     await p.waitForFunction(() => !window.PTUI.S.reveal, null, { timeout: 10000 });
-    // Erwartet: jede beendete Hand ist gespeichert (Tisch-Handnummer = Zahl der Hände), auch die gerade beendete
-    const no = await p.evaluate(() => window.PTUI.S.table.handNo), hands = no;
+    /* Erwartet: jede beendete Hand ist gespeichert (vorherige Hände + Handnummer des neuen Tisches), auch die gerade beendete.
+       2.3.2: seedHeroFirst legt einen neuen Tisch an (Handnummer ab 0), die zuvor gespielte Hand bleibt gespeichert. */
+    const no = await p.evaluate(() => window.PTUI.S.table.handNo), hands = h0 + no;
+    ok(h0 >= 1 && no >= 1, 'Hände vor und nach dem neuen Tisch: ' + h0 + ' + ' + no);
     await Promise.all([p.waitForNavigation({ timeout: 20000 }), p.click('#notice [data-act="swupdate"]')]);
     await ready(p);
     ok(await p.evaluate(() => window.__marker) === undefined, 'Seite neu geladen');

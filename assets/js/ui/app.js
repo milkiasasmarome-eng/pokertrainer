@@ -708,7 +708,7 @@ function gradeDecision(cur, chosen) {
     if (S.cur === cur || !myTurn()) {
       renderTip();
       if (S.settings.tipMode === 'nachher') { speakText(g.grade + '. ' + (g.score >= 80 ? '' : 'Empfohlen war ' + g.bestLabel + '.')); announce('Bewertung: ' + g.grade + '. ' + (g.score >= 80 ? '' : 'Empfohlen war ' + g.bestLabel + '.')); }
-    }
+    } else if (S.settings.tipMode === 'nachher') renderTip();   /* 2.3.2 (N-1): Urteil trifft erst beim nächsten eigenen Zug ein → anzeigen (als vorige Entscheidung gekennzeichnet), nicht sprechen */
     return dec;
   }).catch(function (e) { console.warn('Bewertung fehlgeschlagen', e); return null; });
   return p;
