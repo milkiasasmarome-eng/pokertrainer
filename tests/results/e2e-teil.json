@@ -1,0 +1,192 @@
+{
+ "base": "http://127.0.0.1:8767/",
+ "date": "2026-11-28T17:30:11.386Z",
+ "passed": 21,
+ "failed": 0,
+ "perf": {
+  "loadMs": 160,
+  "readyMs": 216,
+  "lcp": 80,
+  "cls": 0.003672884554738816,
+  "dcl": 156.09999999962747,
+  "transfer": 835257,
+  "tipMaxMs": 163,
+  "tipAvgMs": 34
+ },
+ "tests": [
+  {
+   "name": "Laden: keine Fehler, Leistungswerte (LCP, CLS, Ladezeit)",
+   "part": "basis",
+   "ok": true,
+   "checks": 3,
+   "notes": [
+    "Ladezeit 160 ms, bereit nach 216 ms, LCP 80 ms, CLS 0.004"
+   ],
+   "ms": 1035
+  },
+  {
+   "name": "Hand spielen: Tipp „vorher“ erscheint binnen 2 Sekunden, keine neue Hand ohne „Nächste Hand“",
+   "part": "basis",
+   "ok": true,
+   "checks": 15,
+   "notes": [
+    "53 Tipps, Ø 34 ms, max. 163 ms"
+   ],
+   "ms": 23875
+  },
+  {
+   "name": "Ungültiger Betrag, Tastatursteuerung, Tipp-Modi „nachher“ und „aus“",
+   "part": "basis",
+   "ok": true,
+   "checks": 13,
+   "notes": [],
+   "ms": 6462
+  },
+  {
+   "name": "Modus „nachher“: verspätetes Urteil erscheint auch, wenn der Held schon wieder am Zug ist (2.3.2, Befund N-1)",
+   "part": "basis",
+   "ok": true,
+   "checks": 2,
+   "notes": [],
+   "ms": 3096
+  },
+  {
+   "name": "Live-Anzeige und Gegnerdetails, Dialog mit Esc schließen",
+   "part": "basis",
+   "ok": true,
+   "checks": 3,
+   "notes": [],
+   "ms": 100
+  },
+  {
+   "name": "Alle Bereiche öffnen; Range-Matrix, Gegnerliste, Fortschritt, Hilfe",
+   "part": "basis",
+   "ok": true,
+   "checks": 13,
+   "notes": [],
+   "ms": 4754
+  },
+  {
+   "name": "Export und Import der Datenbank, beschädigte Datei wird abgelehnt",
+   "part": "basis",
+   "ok": true,
+   "checks": 8,
+   "notes": [],
+   "ms": 2688
+  },
+  {
+   "name": "Sicherheit: manipulierte Sicherung mit Skript in Lerndaten wird abgelehnt (keine Ausführung)",
+   "part": "basis",
+   "ok": true,
+   "checks": 2,
+   "notes": [],
+   "ms": 337
+  },
+  {
+   "name": "Handhistorie und Replayer: vor, zurück, damals/später bekannt, Entscheidung erneut treffen",
+   "part": "basis",
+   "ok": true,
+   "checks": 5,
+   "notes": [],
+   "ms": 4850
+  },
+  {
+   "name": "Training: Kategorie starten, Situation bewerten, Quiz",
+   "part": "basis",
+   "ok": true,
+   "checks": 5,
+   "notes": [],
+   "ms": 1446
+  },
+  {
+   "name": "Einstellungen: Darstellung, neue Session mit Seed",
+   "part": "basis",
+   "ok": true,
+   "checks": 3,
+   "notes": [],
+   "ms": 905
+  },
+  {
+   "name": "Neuladen während einer laufenden Hand: exakte Wiederaufnahme",
+   "part": "basis",
+   "ok": true,
+   "checks": 3,
+   "notes": [],
+   "ms": 2271
+  },
+  {
+   "name": "Mehrere Tabs: zweiter Tab ist schreibgeschützt",
+   "part": "basis",
+   "ok": true,
+   "checks": 3,
+   "notes": [],
+   "ms": 622
+  },
+  {
+   "name": "Daten bleiben nach Neustart erhalten",
+   "part": "basis",
+   "ok": true,
+   "checks": 1,
+   "notes": [],
+   "ms": 398
+  },
+  {
+   "name": "Offline: Service Worker installiert, Seite lädt und spielt ohne Netz",
+   "part": "basis",
+   "ok": true,
+   "checks": 3,
+   "notes": [],
+   "ms": 2616
+  },
+  {
+   "name": "Browser ohne Sprachfunktion: Meldung, Trainer läuft weiter",
+   "part": "basis",
+   "ok": true,
+   "checks": 2,
+   "notes": [],
+   "ms": 8953
+  },
+  {
+   "name": "Darstellung auf Smartphone, Tablet und Desktop (kein horizontales Scrollen)",
+   "part": "basis",
+   "ok": true,
+   "checks": 40,
+   "notes": [],
+   "ms": 30403
+  },
+  {
+   "name": "Barrierefreiheit: Namen für Bedienelemente, Bilder mit Alt, Fokusreihenfolge, Kontrast",
+   "part": "basis",
+   "ok": true,
+   "checks": 7,
+   "notes": [
+    "Kontrast Nebentext 6.48:1, Text 17.07:1"
+   ],
+   "ms": 433
+  },
+  {
+   "name": "Portable Einzeldatei (file://): lädt, spielt, Coach per Blob-Worker",
+   "part": "basis",
+   "ok": true,
+   "checks": 2,
+   "notes": [],
+   "ms": 6572
+  },
+  {
+   "name": "Netzwerk: keine Verbindung zu fremden Adressen (alle Seiten, alle Tests)",
+   "part": "basis",
+   "ok": true,
+   "checks": 2,
+   "notes": [],
+   "ms": 1
+  },
+  {
+   "name": "Konsole: keine JavaScript-Fehler, keine 404",
+   "part": "basis",
+   "ok": true,
+   "checks": 1,
+   "notes": [],
+   "ms": 0
+  }
+ ]
+}

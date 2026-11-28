@@ -1,17 +1,17 @@
 {
  "base": "http://127.0.0.1:8767/",
- "date": "2026-11-28T13:39:42.803Z",
- "passed": 52,
+ "date": "2026-11-28T17:36:42.330Z",
+ "passed": 53,
  "failed": 0,
  "perf": {
-  "loadMs": 288,
-  "readyMs": 343,
-  "lcp": 176,
+  "loadMs": 172,
+  "readyMs": 214,
+  "lcp": 84,
   "cls": 0.003672884554738816,
-  "dcl": 280.3999999994412,
-  "transfer": 833459,
-  "tipMaxMs": 175,
-  "tipAvgMs": 31
+  "dcl": 167.40000000037253,
+  "transfer": 835257,
+  "tipMaxMs": 179,
+  "tipAvgMs": 34
  },
  "tests": [
   {
@@ -20,9 +20,9 @@
    "ok": true,
    "checks": 3,
    "notes": [
-    "Ladezeit 288 ms, bereit nach 343 ms, LCP 176 ms, CLS 0.004"
+    "Ladezeit 172 ms, bereit nach 214 ms, LCP 84 ms, CLS 0.004"
    ],
-   "ms": 1164
+   "ms": 1034
   },
   {
    "name": "Hand spielen: Tipp „vorher“ erscheint binnen 2 Sekunden, keine neue Hand ohne „Nächste Hand“",
@@ -30,17 +30,25 @@
    "ok": true,
    "checks": 15,
    "notes": [
-    "58 Tipps, Ø 31 ms, max. 175 ms"
+    "54 Tipps, Ø 34 ms, max. 179 ms"
    ],
-   "ms": 23448
+   "ms": 25952
   },
   {
    "name": "Ungültiger Betrag, Tastatursteuerung, Tipp-Modi „nachher“ und „aus“",
    "part": "basis",
    "ok": true,
-   "checks": 14,
+   "checks": 13,
    "notes": [],
-   "ms": 3605
+   "ms": 5485
+  },
+  {
+   "name": "Modus „nachher“: verspätetes Urteil erscheint auch, wenn der Held schon wieder am Zug ist (2.3.2, Befund N-1)",
+   "part": "basis",
+   "ok": true,
+   "checks": 2,
+   "notes": [],
+   "ms": 3252
   },
   {
    "name": "Live-Anzeige und Gegnerdetails, Dialog mit Esc schließen",
@@ -48,7 +56,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 107
+   "ms": 141
   },
   {
    "name": "Alle Bereiche öffnen; Range-Matrix, Gegnerliste, Fortschritt, Hilfe",
@@ -56,7 +64,7 @@
    "ok": true,
    "checks": 13,
    "notes": [],
-   "ms": 4757
+   "ms": 4800
   },
   {
    "name": "Export und Import der Datenbank, beschädigte Datei wird abgelehnt",
@@ -64,7 +72,7 @@
    "ok": true,
    "checks": 8,
    "notes": [],
-   "ms": 2803
+   "ms": 2906
   },
   {
    "name": "Sicherheit: manipulierte Sicherung mit Skript in Lerndaten wird abgelehnt (keine Ausführung)",
@@ -72,7 +80,7 @@
    "ok": true,
    "checks": 2,
    "notes": [],
-   "ms": 339
+   "ms": 343
   },
   {
    "name": "Handhistorie und Replayer: vor, zurück, damals/später bekannt, Entscheidung erneut treffen",
@@ -80,7 +88,7 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 4969
+   "ms": 5891
   },
   {
    "name": "Training: Kategorie starten, Situation bewerten, Quiz",
@@ -88,7 +96,7 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 1463
+   "ms": 1457
   },
   {
    "name": "Einstellungen: Darstellung, neue Session mit Seed",
@@ -96,7 +104,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 906
+   "ms": 902
   },
   {
    "name": "Neuladen während einer laufenden Hand: exakte Wiederaufnahme",
@@ -104,7 +112,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 3126
+   "ms": 2392
   },
   {
    "name": "Mehrere Tabs: zweiter Tab ist schreibgeschützt",
@@ -112,7 +120,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 679
+   "ms": 731
   },
   {
    "name": "Daten bleiben nach Neustart erhalten",
@@ -120,7 +128,7 @@
    "ok": true,
    "checks": 1,
    "notes": [],
-   "ms": 384
+   "ms": 418
   },
   {
    "name": "Offline: Service Worker installiert, Seite lädt und spielt ohne Netz",
@@ -128,7 +136,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 3839
+   "ms": 2614
   },
   {
    "name": "Browser ohne Sprachfunktion: Meldung, Trainer läuft weiter",
@@ -136,7 +144,7 @@
    "ok": true,
    "checks": 2,
    "notes": [],
-   "ms": 6042
+   "ms": 8936
   },
   {
    "name": "Darstellung auf Smartphone, Tablet und Desktop (kein horizontales Scrollen)",
@@ -144,7 +152,7 @@
    "ok": true,
    "checks": 40,
    "notes": [],
-   "ms": 24356
+   "ms": 27307
   },
   {
    "name": "Barrierefreiheit: Namen für Bedienelemente, Bilder mit Alt, Fokusreihenfolge, Kontrast",
@@ -162,7 +170,7 @@
    "ok": true,
    "checks": 2,
    "notes": [],
-   "ms": 7227
+   "ms": 6515
   },
   {
    "name": "Start: erster Aufruf ohne Datenbank legt den Speicher an; vorhandene Datenbank wird geladen",
@@ -170,9 +178,9 @@
    "ok": true,
    "checks": 7,
    "notes": [
-    "erster Start bereit nach 182 ms"
+    "erster Start bereit nach 224 ms"
    ],
-   "ms": 2972
+   "ms": 2980
   },
   {
    "name": "Start: beschädigte lokale Daten (manipulierte IndexedDB-Einträge) → Start, Hinweis, kein eingeschleustes HTML",
@@ -180,7 +188,7 @@
    "ok": true,
    "checks": 6,
    "notes": [],
-   "ms": 8300
+   "ms": 8597
   },
   {
    "name": "Start: beschädigte laufende Hand wird verworfen, Tischstand bleibt erhalten",
@@ -188,7 +196,7 @@
    "ok": true,
    "checks": 3,
    "notes": [],
-   "ms": 4334
+   "ms": 2659
   },
   {
    "name": "Start: Lesefehler beim Laden → Fehleranzeige mit Wiederherstellung, Trainer läuft ohne Speicherung weiter",
@@ -196,7 +204,7 @@
    "ok": true,
    "checks": 8,
    "notes": [],
-   "ms": 5010
+   "ms": 5155
   },
   {
    "name": "Start: langsame Initialisierung (IndexedDB antwortet nach 2,5 s) → normaler Start, Ladeanzeige nur vorübergehend",
@@ -204,9 +212,9 @@
    "ok": true,
    "checks": 4,
    "notes": [
-    "bereit nach 2686 ms"
+    "bereit nach 2651 ms"
    ],
-   "ms": 4755
+   "ms": 4977
   },
   {
    "name": "Start: IndexedDB antwortet nie → nach Zeitlimit spielbar ohne Speicherung, Hinweis mit „Neu laden“, kein Dauer-„Lade …“",
@@ -214,7 +222,7 @@
    "ok": true,
    "checks": 4,
    "notes": [],
-   "ms": 8126
+   "ms": 7280
   },
   {
    "name": "Start: Programmdatei fehlt / App startet nie → Fehleranzeige; Rohsicherung, Zurücksetzen nur nach Sicherung, Import der Rohsicherung",
@@ -222,9 +230,9 @@
    "ok": true,
    "checks": 11,
    "notes": [
-    "Fehleranzeige nach 20065 ms"
+    "Fehleranzeige nach 20090 ms"
    ],
-   "ms": 25941
+   "ms": 27362
   },
   {
    "name": "Start: abgesicherter Start (?start=sicher) lädt und verändert keine gespeicherten Daten",
@@ -232,7 +240,7 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 4559
+   "ms": 4733
   },
   {
    "name": "Start: Web Worker nicht verfügbar oder Worker-Datei fehlt → Coach rechnet im Hauptthread",
@@ -240,7 +248,7 @@
    "ok": true,
    "checks": 4,
    "notes": [],
-   "ms": 5127
+   "ms": 3511
   },
   {
    "name": "Start: keine Sprachfunktion (fehlend oder gesperrt) → Hinweis, Trainer läuft ohne Ton",
@@ -248,7 +256,7 @@
    "ok": true,
    "checks": 6,
    "notes": [],
-   "ms": 3669
+   "ms": 2988
   },
   {
    "name": "Start: privater Modus ohne IndexedDB → localStorage mit Hinweis; ohne jeden Speicher → nur Sitzung",
@@ -256,7 +264,7 @@
    "ok": true,
    "checks": 10,
    "notes": [],
-   "ms": 7200
+   "ms": 5922
   },
   {
    "name": "Start: installierte PWA (start_url) und Browser-Tab – offline, gleiche Daten, Übernahme nach Schließen",
@@ -264,7 +272,7 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 4792
+   "ms": 6119
   },
   {
    "name": "Sicherheit: Sicherung mit HTML in allen Textfeldern und extremen Zahlen → nur als Text angezeigt (alle Ansichten, Replayer, Dialog)",
@@ -272,7 +280,7 @@
    "ok": true,
    "checks": 6,
    "notes": [],
-   "ms": 13412
+   "ms": 13249
   },
   {
    "name": "Daten: zu große Datei (über der Importgrenze) sofort abgelehnt; große gültige Sicherung wird im Worker geprüft, Oberfläche bleibt bedienbar",
@@ -280,9 +288,9 @@
    "ok": true,
    "checks": 2,
    "notes": [
-    "Importprüfung 13 MB: 905 ms, längste Blockade 138 ms"
+    "Importprüfung 27 MB: 2000 ms, längste Blockade 264 ms"
    ],
-   "ms": 7222
+   "ms": 8933
   },
   {
    "name": "Daten: Migration aus Entwurf 2 (alte IndexedDB) mit automatischer Sicherung",
@@ -290,7 +298,7 @@
    "ok": true,
    "checks": 4,
    "notes": [],
-   "ms": 3613
+   "ms": 3362
   },
   {
    "name": "Daten: Umstellung auf Datenformat 3 mit Sicherungs-Download beim Start gilt nicht als hängender Start",
@@ -298,7 +306,7 @@
    "ok": true,
    "checks": 4,
    "notes": [],
-   "ms": 7055
+   "ms": 7456
   },
   {
    "name": "Daten: vollständige Sicherung, Löschen (mit Sicherung) und Wiederherstellung ergeben denselben Stand",
@@ -306,7 +314,7 @@
    "ok": true,
    "checks": 4,
    "notes": [],
-   "ms": 8454
+   "ms": 6272
   },
   {
    "name": "Daten: schreibgeschützter zweiter Tab kann weder importieren, löschen noch eine Session starten; schreibt nichts",
@@ -314,15 +322,15 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 3318
+   "ms": 3702
   },
   {
    "name": "Daten: PWA-Update während einer laufenden Hand wird zurückgestellt; danach ohne Datenverlust aktualisiert",
    "part": "robust",
    "ok": true,
-   "checks": 6,
+   "checks": 7,
    "notes": [],
-   "ms": 7803
+   "ms": 8025
   },
   {
    "name": "Barrierefreiheit: axe-core (WCAG 2.2 AA) – Tisch, Coach, alle Bereiche, Dialoge, Replayer, hell und dunkel",
@@ -330,7 +338,7 @@
    "ok": true,
    "checks": 28,
    "notes": [],
-   "ms": 34832
+   "ms": 32032
   },
   {
    "name": "Barrierefreiheit: vollständige Tastaturbedienung, Fokusreihenfolge, sichtbarer und nicht verdeckter Fokus",
@@ -340,7 +348,7 @@
    "notes": [
     "6 Hände nur mit Tastatur gespielt"
    ],
-   "ms": 12810
+   "ms": 11550
   },
   {
    "name": "Barrierefreiheit: Dialog mit Fokusfalle, Esc, Hintergrund gesperrt (inert), Fokus-Rückgabe; Range-Matrix mit Pfeiltasten",
@@ -348,7 +356,7 @@
    "ok": true,
    "checks": 9,
    "notes": [],
-   "ms": 1676
+   "ms": 1622
   },
   {
    "name": "Barrierefreiheit: Live-Regionen sparsam, Ansagen beim eigenen Zug, Karten, verständliche Coach-Texte, reduzierte Bewegung, Zielgrößen",
@@ -356,7 +364,7 @@
    "ok": true,
    "checks": 10,
    "notes": [],
-   "ms": 2735
+   "ms": 2707
   },
   {
    "name": "Barrierefreiheit: Accessibility-Baum der zentralen Abläufe (Playwright ariaSnapshot, Ersatz für Screenreader-Test)",
@@ -364,7 +372,7 @@
    "ok": true,
    "checks": 10,
    "notes": [],
-   "ms": 4471
+   "ms": 4493
   },
   {
    "name": "Prüfung C10: Handende liest nicht alle gespeicherten Hände (kein getAll), Obergrenze 3.000 bleibt, älteste werden entfernt",
@@ -372,9 +380,9 @@
    "ok": true,
    "checks": 2,
    "notes": [
-    "Hand mit 3.006 gespeicherten Händen in 360 ms"
+    "Hand mit 3.006 gespeicherten Händen in 415 ms"
    ],
-   "ms": 3342
+   "ms": 2417
   },
   {
    "name": "Prüfung C12: beschädigte lokale Einträge – Rohsicherung vor dem ersten Überschreiben (Start, einmal je Befund) und vor dem Import",
@@ -382,7 +390,7 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 8588
+   "ms": 8256
   },
   {
    "name": "Prüfung C15: ohne Web Locks – neuer Tab gibt das Schreiben ab, wenn der beschäftigte schreibende Tab verspätet antwortet",
@@ -390,7 +398,7 @@
    "ok": true,
    "checks": 2,
    "notes": [],
-   "ms": 3521
+   "ms": 3512
   },
   {
    "name": "Prüfung C16: Neu geladener schreibender Tab (Update) übernimmt die Sperre vom wartenden Tab; alter Programmstand startet keinen neuen Worker",
@@ -398,7 +406,7 @@
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 2041
+   "ms": 1957
   },
   {
    "name": "Prüfung D (t1/t1b): Fokus bleibt beim Neuzeichnen erhalten – Gegnerplatz, Hinweisleiste, eigene Aktion, Replayer, Gegnerliste",
@@ -406,7 +414,7 @@
    "ok": true,
    "checks": 6,
    "notes": [],
-   "ms": 7493
+   "ms": 6983
   },
   {
    "name": "Prüfung D (t6, t10, t2, t5): Quiz-Fokus und -Ansage, Sprunglink, Kürzel auf Knöpfen, einmalige Zug-Ansage, Statusmeldungen, Handverlauf per Tastatur, noscript",
@@ -414,7 +422,7 @@
    "ok": true,
    "checks": 11,
    "notes": [],
-   "ms": 3971
+   "ms": 3836
   },
   {
    "name": "Prüfung D (t4/t7): Tisch ohne Überdeckungen (eigene Karten, Pot, Board, Einsätze, Marker) bei 320–1366 px; Werte am Platz mit Textabständen nicht abgeschnitten",
@@ -422,7 +430,7 @@
    "ok": true,
    "checks": 1,
    "notes": [],
-   "ms": 3790
+   "ms": 3779
   },
   {
    "name": "Prüfung C3: Rohsicherung ohne lesbare IndexedDB gilt als unvollständig – Zurücksetzen nur nach ausdrücklicher Bestätigung; Fokus nach „Weiter warten“ (D t12)",
@@ -430,7 +438,7 @@
    "ok": true,
    "checks": 6,
    "notes": [],
-   "ms": 3641
+   "ms": 5484
   },
   {
    "name": "Netzwerk: keine Verbindung zu fremden Adressen (alle Seiten, alle Tests)",
