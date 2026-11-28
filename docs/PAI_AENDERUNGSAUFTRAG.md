@@ -1,5 +1,26 @@
 # Änderungsauftrag an das PAI-Projekt (Adaptive Poker Intelligence)
 
+## Stand 28.11.2026 (PokerTrainer 2.3.2): Prüfung gegen PAI `entwicklung/0.4.0` = `37ef67a`
+
+Neuer PAI-Stand seit der letzten Prüfung: `entwicklung/0.4.0` von `f4990fe` auf `37ef67a718fff51cc70b99a4a415fb54f7fca241` (0.4.0-dev,
+Abschlusstest, Qualitätsbericht). Trainer: finaler Commit siehe `docs/TESTBERICHT_2.3.2.md` §5. Das PAI-Repository wurde nicht verändert.
+
+### Direkt ausführbarer Auftrag an die PAI-Entwicklung (offen)
+
+1. **Punkt 6 – Dokumentation der Importquelle** (`docs/DATENBANKSCHEMA.md`, Abschnitt Importquellen): ergänzen, dass `src/data/adapters/pokertrainer.js`
+   „PokerTrainer-Backup“ Version 2 und 3 liest, Version ≥ 4 ablehnt, Trainingshände (`training` ≠ null) auslässt und je Hand nur die Felder aus
+   `HAND_KEYS` (`src/data/hand.js`) bildet; ausdrücklich nie übernommen: `seed`, `no`, `tseed`, `session`, `decisions`, `training`, `payload.table`,
+   `settings`, `learning`, `opponents`, `halfLife`. Abnahme: Abschnitt vorhanden; `npm test` grün.
+2. **Punkt 8 – Kanal „pai“:** keine Änderung ohne gemeinsame Entscheidung. Vorschlag: `docs/PAI_KANAL_SCHEMA_ENTWURF.md` im PokerTrainer-Repository.
+   Bis dahin bleiben beide Seiten wie heute (Trainer schreibt `null`, PAI lehnt gefüllten Kanal in Trainer-Dateien ab).
+3. **Gegenprüfung:** `PT_DIR=<Klon des Trainers am finalen Commit> PT_LABEL=E232 node tests/compat-pokertrainer.mjs` ausführen und das Ergebnis
+   mit `tests/results/pai-compat-E232.json` im Trainer-Repository vergleichen (gleiche Zahl bestandener Fälle, 0 Fehler).
+
+Die Echtzeit-Schnittstelle `pai-events-v1` (Trainer-Zweig `pai-schnittstelle-2.1`, PR #1, PAI-Patch `docs/patches/pokertrainer-2.3.0-pai-schnittstelle.patch`)
+ist **nicht** Teil dieses Auftrags und wurde nicht übernommen; Status: Entwurf, nicht in 2.2/2.3 enthalten.
+
+---
+
 ## Stand 28.11.2026 (PokerTrainer 2.3.1): Prüfung gegen PAI 0.4.0-dev
 
 Geprüft gegen https://github.com/milkiasasmarome-eng/Assist, Zweig `entwicklung/0.4.0`, Commit `f4990fee0e41efc94c31aa123e3d76db42734584`
