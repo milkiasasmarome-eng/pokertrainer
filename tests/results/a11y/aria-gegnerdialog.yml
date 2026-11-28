@@ -1,7 +1,7 @@
-- dialog "Lina":
-  - heading "Lina" [level=2]
+- dialog "Willi":
+  - heading "Willi" [level=2]
   - button "Schließen": ×
-  - text: am Tisch (aktiv) Hände 2 Belastbarkeit unsicher Spielertyp unbekannt AF 2,0 zuletzt gesehen 28.11.26, 17:36
+  - text: am Tisch (aktiv) Hände 2 Belastbarkeit unsicher Spielertyp unbekannt AF unbekannt zuletzt gesehen 28.11.26, 17:52
   - heading "Veränderung der Spielweise" [level=3]
   - paragraph: Für einen Vergleich von Kurzzeit- und Langzeitwerten fehlen noch Beobachtungen.
   - 'heading "Geschätzt: Werte aus Aktionen" [level=3]'
@@ -22,16 +22,16 @@
         - columnheader "eff. n"
         - columnheader "95 %"
     - rowgroup:
-      - row "VPIP 50 % 1/2 9–91 % 29 % 50 % 2 9–90 % unsicher zu wenig Daten für Vergleich":
+      - row "VPIP 0 % 0/2 0–66 % 25 % 0 % 2 0–66 % unsicher zu wenig Daten für Vergleich":
         - cell "VPIP":
           - button "VPIP"
-        - cell "50 %"
-        - cell "1/2"
-        - cell "9–91 %"
-        - cell "29 %"
-        - cell "50 %"
+        - cell "0 %"
+        - cell "0/2"
+        - cell "0–66 %"
+        - cell "25 %"
+        - cell "0 %"
         - cell "2"
-        - cell "9–90 %"
+        - cell "0–66 %"
         - cell "unsicher"
         - cell "zu wenig Daten für Vergleich"
       - row "PFR 0 % 0/2 0–66 % 18 % 0 % 2 0–66 % unsicher zu wenig Daten für Vergleich":
@@ -46,18 +46,18 @@
         - cell "0–66 %"
         - cell "unsicher"
         - cell "zu wenig Daten für Vergleich"
-      - row "3-Bet 0 % 0/2 0–66 % 7 % 0 % 2 0–66 % unsicher zu wenig Daten für Vergleich":
+      - row "3-Bet unbekannt 0/0 – 8 % unbekannt 0 – unsicher unbekannt":
         - cell "3-Bet":
           - button "3-Bet"
-        - cell "0 %"
-        - cell "0/2"
-        - cell "0–66 %"
-        - cell "7 %"
-        - cell "0 %"
-        - cell "2"
-        - cell "0–66 %"
+        - cell "unbekannt"
+        - cell "0/0"
+        - cell "–"
+        - cell "8 %"
+        - cell "unbekannt"
+        - cell "0"
+        - cell "–"
         - cell "unsicher"
-        - cell "zu wenig Daten für Vergleich"
+        - cell "unbekannt"
       - row "4-Bet unbekannt 0/0 – 6 % unbekannt 0 – unsicher unbekannt":
         - cell "4-Bet":
           - button "4-Bet"
@@ -154,18 +154,18 @@
         - cell "–"
         - cell "unsicher"
         - cell "unbekannt"
-      - row "Fold gegen C-Bet (Flop) 0 % 0/1 0–79 % 41 % 0 % 1 0–79 % unsicher zu wenig Daten für Vergleich":
+      - row "Fold gegen C-Bet (Flop) unbekannt 0/0 – 44 % unbekannt 0 – unsicher unbekannt":
         - cell "Fold gegen C-Bet (Flop)":
           - button "Fold gegen C-Bet (Flop)"
-        - cell "0 %"
-        - cell "0/1"
-        - cell "0–79 %"
-        - cell "41 %"
-        - cell "0 %"
-        - cell "1"
-        - cell "0–79 %"
+        - cell "unbekannt"
+        - cell "0/0"
+        - cell "–"
+        - cell "44 %"
+        - cell "unbekannt"
+        - cell "0"
+        - cell "–"
         - cell "unsicher"
-        - cell "zu wenig Daten für Vergleich"
+        - cell "unbekannt"
       - row "Fold gegen C-Bet (Turn) unbekannt 0/0 – 45 % unbekannt 0 – unsicher unbekannt":
         - cell "Fold gegen C-Bet (Turn)":
           - button "Fold gegen C-Bet (Turn)"
@@ -178,72 +178,62 @@
         - cell "–"
         - cell "unsicher"
         - cell "unbekannt"
-      - row "Check-Raise 0 % 0/1 0–79 % 8 % 0 % 1 0–79 % unsicher –":
+      - row "Check-Raise unbekannt 0/0 – 8 % unbekannt 0 – unsicher unbekannt":
         - cell "Check-Raise":
           - button "Check-Raise"
-        - cell "0 %"
-        - cell "0/1"
-        - cell "0–79 %"
-        - cell "8 %"
-        - cell "0 %"
-        - cell "1"
-        - cell "0–79 %"
-        - cell "unsicher"
+        - cell "unbekannt"
+        - cell "0/0"
         - cell "–"
-      - row "Aggression Frequency 67 % 2/3 21–94 % 45 % 67 % 3 21–94 % unsicher zu wenig Daten für Vergleich":
+        - cell "8 %"
+        - cell "unbekannt"
+        - cell "0"
+        - cell "–"
+        - cell "unsicher"
+        - cell "unbekannt"
+      - row "Aggression Frequency unbekannt 0/0 – 42 % unbekannt 0 – unsicher unbekannt":
         - cell "Aggression Frequency":
           - button "Aggression Frequency"
-        - cell "67 %"
-        - cell "2/3"
-        - cell "21–94 %"
-        - cell "45 %"
-        - cell "67 %"
-        - cell "3"
-        - cell "21–94 %"
+        - cell "unbekannt"
+        - cell "0/0"
+        - cell "–"
+        - cell "42 %"
+        - cell "unbekannt"
+        - cell "0"
+        - cell "–"
         - cell "unsicher"
-        - cell "zu wenig Daten für Vergleich"
-      - row "WTSD 100 % 1/1 21–100 % 31 % 100 % 1 21–100 % unsicher zu wenig Daten für Vergleich":
+        - cell "unbekannt"
+      - row "WTSD unbekannt 0/0 – 28 % unbekannt 0 – unsicher unbekannt":
         - cell "WTSD":
           - button "WTSD"
-        - cell "100 %"
-        - cell "1/1"
-        - cell "21–100 %"
-        - cell "31 %"
-        - cell "100 %"
-        - cell "1"
-        - cell "21–100 %"
+        - cell "unbekannt"
+        - cell "0/0"
+        - cell "–"
+        - cell "28 %"
+        - cell "unbekannt"
+        - cell "0"
+        - cell "–"
         - cell "unsicher"
-        - cell "zu wenig Daten für Vergleich"
-      - row "W$SD 100 % 1/1 21–100 % 53 % 100 % 1 21–100 % unsicher –":
+        - cell "unbekannt"
+      - row "W$SD unbekannt 0/0 – 50 % unbekannt 0 – unsicher unbekannt":
         - cell "W$SD":
           - button "W$SD"
-        - cell "100 %"
-        - cell "1/1"
-        - cell "21–100 %"
-        - cell "53 %"
-        - cell "100 %"
-        - cell "1"
-        - cell "21–100 %"
-        - cell "unsicher"
+        - cell "unbekannt"
+        - cell "0/0"
         - cell "–"
+        - cell "50 %"
+        - cell "unbekannt"
+        - cell "0"
+        - cell "–"
+        - cell "unsicher"
+        - cell "unbekannt"
   - paragraph: "Z/N: Zähler/Nenner (Treffer/Gelegenheiten). 95 %: Wilson-Intervall. Unbekannt: noch keine Gelegenheit beobachtet."
   - paragraph: „Geglättet“ mischt die eigenen Beobachtungen mit dem Durchschnitt der Population (Beta-Prior); so nutzt der Coach die Werte. Das Kurzzeitgedächtnis gewichtet jede Beobachtung mit 0,5^(Alter/100) (Alter in eigenen Händen des Gegners; im Archiv altert es nicht). Kurzzeitgewicht zurzeit ≈ 2 Hände. Eine Veränderung gilt als erkannt, wenn der gewichtete Zwei-Anteile-Test Kurzzeit gegen ältere Beobachtungen |z| ≥ 3,75 ergibt.
   - heading "Verhaltenshypothesen" [level=3]
   - paragraph: Keine Abweichung vom Durchschnitt erkennbar (oder zu wenige Gelegenheiten).
   - paragraph: "Hypothesen sind Deutungen der beobachteten Werte, keine Beobachtungen. „Gestützt“: Abweichung vom Durchschnitt der Computergegner statistisch gesichert (5 %, Holm-Korrektur über alle geprüften Werte); „Vermutung“: deutliche Abweichung, aber noch innerhalb der Unsicherheit. Die Belastbarkeit eines Werts richtet sich nach seinen Gelegenheiten; die Angabe oben (nach Händen) ist die Projektregel für die Live-Anzeige."
   - 'heading "Beobachtet: Karten am Showdown" [level=3]'
-  - text: Showdowns mit aufgedeckten Karten (beobachtet) 1 gespielte Hände mit verdeckt gebliebenen Karten (unbekannt) 0 beobachteter Anteil 100 %
-  - list:
-    - listitem:
-      - img "König Herz"
-      - img "Acht Kreuz"
-      - text: "BB · Hand #1 · 28.11.26, 17:36 · beobachtet Board"
-      - img "Zwei Pik"
-      - img "Acht Pik"
-      - img "König Karo"
-      - img "Sechs Karo"
-      - img "Zehn Pik"
-      - text: "Preflop: BB 1,00, Call 1,50 · Flop: Check, Call 3,00 · Turn: Bet 12,00 (0,727 Pot) · River: Bet 32,50 (0,802 Pot) Ergebnis +55,50"
+  - text: Showdowns mit aufgedeckten Karten (beobachtet) 0 gespielte Hände mit verdeckt gebliebenen Karten (unbekannt) 0
+  - paragraph: Noch keine aufgedeckten Blätter.
   - paragraph: "Unbekannt: In Händen ohne Showdown bleiben die Karten verdeckt; der Coach schätzt sie nur als Range."
   - heading "Nach Position" [level=3]
   - table:
@@ -259,29 +249,29 @@
         - cell "0"
         - cell "unbekannt"
         - cell "unbekannt"
-      - row "HJ 0 unbekannt unbekannt":
+      - row "HJ 1 0 % 0 %":
         - cell "HJ"
-        - cell "0"
-        - cell "unbekannt"
-        - cell "unbekannt"
-      - row "CO 0 unbekannt unbekannt":
+        - cell "1"
+        - cell "0 %"
+        - cell "0 %"
+      - row "CO 1 0 % 0 %":
         - cell "CO"
-        - cell "0"
-        - cell "unbekannt"
-        - cell "unbekannt"
+        - cell "1"
+        - cell "0 %"
+        - cell "0 %"
       - row "BTN 0 unbekannt unbekannt":
         - cell "BTN"
         - cell "0"
         - cell "unbekannt"
         - cell "unbekannt"
-      - row "SB 1 0 % 0 %":
+      - row "SB 0 unbekannt unbekannt":
         - cell "SB"
-        - cell "1"
-        - cell "0 %"
-        - cell "0 %"
-      - row "BB 1 100 % 0 %":
+        - cell "0"
+        - cell "unbekannt"
+        - cell "unbekannt"
+      - row "BB 0 unbekannt unbekannt":
         - cell "BB"
-        - cell "1"
-        - cell "100 %"
-        - cell "0 %"
+        - cell "0"
+        - cell "unbekannt"
+        - cell "unbekannt"
   - paragraph: "Alle Werte stammen nur aus dem, was am Tisch sichtbar war: Aktionen und aufgedeckte Blätter."

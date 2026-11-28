@@ -1,8 +1,8 @@
 {
- "app": "2.3.0",
- "date": "2026-11-28T10:31:30.618Z",
+ "app": "2.3.2",
+ "date": "2026-11-28T17:37:56.049Z",
  "node": "v22.23.5",
- "cpus": 2,
+ "cpus": 4,
  "eval7": {
   "total": 133784560,
   "cats": [
@@ -348,60 +348,60 @@
   "exploit": [
    {
     "seed": 21,
-    "coachBB100": 82.1,
+    "coachBB100": 82.7,
     "botBB100": 6.3,
-    "avgMs": 75.3,
-    "maxMs": 1301,
+    "avgMs": 26.6,
+    "maxMs": 304,
     "maxIt": 5000
    },
    {
     "seed": 22,
-    "coachBB100": 52.8,
+    "coachBB100": 64.4,
     "botBB100": 0.6,
-    "avgMs": 74.2,
-    "maxMs": 1389,
+    "avgMs": 24.7,
+    "maxMs": 486,
     "maxIt": 5000
    },
    {
     "seed": 23,
-    "coachBB100": 32.4,
+    "coachBB100": 20.2,
     "botBB100": -3.1,
-    "avgMs": 74,
-    "maxMs": 1441,
+    "avgMs": 25.2,
+    "maxMs": 355,
     "maxIt": 5000
    },
    {
     "seed": 24,
-    "coachBB100": 50.9,
+    "coachBB100": 29.8,
     "botBB100": 44.6,
-    "avgMs": 73.3,
-    "maxMs": 1307,
+    "avgMs": 22.6,
+    "maxMs": 329,
     "maxIt": 5000
    }
   ],
   "gto": [
    {
     "seed": 21,
-    "coachBB100": 11.6,
+    "coachBB100": 68,
     "botBB100": 6.3,
-    "avgMs": 74.4,
-    "maxMs": 1403,
+    "avgMs": 27.3,
+    "maxMs": 377,
     "maxIt": 5000
    },
    {
     "seed": 22,
-    "coachBB100": -2.4,
+    "coachBB100": -0.2,
     "botBB100": 0.6,
-    "avgMs": 75.7,
-    "maxMs": 1310,
+    "avgMs": 24.4,
+    "maxMs": 310,
     "maxIt": 5000
    }
   ],
-  "exploitAvgCoach": 54.55,
+  "exploitAvgCoach": 49.275000000000006,
   "exploitAvgBot": 12.1,
-  "gtoAvgCoach": 4.6,
+  "gtoAvgCoach": 33.9,
   "gtoAvgBot": 3.4499999999999997,
-  "ms": 278146
+  "ms": 101497
  },
  "evalref": {
   "reference": "tests/ref/handref.js (konstruktive Aufzählung der 7.462 Klassen, Zuordnung über Rang-Multimenge + Flush-Bit, bestes der 21 Fünfer-Blätter)",

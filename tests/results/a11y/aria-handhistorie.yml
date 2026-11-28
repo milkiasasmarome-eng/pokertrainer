@@ -20,7 +20,7 @@
 - button "Export Text"
 - button "Export Benchmark"
 - button "Export Ereignisse (PAI)"
-- paragraph: 2 Hände
+- paragraph: 1 Hände
 - table:
   - rowgroup:
     - row "Zeit Hand Pos. Karten Board Ergebnis Bewertung":
@@ -32,55 +32,39 @@
       - columnheader "Ergebnis"
       - columnheader "Bewertung"
   - rowgroup:
-    - 'row "Hand #2 vom 28.11.26, 17:36 öffnen #2 BTN Fünf Herz Neun Herz Zehn Karo Drei Pik Drei Kreuz König Herz Neun Kreuz +4,00 Fehler"':
-      - 'cell "Hand #2 vom 28.11.26, 17:36 öffnen"':
-        - 'button "Hand #2 vom 28.11.26, 17:36 öffnen"': 28.11.26, 17:36
-      - cell "#2"
-      - cell "BTN"
-      - cell "Fünf Herz Neun Herz":
-        - img "Fünf Herz"
-        - img "Neun Herz"
-      - cell "Zehn Karo Drei Pik Drei Kreuz König Herz Neun Kreuz":
-        - img "Zehn Karo"
-        - img "Drei Pik"
-        - img "Drei Kreuz"
-        - img "König Herz"
-        - img "Neun Kreuz"
-      - cell "+4,00"
-      - cell "Fehler"
-    - 'row "Hand #1 vom 28.11.26, 17:36 öffnen #1 SB Drei Kreuz Dame Herz Zwei Pik Acht Pik König Karo Sechs Karo Zehn Pik −50,00 –"':
-      - 'cell "Hand #1 vom 28.11.26, 17:36 öffnen"':
-        - 'button "Hand #1 vom 28.11.26, 17:36 öffnen"': 28.11.26, 17:36
+    - 'row "Hand #1 vom 28.11.26, 17:52 öffnen #1 HJ Ass Kreuz Ass Herz König Pik Sechs Pik Acht Herz Fünf Karo Dame Herz +19,50 –"':
+      - 'cell "Hand #1 vom 28.11.26, 17:52 öffnen"':
+        - 'button "Hand #1 vom 28.11.26, 17:52 öffnen"': 28.11.26, 17:52
       - cell "#1"
-      - cell "SB"
-      - cell "Drei Kreuz Dame Herz":
-        - img "Drei Kreuz"
+      - cell "HJ"
+      - cell "Ass Kreuz Ass Herz":
+        - img "Ass Kreuz"
+        - img "Ass Herz"
+      - cell "König Pik Sechs Pik Acht Herz Fünf Karo Dame Herz":
+        - img "König Pik"
+        - img "Sechs Pik"
+        - img "Acht Herz"
+        - img "Fünf Karo"
         - img "Dame Herz"
-      - cell "Zwei Pik Acht Pik König Karo Sechs Karo Zehn Pik":
-        - img "Zwei Pik"
-        - img "Acht Pik"
-        - img "König Karo"
-        - img "Sechs Karo"
-        - img "Zehn Pik"
-      - cell "−50,00"
+      - cell "+19,50"
       - cell "–"
-- 'heading "Replayer – Hand #2 (28.11.26, 17:36)" [level=2]'
-- text: Pot 1,50 Du BTN 50,00
-- img "Fünf Herz"
-- img "Neun Herz"
-- text: D Lina SB 155,00
+- 'heading "Replayer – Hand #1 (28.11.26, 17:52)" [level=2]'
+- text: Pot 1,50 Du HJ 100,00
+- img "Ass Kreuz"
+- img "Ass Herz"
+- text: Willi CO 100,00
 - img "verdeckte Karte"
 - img "verdeckte Karte"
-- text: 0,50 Udo BB 99,00
+- text: Dörte BTN 100,00
 - img "verdeckte Karte"
 - img "verdeckte Karte"
-- text: 1,00 Frieda UTG 94,50
+- text: D Cem SB 99,50
 - img "verdeckte Karte"
 - img "verdeckte Karte"
-- text: Quirin HJ 100,00
+- text: 0,50 Kalle BB 99,00
 - img "verdeckte Karte"
 - img "verdeckte Karte"
-- text: Zeno CO 100,00
+- text: 1,00 Olga UTG 100,00
 - img "verdeckte Karte"
 - img "verdeckte Karte"
 - button "Zum Anfang": ⏮
@@ -89,11 +73,11 @@
 - button "Pause": ⏸
 - button "Schritt vor": ▶
 - button "Zum Ende": ⏭
-- status: "Schritt 1 von 13: Blinds"
+- status: "Schritt 1 von 15: Blinds"
 - button "Später bekannte Infos einblenden"
 - heading "Damals bekannt" [level=3]
 - paragraph: Deine Karten, Board bis hier, alle Aktionen bis hier.
-- paragraph: "Nächste Aktion: Frieda"
+- paragraph: "Nächste Aktion: Olga"
 - heading "Später bekannt" [level=3]
 - paragraph: Ausgeblendet, damit du die Entscheidung ohne Kenntnis des Ausgangs prüfen kannst.
 - group: Handverlauf als Text

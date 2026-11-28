@@ -70,3 +70,14 @@ Format: Befund. Ursache. Regel.
 - Die Annahme „PAI ist auf 0.1.0“ war veraltet (PAI 0.4.0-dev las Format 3 bereits). Regel: Stand fremder Repositories vor jeder Aussage mit `git ls-remote` prüfen und Commit-Hashes in Berichten nennen.
 - Erster Browsertestlauf direkt nach der Installation: sechs Zeitüberschreitungen, Wiederholung 52/52; im CI ein zufälliger Fehler „ohne Worker: Tipp erscheint“, weil die einzige gespielte Hand ohne eigene Entscheidung endete. Regel: Browsertests, die auf eine Entscheidung warten, spielen bis zu drei Hände; bei Fehlschlägen erst im selben Stand wiederholen, dann untersuchen.
 - Diagnose Equity-Unterschätzung: aufgeschlüsselt nach Lage liegt sie fast ganz beim River-Check des Gegners zum Helden (F23 in Position +0,29). Regel: Kalibrierungsfehler vor jeder Korrektur nach Straße, Lage und Gegneraktion aufschlüsseln.
+
+## 2.3.2 (28.11.2026, zweite Runde in Claude Code)
+
+- Drei Prüfungen in `pruefung-23.js` konnten nicht fehlschlagen (Tautologie `… ? true : true`, stilles `ok(true)` beim Überspringen). Ursache: Schutztests ohne Negativtest geschrieben (Wiederholung zur Regel 2.3). Regel: Ein nicht erreichbarer Fall ist ein Fehler, kein Bestehen; jede neue Prüfung einmal gegen alten Code rot laufen lassen.
+- Die erste B23-9-Korrektur hing noch von Gegnerwerten ab: Der Budgetanteil der gleichgewichtsnahen Range richtete sich nach der Zahl zusätzlicher Kombinationen. Regel: Bei Unabhängigkeitskorrekturen auch Budget, Reihenfolge und Zufallsstrom prüfen, nicht nur die Eingaben.
+- Ein Aufruf zum Laden einer Testdatei startete die ganze Testsuite parallel zu laufenden Vergleichen. Regel: Während Vergleichsläufen keine Testskripte anstoßen; finale Läufe im eigenen Arbeitsbaum (hier eingehalten, kein Einfluss).
+- Kandidat C1 (Tempering) verschlechterte Bias und Brier. Regel bestätigt: Kalibrierungskandidaten zuerst als gepaarte Schattenrechnung an denselben Entscheidungen prüfen, bevor ein Strategievergleich läuft.
+- Die Umstellung eines Browsertests auf einen festen Seed (neuer Tisch) brach eine Zählannahme desselben Tests. Ursache: Hilfsfunktion mit Nebenwirkung (neuer Tisch) ohne Prüfung aller Erwartungen des Tests. Regel: Nach Umbau einer Testvorbereitung den betroffenen Test einzeln und die ganze Suite laufen lassen, bevor committet wird.
+- Ein sporadischer Browserfehler war ein echter Anzeigefehler (N-1), und ein Testabbruch ließ den Modus stehen und erzeugte fünf Folgefehler. Regel: Sporadische Fehler mit Zustandsdiagnose im Test untersuchen statt wiederholen; Tests, die Einstellungen ändern, stellen sie in `finally` zurück.
+- Die Unterschätzung der Equity lag auf F23 am River, auf F25 auf allen Straßen. Regel: Diagnosen einer Gegnerfamilie nicht als Ursache verallgemeinern; Kalibrierung je Familie berichten.
+

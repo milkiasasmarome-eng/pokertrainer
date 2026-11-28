@@ -3,7 +3,12 @@
 ## Stand 28.11.2026 (PokerTrainer 2.3.2): Prüfung gegen PAI `entwicklung/0.4.0` = `37ef67a`
 
 Neuer PAI-Stand seit der letzten Prüfung: `entwicklung/0.4.0` von `f4990fe` auf `37ef67a718fff51cc70b99a4a415fb54f7fca241` (0.4.0-dev,
-Abschlusstest, Qualitätsbericht). Trainer: finaler Commit siehe `docs/TESTBERICHT_2.3.2.md` §5. Das PAI-Repository wurde nicht verändert.
+Abschlusstest, Qualitätsbericht); während der Runde weiter auf `528abf18ab72a2ad4bda4eebd78b8a2346142ad3` (0.5.0-dev). Das PAI-Repository wurde
+nicht verändert.
+
+**Ergebnis gegen den Trainer-Code-Stand `3be1def` (2.3.2):** `tests/pai-integration.mjs` 18/18 gegen `37ef67a` und gegen `528abf1`; PAI-eigener
+Test `compat-pokertrainer.mjs` je 18 bestanden, 1 beschreibend, 0 Fehler (`tests/results/pai-compat-E232.json`, `tests/results/pai-compat-E232-pai528abf1.json`).
+Punkt 6 ist auch in `528abf1` offen (`docs/DATENBANKSCHEMA.md` ohne Abschnitt zur Importquelle PokerTrainer).
 
 ### Direkt ausführbarer Auftrag an die PAI-Entwicklung (offen)
 
@@ -13,7 +18,7 @@ Abschlusstest, Qualitätsbericht). Trainer: finaler Commit siehe `docs/TESTBERIC
    `settings`, `learning`, `opponents`, `halfLife`. Abnahme: Abschnitt vorhanden; `npm test` grün.
 2. **Punkt 8 – Kanal „pai“:** keine Änderung ohne gemeinsame Entscheidung. Vorschlag: `docs/PAI_KANAL_SCHEMA_ENTWURF.md` im PokerTrainer-Repository.
    Bis dahin bleiben beide Seiten wie heute (Trainer schreibt `null`, PAI lehnt gefüllten Kanal in Trainer-Dateien ab).
-3. **Gegenprüfung:** `PT_DIR=<Klon des Trainers am finalen Commit> PT_LABEL=E232 node tests/compat-pokertrainer.mjs` ausführen und das Ergebnis
+3. **Gegenprüfung:** `PT_DIR=<Klon des Trainers am Commit 3be1def oder später> PT_LABEL=E232 node tests/compat-pokertrainer.mjs` ausführen und das Ergebnis
    mit `tests/results/pai-compat-E232.json` im Trainer-Repository vergleichen (gleiche Zahl bestandener Fälle, 0 Fehler).
 
 Die Echtzeit-Schnittstelle `pai-events-v1` (Trainer-Zweig `pai-schnittstelle-2.1`, PR #1, PAI-Patch `docs/patches/pokertrainer-2.3.0-pai-schnittstelle.patch`)

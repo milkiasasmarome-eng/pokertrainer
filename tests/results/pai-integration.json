@@ -1,8 +1,8 @@
 {
- "date": "2026-11-28T13:14:28.421Z",
- "pokertrainer": "2.3.1",
- "pai": "0.4.0-dev",
- "paiCommit": "f4990fee0e41efc94c31aa123e3d76db42734584",
+ "date": "2026-11-28T17:40:47.087Z",
+ "pokertrainer": "2.3.2",
+ "pai": "0.5.0-dev",
+ "paiCommit": "528abf18ab72a2ad4bda4eebd78b8a2346142ad3",
  "paiRoot": "assist",
  "results": [
   {
@@ -25,7 +25,7 @@
    "ok": true
   },
   {
-   "name": "Versionsprüfung: PAI 0.4.0-dev liest Sicherungen des Trainers (Format 3)",
+   "name": "Versionsprüfung: PAI 0.5.0-dev liest Sicherungen des Trainers (Format 3)",
    "ok": true,
    "detail": "ok"
   },
@@ -51,7 +51,7 @@
   {
    "name": "Reproduzierbarkeit: gleiche Seeds ergeben denselben Ereignisstrom",
    "ok": true,
-   "detail": "20f1b4cf / 20f1b4cf"
+   "detail": "1eb8cec2 / 1eb8cec2"
   },
   {
    "name": "Fehlerbehandlung: veränderter Ereignisstrom wird mit Meldung abgelehnt",

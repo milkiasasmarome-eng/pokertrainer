@@ -99,3 +99,20 @@ Zusätzliche Prüfungen in fin25 (Gegner-KI 2.2, ganzer Pool, Seeds 25651–2567
 | G1 | gleichgewichtsnah 2.3.2 gegen 2.3.1 | keine wesentliche Regression: untere Grenze > −5 BB/100 |
 
 F4 entfällt (kein neuer Kandidat); F3 prüft den Produktstand. P4N entfällt. Version 2.3.2.
+
+## 7. Ergebnis der finalen Prüfung (nach den Läufen, Kriterien unverändert)
+
+Plan fin25 im Arbeitsbaum des eingefrorenen Commits `6f4b42b`, 214 Läufe, 0 ungültige Entscheidungen, keine Wiederholung nötig. Auswertung aus
+Rohdaten: `node tools/report-232.js` → `tests/results/report-232.json`.
+
+| Kennung | Differenz BB/100 [95 %] | Nichtunterlegenheit (konservativ) | Urteil |
+|---|---|---|---|
+| F1 | −0,68 [−3,07; 1,70], 100.000 Hände | untere Grenze −4,09 > −5, p = 0,0065 ≤ 0,0125 | **bestanden** |
+| F3 | +1,28 [−5,27; 8,11], 60.000 Hände | untere Grenze −7,46 > −8, p = 0,0194 ≤ 0,025 | **bestanden** |
+| F2 | +13,63 [1,71; 25,67], 15.000 Hände | – | beschreibend: besser als 2.2.0 |
+| E1 | −0,07 [−1,43; 1,31], 50.000 Hände | untere Grenze > −5 | keine wesentliche Regression |
+| G1 | +0,33 [−0,73; 1,33], 50.000 Hände | untere Grenze > −5 | keine wesentliche Regression |
+| K | Bias 2.3.2 −0,085 [−0,100; −0,070], 2.1.0 −0,083 | – | beschreibend: Unterschätzung auf allen Straßen, beide Versionen gleich |
+
+Folgen nach §4: F1 bestanden → erster abschließender Generalisierungsnachweis seit F23 (nicht unterlegen, nicht belegt besser). F3 bestanden →
+der Modus bleibt dennoch experimentell (Va23 belegt schwächer, Grenze knapp an δ). F25 ist verbraucht und gilt ab jetzt als Entwicklungsdatum.

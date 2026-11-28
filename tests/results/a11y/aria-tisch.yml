@@ -2,7 +2,7 @@
   - /url: "#main"
 - banner:
   - heading "PokerTrainer 2.3" [level=1]
-  - text: No-Limit Hold'em · 6-max · Spielgeld Hand 2 Gegnerwechsel in 29 Händen Ergebnis −50,00 0,50/1,00
+  - text: No-Limit Hold'em · 6-max · Spielgeld Hand 2 Gegnerwechsel in 29 Händen Ergebnis +19,50 0,50/1,00
   - button "Erweitert"
   - button "Darstellung wechseln"
 - navigation "Bereiche":
@@ -24,42 +24,50 @@
     - /url: "#hilfe"
 - main:
   - region "Pokertisch":
-    - text: PokerTrainer Pot 4,00
+    - text: PokerTrainer Pot 1,50
     - group "Board"
     - group "Dein Platz":
-      - text: Du , BTN , Stack 50,00 50 BB Session −50,00 ,
-      - img "Fünf Herz"
-      - img "Neun Herz"
-      - text: ", Dealer-Button"
-    - button "Lina , SB , Stack 155,00 155 BB , VPIP 100 %, PFR 0 %, 3-Bet 0 % , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , verdeckte Karte verdeckte Karte , letzte Aktion SB , alle Werte anzeigen":
-      - text: Lina , SB , Stack 155,00 155 BB , VPIP 100 %, PFR 0 %, 3-Bet 0 % , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt ,
+      - text: Du , UTG , Stack 119,50 120 BB Session +19,50 ,
+      - img "König Herz"
+      - img "Dame Karo"
+    - button "Willi , HJ , Stack 100,00 100 BB , VPIP 0 %, PFR 0 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , verdeckte Karte verdeckte Karte , alle Werte anzeigen":
+      - text: Willi , HJ , Stack 100,00 100 BB , VPIP 0 %, PFR 0 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt ,
+      - img "verdeckte Karte"
+      - img "verdeckte Karte"
+      - text: ", alle Werte anzeigen"
+    - button "Dörte , CO , Stack 100,00 100 BB , VPIP 0 %, PFR 0 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , verdeckte Karte verdeckte Karte , alle Werte anzeigen":
+      - text: Dörte , CO , Stack 100,00 100 BB , VPIP 0 %, PFR 0 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt ,
+      - img "verdeckte Karte"
+      - img "verdeckte Karte"
+      - text: ", alle Werte anzeigen"
+    - button "Cem , BTN , Stack 86,00 86 BB , VPIP 100 %, PFR 100 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , verdeckte Karte verdeckte Karte , Dealer-Button , alle Werte anzeigen":
+      - text: Cem , BTN , Stack 86,00 86 BB , VPIP 100 %, PFR 100 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt ,
+      - img "verdeckte Karte"
+      - img "verdeckte Karte"
+      - text: ", Dealer-Button , alle Werte anzeigen"
+    - button "Kalle , SB , Stack 94,00 94 BB , VPIP 100 %, PFR 0 %, 3-Bet 0 % , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , verdeckte Karte verdeckte Karte , letzte Aktion SB , alle Werte anzeigen":
+      - text: Kalle , SB , Stack 94,00 94 BB , VPIP 100 %, PFR 0 %, 3-Bet 0 % , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt ,
       - img "verdeckte Karte"
       - img "verdeckte Karte"
       - text: ", letzte Aktion SB , alle Werte anzeigen"
-    - button "Udo , BB , Stack 99,00 99 BB , VPIP 0 %, PFR 0 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , verdeckte Karte verdeckte Karte , letzte Aktion BB , alle Werte anzeigen":
-      - text: Udo , BB , Stack 99,00 99 BB , VPIP 0 %, PFR 0 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt ,
+    - button "Olga , BB , Stack 99,00 99 BB , VPIP 0 %, PFR 0 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , verdeckte Karte verdeckte Karte , letzte Aktion BB , alle Werte anzeigen":
+      - text: Olga , BB , Stack 99,00 99 BB , VPIP 0 %, PFR 0 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt ,
       - img "verdeckte Karte"
       - img "verdeckte Karte"
       - text: ", letzte Aktion BB , alle Werte anzeigen"
-    - button "Frieda , UTG , Stack 94,50 95 BB , VPIP 100 %, PFR 100 %, 3-Bet unbekannt , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , letzte Aktion Fold , alle Werte anzeigen"
-    - button "Quirin , HJ , Stack 97,50 98 BB , VPIP 0 %, PFR 0 %, 3-Bet 0 % , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , verdeckte Karte verdeckte Karte , letzte Aktion Raise 2,50 , alle Werte anzeigen":
-      - text: Quirin , HJ , Stack 97,50 98 BB , VPIP 0 %, PFR 0 %, 3-Bet 0 % , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt ,
-      - img "verdeckte Karte"
-      - img "verdeckte Karte"
-      - text: ", letzte Aktion Raise 2,50 , alle Werte anzeigen"
-    - button "Zeno , CO , Stack 100,00 100 BB , VPIP 0 %, PFR 0 %, 3-Bet 0 % , 1 Hand, Belastbarkeit unsicher, Spielertyp unbekannt , letzte Aktion Fold , alle Werte anzeigen"
-    - text: 0,50 1,00 2,50
+    - text: 0,50 1,00
     - group "Aktionen":
       - button "Fold"
-      - button "Call 2,50"
+      - button "Call 1,00"
       - button "Raise auf"
-      - button "Min (4,00)"
-      - button "3× (7,50)"
-      - button "4× (10,00)"
-      - button "All-in (50,00)"
+      - button "Min (2,00)"
+      - button "2 BB (2,00)"
+      - button "2,5 BB (2,50)"
+      - button "3 BB (3,00)"
+      - button "All-in (119,50)"
       - slider "Betrag wählen": "0"
       - text: Betrag
-      - textbox "Betrag (Raise auf)": 4,00
+      - textbox "Betrag (Raise auf)": 2,00
       - button "Nächste Hand" [disabled]
     - status
     - complementary:
@@ -78,9 +86,9 @@
           - option "Einsteiger"
           - option "Fortgeschritten"
           - option "Experte"
-        - text: "Empfehlung: Fold Mehrere vertretbare Aktionen"
-        - paragraph: "Fold: Du müsstest 2,50 zahlen und bräuchtest dafür mindestens 38 % Gewinnchance. Geschätzt hast du nur etwa 31 %. 95s liegt auf Rang 111 von 169 Starthandklassen."
-        - text: Equity 31 % ± 2,8 % Benötigt 38 % Pot 4,00 Eff. Stack 50 BB
+        - text: "Empfehlung: Open 2 BB Knappe Entscheidung"
+        - paragraph: "Open 2 BB: Der Raise gewinnt den Pot geschätzt in etwa 44 % der Fälle sofort. KQo gehört zu den besten 9 % aller Starthände."
+        - text: "Equity 50 % ± 3,0 % Pot 1,50 Eff. Stack 100 BB Die Aktion ist knapp, die Größe ist offen: Open 2 BB, Open 2,5 BB, Open 3 BB liegen im Rahmen der Unsicherheit nahe beieinander."
         - group: EV-Vergleich und Annahmen
         - paragraph: Faustregel, kein Solver-Ergebnis
         - checkbox "Sprachausgabe" [checked]
@@ -91,12 +99,9 @@
       - region "Handverlauf":
         - heading "Handverlauf" [level=2]
         - list "Handverlauf":
-          - listitem: "Hand #2 · Button: Du"
-          - listitem: Lina postet Small Blind 0,50
-          - listitem: Udo postet Big Blind 1,00
-          - listitem: "Frieda: Fold"
-          - listitem: "Quirin: Raise auf 2,50"
-          - listitem: "Zeno: Fold"
+          - listitem: "Hand #2 · Button: Cem"
+          - listitem: Kalle postet Small Blind 0,50
+          - listitem: Olga postet Big Blind 1,00
 - contentinfo:
   - text: PokerTrainer 2.3.2 · nur Spielgeld, kein Glücksspiel · Daten bleiben in deinem Browser
   - link "Datenschutz & Rechtliches":

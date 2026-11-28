@@ -12,11 +12,15 @@ Acceptance Test aussteht. Kriterien: `docs/ABNAHMEKRITERIEN_2.3.2.md`, Bericht: 
   Vereinigung beider Ranges berechnet). Jetzt eigener Zufallsstrom und fester Budgetanteil; Empfehlungen des Modus sind unabhängig von Gegnerwerten.
 - E23-12: Im Modus „nachher“ ist das stehende Urteil beim eigenen Zug als „Urteil zur vorigen Entscheidung“ gekennzeichnet.
 - Browsertests: feste Ausgangslage (Seed, bei dem der Held in Hand 1 als Erster handelt) statt Wiederholung über mehrere Hände.
+- N-1: Im Modus „nachher“ erschien ein Urteil nicht, wenn es erst eintraf, als du schon wieder am Zug warst; jetzt angezeigt (nicht gesprochen).
+- Hilfe → Strategiemodi: Aussage zum gleichgewichtsnahen Modus gegen fremde Spielweisen nach F3 präzisiert.
 
 ### Prüfung
 - Neue synthetische Gegnerfamilie `synth25` (D25, V25, F25); F25 ist technisch versiegelt (Parameter aus dem Commit des eingefrorenen Stands).
 - River-Equity: Ursachenhypothesen H-C2 und Kandidat C1 widerlegt, keine Änderung am Coach (Kriterien §2).
 - Gleichgewichtsnaher Modus: Varianten D1/D2 ohne Vorteil auf D25, Produktstand bleibt.
+- Finale Prüfung auf F25: Coach gegen 2.1.0 nicht unterlegen (F1, −0,7 [−3,1; 1,7]), gleichgewichtsnah gegen 2.0.1 nicht unterlegen
+  (F3, +1,3 [−5,3; 8,1]); gegen 2.3.1 keine Regression (E1, G1). Equity-Unterschätzung gegen fremde Strategien unverändert (−0,085).
 
 ## [2.3.1] – 2026-11-28
 

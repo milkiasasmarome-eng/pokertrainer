@@ -112,6 +112,17 @@
 - 2026-11-28 · PAI ist auf 0.4.0-dev (`f4990fe`) und liest Format 3 selbst; Integrationstest 18/18, PAI-eigener Test 18 + 1 beschreibend. Änderungsauftrag aktualisiert.
 - 2026-11-28 · Prüfbefunde E23-10, E23-14, C23-10 behoben. Diagnose Equity-Unterschätzung: River-Check des Gegners gegen unbekannte Strategien (+0,29 in Position).
 - 2026-11-28 · Qualitätsbewertung 9,50 (rechnerisch 9,505), Ziel knapp erreicht (docs/TESTBERICHT_2.3.1.md). Final Acceptance Test 2.3.1 vorbereitet (fünf Bündel), noch nicht eröffnet.
+- 2026-11-28 · Entwicklungsauftrag „Qualitätssteigerung und abschließende Release-Vorbereitung“ angenommen. Annahmen mit Grund:
+  - Version 2.3.2 statt 2.4.0. Grund: Fehlerbehebungen und Prüfungen, keine neuen Funktionen, Datenformat unverändert 3.
+  - Sicherung als Zweig `Sicherung_PokerTrainer_2026-11-28_RC_2.3.1` statt Tag. Grund: Tag-Pushes sind aus der Umgebung nicht möglich.
+  - Keine unabhängigen KI-Prüfagenten, sondern interne Prüfung (gekennzeichnet) und externer Prüfprompt. Grund: Verbrauchsschutz, Kontingent nicht messbar.
+  - Neue Gegnerfamilie `synth25`, F25 technisch versiegelt über den Commit des eingefrorenen Stands. Grund: F23 verbraucht, Trennung nachprüfbar statt nur zugesagt.
+- 2026-11-28 · Sicherung 2.3.1 angelegt und Wiederherstellung aus frischem Klon geprüft (check-build OK, 140/140).
+- 2026-11-28 · Aufgabe C: H-C2 und Kandidat C1 widerlegt, keine Coach-Änderung. Aufgabe D: dev25 ohne Kandidat, Produktstand bleibt. B23-9 und E23-12 behoben, Stand eingefroren (`6f4b42b`).
+- 2026-11-28 · Finale Prüfung fin25 (214 Läufe): F1 Coach gegen 2.1.0 −0,7 [−3,1; 1,7] nicht unterlegen; F3 gleichgewichtsnah gegen 2.0.1 +1,3 [−5,3; 8,1] nicht unterlegen (Holm); F2 +13,6 gegen 2.2.0; E1/G1 keine Regression gegen 2.3.1. Kalibrierung K: Bias −0,085 (2.1.0: −0,083).
+- 2026-11-28 · N-1 gefunden und behoben (verspätetes Urteil im Modus „nachher“), PWA-Update-Test korrigiert.
+- 2026-11-28 · Tests bestanden: 143/143 Node, 53/53 Browser, 3/3 Gedächtnis, PAI 18/18 gegen `37ef67a` und `528abf1`, Langläufer-Teil coach (≤ 5.000 Simulationen, ≤ 486 ms).
+- 2026-11-28 · Qualitätsbewertung 9,53 (Matrix, rechnerisch 9,535), Zielwert 9,70 nicht erreicht; messbasiert 10 von 16 Zielen (docs/TESTBERICHT_2.3.2.md). Final Acceptance Test 2.3.2 vorbereitet, Abschlussbericht `docs/ABSCHLUSS_POKERTRAINER.md`.
 
 ## Später
 
@@ -133,7 +144,7 @@
 - Anzeige des PAI-Kanals (PAI liest Format 3 seit 0.3/0.4)
 - Minraise-Linien für 16–25 BB
 - Offene Prüfbefunde 2.2: B-6, C-7, C-12, D-2, D-5, D-6, D-11
-- Equity gegen unbekannte Strategien: Unterschätzung am River nach Checks
+- Equity gegen unbekannte Strategien: Unterschätzung der angenommenen Range auf allen Straßen (F25 −0,085), größte Fehler bei großen Bets und Leads
 - Hybrides Gewicht mit Alter der Einträge und Veränderungserkennung koppeln
 - Schema für den Kanal „pai“ gemeinsam mit PAI festlegen
 - Gleichgewichtsnaher Modus gegen unbekannte Strategien (Va23 −25 gegen 2.0.1)

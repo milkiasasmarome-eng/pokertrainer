@@ -4,7 +4,7 @@ Durchgeführt vom Entwickler selbst (dieselbe Sitzung, die den Code geändert ha
 Verbrauch von Nutzungskontingent ist von hier aus weder messbar noch begrenzbar, und der Auftrag verbietet verbrauchsrelevante Ausführungen ohne
 belastbare Prognose und Obergrenze. Für eine externe Prüfung liegt `EXTERNER_PRUEFPROMPT.md` bereit.
 
-Geprüfter Stand: eingefroren `6f4b42b` (Engine), danach nur Tests und Doku. Schweregrade: hoch / mittel / gering / Hinweis.
+Geprüfter Stand: eingefroren `6f4b42b` (Engine), danach Oberfläche (`app.js`, IP-13), Tests und Doku; Testlauf am Code-Stand `3be1def`. Schweregrade: hoch / mittel / gering / Hinweis.
 
 | Nr. | Bereich | Befund | Schwere | Status |
 |---|---|---|---|---|
@@ -20,5 +20,7 @@ Geprüfter Stand: eingefroren `6f4b42b` (Engine), danach nur Tests und Doku. Sch
 | IP-10 | Qualitätsbewertung | Teilnoten der Matrix sind Expertenurteile; objektiv belegt sind nur Teile (siehe Testbericht §7) | mittel | alternative, messbasierte Bewertung ergänzt |
 | IP-11 | Datenintegrität / PAI | PAI-Kanal „pai“ auf beiden Seiten konsistent reserviert; kein Datenfluss PAI → Trainer | Hinweis | Entwurf `docs/PAI_KANAL_SCHEMA_ENTWURF.md` |
 | IP-12 | Bedienbarkeit | E23-12 Urteil im Modus „nachher“ | gering | behoben, Browsertest ergänzt |
+| IP-13 | Bedienbarkeit (N-1) | Modus „nachher“: Trifft das Urteil erst ein, wenn der Held schon wieder am Zug ist, wurde das Tippfeld nicht neu gezeichnet („Das Urteil erscheint …“ trotz vorliegendem Urteil). Bestand seit vor 2.3.1; gefunden durch einen sporadischen Browsertestfehler mit Zustandsdiagnose | gering | behoben (`app.js`, nur Anzeige, keine Sprachausgabe), Browsertest mit verzögerter Analyse, rot vor der Korrektur |
+| IP-14 | Tests | Die Umstellung des PWA-Update-Tests auf den festen Seed (neuer Tisch) brach die Erwartung „Handnummer = Zahl gespeicherter Hände“; zudem ließ ein Fehler im Test „nachher“ den Modus stehen und erzeugte fünf Folgefehler | mittel | behoben: Hände vor dem neuen Tisch mitgezählt; Modus wird im Fehlerfall zurückgestellt |
 
 Nicht geprüft: Screenreader, deutsche Systemstimme, echte Mobilgeräte, Lernwirkung.

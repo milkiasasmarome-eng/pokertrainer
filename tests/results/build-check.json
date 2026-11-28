@@ -1,15 +1,15 @@
 {
  "ok": true,
  "before": {
-  "sw.js": "2e7d7277b2631b9b1b666a93401285632d050d68085042c8a862ba8047690a2f",
-  "dist/PokerTrainer_2.3.html": "d56c7f0c9137ce85e339f133e6c29f52a52c4f6abaeaacc32e273641b4b8556d"
+  "sw.js": "d4b32e2f7baca65f5d2f47ce44666119465b845aa3e6b6aeee4eb4f8b187f238",
+  "dist/PokerTrainer_2.3.html": "0130dffbb483b65f2cd43935cec00004df749adc3fcb162df4fb0faa7b87236f"
  },
  "first": {
-  "sw.js": "2e7d7277b2631b9b1b666a93401285632d050d68085042c8a862ba8047690a2f",
-  "dist/PokerTrainer_2.3.html": "d56c7f0c9137ce85e339f133e6c29f52a52c4f6abaeaacc32e273641b4b8556d"
+  "sw.js": "d4b32e2f7baca65f5d2f47ce44666119465b845aa3e6b6aeee4eb4f8b187f238",
+  "dist/PokerTrainer_2.3.html": "0130dffbb483b65f2cd43935cec00004df749adc3fcb162df4fb0faa7b87236f"
  },
  "second": {
-  "sw.js": "2e7d7277b2631b9b1b666a93401285632d050d68085042c8a862ba8047690a2f",
-  "dist/PokerTrainer_2.3.html": "d56c7f0c9137ce85e339f133e6c29f52a52c4f6abaeaacc32e273641b4b8556d"
+  "sw.js": "d4b32e2f7baca65f5d2f47ce44666119465b845aa3e6b6aeee4eb4f8b187f238",
+  "dist/PokerTrainer_2.3.html": "0130dffbb483b65f2cd43935cec00004df749adc3fcb162df4fb0faa7b87236f"
  }
 }
