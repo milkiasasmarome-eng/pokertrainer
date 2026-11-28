@@ -161,8 +161,10 @@ module.exports = async function (H) {
     await p.focus('.skip'); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => window.PTUI.S.view === 'einstellungen' && location.hash === '#einstellungen' && document.activeElement.id === 'main'), 'Sprunglink: Fokus im Hauptbereich, Bereich bleibt „Einstellungen“');
     // Kürzel: Buchstabe auf fokussiertem Gegnerplatz löst nichts aus, in der Aktionsleiste schon
-    await p.evaluate(() => { location.hash = '#tisch'; window.__ann.length = 0; }); await p.evaluate(() => window.PTUI.setSetting('speed', 'sehrschnell'));
+    await p.evaluate(() => window.PTUI.setSetting('speed', 'sehrschnell'));
+    await H.seedHeroFirst(p); await p.evaluate(() => { window.__ann.length = 0; });   /* 2.3.2: fester Seed, Held UTG gegen den Big Blind → Fold ist wählbar (vorher zufällig, im CI rot, wenn der Held als BB checken konnte) */
     ok(await heroTurn(p), 'Held am Zug');
+    ok(await p.locator('#bFold').isEnabled(), 'Fold wählbar (Voraussetzung der Kürzelprüfung)');
     await p.waitForTimeout(1600);
     const turnAnn = await p.evaluate(() => window.__ann.filter(t => /Du bist am Zug/.test(t)).length);
     ok(turnAnn === 1, 'Ansage „Du bist am Zug“ genau einmal (' + turnAnn + '): ' + (await p.evaluate(() => window.__ann.join(' | '))).slice(0, 200));

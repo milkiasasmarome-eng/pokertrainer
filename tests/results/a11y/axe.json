@@ -26,7 +26,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "n": 14
+     "n": 11
     }
    ]
   },
@@ -92,7 +92,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "n": 1
+     "n": 2
     }
    ]
   },
@@ -132,7 +132,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "n": 10
+     "n": 11
     }
    ]
   },
@@ -143,7 +143,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "n": 11
+     "n": 10
     }
    ]
   },
@@ -154,7 +154,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "n": 2
+     "n": 1
     },
     {
      "id": "label-content-name-mismatch",
@@ -179,7 +179,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "n": 31
+     "n": 32
     },
     {
      "id": "label-content-name-mismatch",
@@ -206,12 +206,7 @@
    "label": "dark gegner",
    "wcag": [],
    "bestPractice": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "n": 2
-    }
-   ]
+   "incomplete": []
   },
   {
    "label": "dark fortschritt",
@@ -249,7 +244,7 @@
    "incomplete": [
     {
      "id": "color-contrast",
-     "n": 12
+     "n": 11
     }
    ]
   },

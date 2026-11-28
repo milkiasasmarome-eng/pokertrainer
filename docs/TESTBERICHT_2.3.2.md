@@ -43,6 +43,8 @@ und behoben, statt sie durch Wiederholen zu überdecken:
   Handstart gespeichert war – durch den festen Seed lag der Handstart unmittelbar vor dem Neuladen). Der Test wartet jetzt auf ausstehende
   Schreibvorgänge wie der Neuladen-Knopf der App. Restrisiko im Produkt: Lädt man in den wenigen Millisekunden nach einer Aktion neu, bevor der
   Browser gespeichert hat, wird die Hand nicht fortgesetzt (Browsergrenze, unverändert seit 2.0).
+- Im CI zu `d27c11e` war „Taste F in der Aktionsleiste: Fold“ rot: Der Test nahm an, dass Fold wählbar ist; als Big Blind ohne Raise ist er es nicht
+  (Projektvorgabe). Jetzt fester Seed (Held UTG) und ausdrückliche Prüfung „Fold wählbar“.
 Übrige Browsertests suchen über 6–12 Hände eine Lage (IP-9), Restrisiko gering.
 
 ## 3. Strategische Prüfung (Aufgaben B, D, finale Nachweise)

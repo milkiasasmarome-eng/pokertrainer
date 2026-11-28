@@ -1,192 +1,75 @@
 {
  "base": "http://127.0.0.1:8767/",
- "date": "2026-11-28T17:59:16.095Z",
- "passed": 21,
+ "date": "2026-11-28T18:09:38.976Z",
+ "passed": 8,
  "failed": 0,
- "perf": {
-  "loadMs": 185,
-  "readyMs": 234,
-  "lcp": 108,
-  "cls": 0.003672884554738816,
-  "dcl": 179,
-  "transfer": 835345,
-  "tipMaxMs": 206,
-  "tipAvgMs": 34
- },
+ "perf": {},
  "tests": [
   {
-   "name": "Laden: keine Fehler, Leistungswerte (LCP, CLS, Ladezeit)",
-   "part": "basis",
-   "ok": true,
-   "checks": 3,
-   "notes": [
-    "Ladezeit 185 ms, bereit nach 234 ms, LCP 108 ms, CLS 0.004"
-   ],
-   "ms": 1053
-  },
-  {
-   "name": "Hand spielen: Tipp „vorher“ erscheint binnen 2 Sekunden, keine neue Hand ohne „Nächste Hand“",
-   "part": "basis",
-   "ok": true,
-   "checks": 15,
-   "notes": [
-    "62 Tipps, Ø 34 ms, max. 206 ms"
-   ],
-   "ms": 23071
-  },
-  {
-   "name": "Ungültiger Betrag, Tastatursteuerung, Tipp-Modi „nachher“ und „aus“",
-   "part": "basis",
-   "ok": true,
-   "checks": 15,
-   "notes": [],
-   "ms": 5898
-  },
-  {
-   "name": "Modus „nachher“: verspätetes Urteil erscheint auch, wenn der Held schon wieder am Zug ist (2.3.2, Befund N-1)",
-   "part": "basis",
+   "name": "Prüfung C10: Handende liest nicht alle gespeicherten Hände (kein getAll), Obergrenze 3.000 bleibt, älteste werden entfernt",
+   "part": "cd",
    "ok": true,
    "checks": 2,
-   "notes": [],
-   "ms": 3060
+   "notes": [
+    "Hand mit 3.006 gespeicherten Händen in 508 ms"
+   ],
+   "ms": 2525
   },
   {
-   "name": "Live-Anzeige und Gegnerdetails, Dialog mit Esc schließen",
-   "part": "basis",
-   "ok": true,
-   "checks": 3,
-   "notes": [],
-   "ms": 120
-  },
-  {
-   "name": "Alle Bereiche öffnen; Range-Matrix, Gegnerliste, Fortschritt, Hilfe",
-   "part": "basis",
-   "ok": true,
-   "checks": 13,
-   "notes": [],
-   "ms": 4751
-  },
-  {
-   "name": "Export und Import der Datenbank, beschädigte Datei wird abgelehnt",
-   "part": "basis",
-   "ok": true,
-   "checks": 8,
-   "notes": [],
-   "ms": 2719
-  },
-  {
-   "name": "Sicherheit: manipulierte Sicherung mit Skript in Lerndaten wird abgelehnt (keine Ausführung)",
-   "part": "basis",
-   "ok": true,
-   "checks": 2,
-   "notes": [],
-   "ms": 329
-  },
-  {
-   "name": "Handhistorie und Replayer: vor, zurück, damals/später bekannt, Entscheidung erneut treffen",
-   "part": "basis",
+   "name": "Prüfung C12: beschädigte lokale Einträge – Rohsicherung vor dem ersten Überschreiben (Start, einmal je Befund) und vor dem Import",
+   "part": "cd",
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 4991
+   "ms": 9633
   },
   {
-   "name": "Training: Kategorie starten, Situation bewerten, Quiz",
-   "part": "basis",
+   "name": "Prüfung C15: ohne Web Locks – neuer Tab gibt das Schreiben ab, wenn der beschäftigte schreibende Tab verspätet antwortet",
+   "part": "cd",
+   "ok": true,
+   "checks": 2,
+   "notes": [],
+   "ms": 3532
+  },
+  {
+   "name": "Prüfung C16: Neu geladener schreibender Tab (Update) übernimmt die Sperre vom wartenden Tab; alter Programmstand startet keinen neuen Worker",
+   "part": "cd",
    "ok": true,
    "checks": 5,
    "notes": [],
-   "ms": 1469
+   "ms": 1931
   },
   {
-   "name": "Einstellungen: Darstellung, neue Session mit Seed",
-   "part": "basis",
+   "name": "Prüfung D (t1/t1b): Fokus bleibt beim Neuzeichnen erhalten – Gegnerplatz, Hinweisleiste, eigene Aktion, Replayer, Gegnerliste",
+   "part": "cd",
    "ok": true,
-   "checks": 3,
+   "checks": 6,
    "notes": [],
-   "ms": 905
+   "ms": 7666
   },
   {
-   "name": "Neuladen während einer laufenden Hand: exakte Wiederaufnahme",
-   "part": "basis",
+   "name": "Prüfung D (t6, t10, t2, t5): Quiz-Fokus und -Ansage, Sprunglink, Kürzel auf Knöpfen, einmalige Zug-Ansage, Statusmeldungen, Handverlauf per Tastatur, noscript",
+   "part": "cd",
    "ok": true,
-   "checks": 3,
+   "checks": 12,
    "notes": [],
-   "ms": 2334
+   "ms": 3804
   },
   {
-   "name": "Mehrere Tabs: zweiter Tab ist schreibgeschützt",
-   "part": "basis",
-   "ok": true,
-   "checks": 3,
-   "notes": [],
-   "ms": 638
-  },
-  {
-   "name": "Daten bleiben nach Neustart erhalten",
-   "part": "basis",
+   "name": "Prüfung D (t4/t7): Tisch ohne Überdeckungen (eigene Karten, Pot, Board, Einsätze, Marker) bei 320–1366 px; Werte am Platz mit Textabständen nicht abgeschnitten",
+   "part": "cd",
    "ok": true,
    "checks": 1,
    "notes": [],
-   "ms": 380
+   "ms": 3848
   },
   {
-   "name": "Offline: Service Worker installiert, Seite lädt und spielt ohne Netz",
-   "part": "basis",
+   "name": "Prüfung C3: Rohsicherung ohne lesbare IndexedDB gilt als unvollständig – Zurücksetzen nur nach ausdrücklicher Bestätigung; Fokus nach „Weiter warten“ (D t12)",
+   "part": "cd",
    "ok": true,
-   "checks": 3,
+   "checks": 6,
    "notes": [],
-   "ms": 2600
-  },
-  {
-   "name": "Browser ohne Sprachfunktion: Meldung, Trainer läuft weiter",
-   "part": "basis",
-   "ok": true,
-   "checks": 2,
-   "notes": [],
-   "ms": 6132
-  },
-  {
-   "name": "Darstellung auf Smartphone, Tablet und Desktop (kein horizontales Scrollen)",
-   "part": "basis",
-   "ok": true,
-   "checks": 40,
-   "notes": [],
-   "ms": 28288
-  },
-  {
-   "name": "Barrierefreiheit: Namen für Bedienelemente, Bilder mit Alt, Fokusreihenfolge, Kontrast",
-   "part": "basis",
-   "ok": true,
-   "checks": 7,
-   "notes": [
-    "Kontrast Nebentext 6.48:1, Text 17.07:1"
-   ],
-   "ms": 407
-  },
-  {
-   "name": "Portable Einzeldatei (file://): lädt, spielt, Coach per Blob-Worker",
-   "part": "basis",
-   "ok": true,
-   "checks": 2,
-   "notes": [],
-   "ms": 6477
-  },
-  {
-   "name": "Netzwerk: keine Verbindung zu fremden Adressen (alle Seiten, alle Tests)",
-   "part": "basis",
-   "ok": true,
-   "checks": 2,
-   "notes": [],
-   "ms": 0
-  },
-  {
-   "name": "Konsole: keine JavaScript-Fehler, keine 404",
-   "part": "basis",
-   "ok": true,
-   "checks": 1,
-   "notes": [],
-   "ms": 0
+   "ms": 3575
   }
  ]
 }
