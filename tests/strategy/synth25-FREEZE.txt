@@ -1,0 +1,5 @@
+Siegel der finalen Prüfgruppe F25 (synth25)
+Datum: 2026-11-28
+commit: 6f4b42bfc4784acd022c3f4eaa874e3c22cd7e8f
+SHA-256 synth25.js: d3b8f01fc65e7dfb4b0065705c51994a1b249f0cf473e9fae7f5c4343d5ecb32
+Die Parameter von F25 entstehen erst aus diesem Commit-Hash. Vor diesem Commit waren sie unbekannt; Engine und Kriterien sind in diesem Commit eingefroren.
