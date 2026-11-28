@@ -1,6 +1,6 @@
 /* PokerTrainer 2.3.1 – Service Worker (automatisch erzeugt mit tools/build.js). Offline-Betrieb, Cache je Inhaltsstand, kontrollierte Aktualisierung. */
 'use strict';
-var VERSION = '2.3.1', CACHE = 'pokertrainer-' + VERSION + '-f0bab50b162a';
+var VERSION = '2.3.1', CACHE = 'pokertrainer-' + VERSION + '-2aa32daf7a88';
 var ASSETS = [
   "./",
   "index.html",
