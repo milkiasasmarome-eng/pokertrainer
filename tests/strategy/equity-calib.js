@@ -75,6 +75,13 @@ function run(seed, hands, group, root, mode) {
       const vv = HS.clone(v), rg = C.coach._intern.buildRange(vv, q.seat, st, mode === 'gto', vv.pfa);
       const ref = rangeEq(C, v.cards, v.board, rg.w, rng);
       if (ref != null) r.ref = +ref.toFixed(4);
+      r.w = st.wTab != null ? +(+st.wTab).toFixed(3) : null;
+      if (process.env.PT_ALT) { r.oid = q.id; const sm = st.sm || {}; r.wtsd = sm.wtsd != null ? +sm.wtsd.toFixed(3) : null; r.vpip = sm.vpip != null ? +sm.vpip.toFixed(3) : null; r.afq = sm.afq != null ? +sm.afq.toFixed(3) : null; r.ftc = sm.foldToCbet != null ? +sm.foldToCbet.toFixed(3) : null; }
+      /* 2.3.2: Schattenrechnung – dieselbe Entscheidung mit alternativen Range-Schaltern (PT_ALT = JSON-Liste), Spiel unverändert */
+      if (process.env.PT_ALT && C.ranges.ABL) { const save = JSON.stringify(C.ranges.ABL); r.alt = JSON.parse(process.env.PT_ALT).map(alt => {
+        Object.assign(C.ranges.ABL, alt); const st2 = Object.assign({}, st); if (alt.hybrid === false) st2.wTab = 1; if (alt.forceLegacy) st2.wTab = 0;
+        const rg2 = C.coach._intern.buildRange(HS.clone(v), q.seat, st2, mode === 'gto', v.pfa); const e2 = rangeEq(C, v.cards, v.board, rg2.w, rng);
+        Object.keys(C.ranges.ABL).forEach(k => delete C.ranges.ABL[k]); Object.assign(C.ranges.ABL, JSON.parse(save)); return e2 == null ? null : +e2.toFixed(4); }); }
       r.hands = st.hands;
       if (fc.actor === q.seat) r.style = PT.bots.styleOf(q.id) || 'synth';
     }

@@ -375,7 +375,7 @@ function respond(opp, ctx, heroAdd, potBefore, nResp, kind) {
   // ohne sie raiste der Modus seit 2.1 dreimal so oft wie 2.0.1. Bets bleiben bei reiner MDF-Annahme (Prüfer B 7). Schalter gtoRaise23 = Stand 2.3.
   var raiseK = kind === 'raise' || kind === 'jam' && ctx.L.toCall > 0;
   var popAdj = ctx.mode !== 'gto' || !!R.ABL.gtoPopAdj || (raiseK && !R.ABL.gtoRaise23);
-  if (ctx.street > 0 && popAdj) {
+  if (ctx.street > 0 && (popAdj || ctx.mode === 'gto' && !!R.ABL.gtoBetAlpha)) {   /* 2.3.2 Variante D1 (Schalter gtoBetAlpha, Standard aus) */
     // Korrektur für Overbets und Raises: polarisierte große Einsätze und Raises gegen eine gezeigte Bet werden seltener gefoldet,
     // als die reine MDF-Annahme für eine Einzelhand nahelegt (Modellannahme).
     var sz = heroAdd / Math.max(1, potBefore), alpha = sz <= 0.75 ? 1 : Math.max(0.7, 1 - 0.3 * (sz - 0.75));

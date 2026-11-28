@@ -35,6 +35,13 @@ async function waitTurnOrNext(page, ms) {
   }
   return { my: false, next: false };
 }
+/* 2.3.2 (deterministische Ausgangslage): neue Session mit festem Seed, bei dem der Held in Hand 1 UTG sitzt und als Erster handelt –
+   unabhängig von Gegnerverhalten und gespeicherten Daten. Der Seed ist im Node-Test „Browsertest-Seed“ (tests/unit/pruefung-25.js) geprüft. */
+const HERO_FIRST_SEED = 2;
+async function seedHeroFirst(page) {
+  await page.evaluate(seed => { const S = window.PTUI.S; S.settings.seed = seed; S.table = window.PT.session.newTable(window.PT.session.defaultConfig(), S.db, seed); S.hand = null; S.training = null; return window.PTUI.persist([]); }, HERO_FIRST_SEED);
+  await page.evaluate(() => { location.hash = '#tisch'; }); await page.waitForTimeout(200);
+}
 async function playHand(page, policy) {
   const nextBtn = page.locator('#bNext');
   if (await nextBtn.isEnabled()) await nextBtn.click();
@@ -295,7 +302,7 @@ async function playHand(page, policy) {
 
   await test('Neuladen während einer laufenden Hand: exakte Wiederaufnahme', async () => {
     await page.evaluate(() => { location.hash = '#tisch'; }); await page.waitForTimeout(300);
-    let st = { my: false }; for (let k = 0; k < 5 && !st.my; k++) { if (await page.locator('#bNext').isEnabled()) await page.click('#bNext'); st = await waitTurnOrNext(page); }   /* 2.3.1: bis zu fünf Hände */
+    await seedHeroFirst(page); await page.click('#bNext'); const st = await waitTurnOrNext(page);   /* 2.3.2: fester Seed statt Wiederholung */
     ok(st.my, 'Held am Zug');
     const before = await page.evaluate(() => ({ no: window.PTUI.S.hand.no, acts: window.PTUI.S.hand.actions.length, cards: window.PT.cardsStr(window.PTUI.S.hand.p[0].cards) }));
     await page.reload(); await page.waitForFunction(() => window.PTUI && window.PTUI.S.ready);
@@ -389,13 +396,11 @@ async function playHand(page, policy) {
     const c = await browser.newContext(), p = await c.newPage(); watch(p, 'einzeldatei');
     await p.goto(file + '#tisch'); await p.waitForFunction(() => window.PTUI && window.PTUI.S.ready, null, { timeout: 15000 });
     let tip = false;
-    for (let hnd = 0; hnd < 3 && !tip; hnd++) {   /* 2.3.1: bis zu drei Hände (Hand ohne eigene Entscheidung möglich) */
-      await p.click('#bNext');
-      for (let i = 0; i < 30; i++) {
-        const st = await waitTurnOrNext(p); if (st.next) break;
-        await p.waitForFunction(() => /badge c-/.test(document.getElementById('tipBox').innerHTML), null, { timeout: 5000 }); tip = true;
-        await p.click('#bCall');
-      }
+    await seedHeroFirst(p); await p.click('#bNext');   /* 2.3.2: fester Seed, Held handelt in Hand 1 als Erster */
+    for (let i = 0; i < 30; i++) {
+      const st = await waitTurnOrNext(p); if (st.next) break;
+      await p.waitForFunction(() => /badge c-/.test(document.getElementById('tipBox').innerHTML), null, { timeout: 5000 }); tip = true;
+      await p.click('#bCall');
     }
     ok(tip, 'Tipp in der Einzeldatei');
     ok(await p.evaluate(() => window.PTUI.Analyzer.mode()) === 'Web Worker', 'Analyse im Web Worker');
@@ -403,7 +408,7 @@ async function playHand(page, policy) {
     await c.close();
   });
 
-  const H = { browser, BASE, OUT, SHOTS, test, ok, note, watch, watchNet, waitTurnOrNext, playHand, UPDATE_BASE,
+  const H = { browser, BASE, OUT, SHOTS, test, ok, note, watch, watchNet, waitTurnOrNext, playHand, seedHeroFirst, UPDATE_BASE,
     resetUpdateSite: copySite,
     bumpUpdateSite: () => { const f = path.join(UPD_DIR, 'sw.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(CACHE = 'pokertrainer-' \+ VERSION \+ '-[0-9a-f]+)'/, "$1-neu'") + '/* Update ' + Date.now() + ' */\n'); } };
   PART = 'robust'; await require('./e2e/robust.js')(H);

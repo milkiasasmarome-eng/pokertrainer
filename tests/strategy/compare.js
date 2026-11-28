@@ -70,6 +70,11 @@ const HEROES = {
   'g24-0': { kind: 'coach', root: ROOT, mode: 'gto', abl: { gtoRaise23: true }, name: 'gleichgewichtsnah, Stand 2.3' },
   'g24-R': { kind: 'coach', root: ROOT, mode: 'gto', name: 'gleichgewichtsnah, Fold-Korrektur für Raises (2.0.1)' },
   'g24-P': { kind: 'coach', root: ROOT, mode: 'gto', abl: { gtoPopAdj: true }, name: 'gleichgewichtsnah, alle Fold-Korrekturen 2.0.1' },
+  // 2.3.2 (docs/ABNAHMEKRITERIEN_2.3.2.md): gleichgewichtsnaher Modus R (Produkt 2.3.1), D1 (alpha auch für Bets), D2 (alle Korrekturen 2.0.1)
+  'gR': { kind: 'coach', root: ROOT, mode: 'gto', name: 'gleichgewichtsnah, Produkt 2.3.1 (R)' },
+  'gD1': { kind: 'coach', root: ROOT, mode: 'gto', abl: { gtoBetAlpha: true }, name: 'gleichgewichtsnah, D1: Größenkorrektur auch für Bets' },
+  'gD2': { kind: 'coach', root: ROOT, mode: 'gto', abl: { gtoPopAdj: true }, name: 'gleichgewichtsnah, D2: alle Fold-Korrekturen 2.0.1' },
+  'c232': { kind: 'coach', root: ROOT, mode: 'exploit', name: 'Coach 2.3.2 (exploitativ, Produkt)' },
   'coach220': { kind: 'coach', root: V220, mode: 'exploit', name: 'Coach 2.2.0 (exploitativ)' },
   'coach220-gto': { kind: 'coach', root: V220, mode: 'gto', name: 'Coach 2.2.0 (gleichgewichtsnah)' },
   'coach210': { kind: 'coach', root: V210, mode: 'exploit', name: 'Coach 2.1.0 (exploitativ)' },
@@ -125,6 +130,18 @@ function plan(name) {
     const G = (group, heroes, cond, seeds) => seeds.forEach(sd => heroes.forEach(hk => jobs.push({ group, hero: hk, comp: cond.comp, difficulty: 'gemischt', startBB: 100, seed: sd, hands: 2500, env: 'neu', pool: cond.pool || null })));
     G('vR', ['g24-R', 'coach201-gto', 'g24-0'], { comp: 'bots' }, Array.from({ length: 24 }, (_, i) => 24601 + i));
   }
+  if (name === 'dev25' || name === 'sel25' || name === 'fin25') {
+    const G = (group, heroes, cond, seeds) => seeds.forEach(sd => heroes.forEach(hk => jobs.push({ group, hero: hk, comp: cond.comp, difficulty: 'gemischt', startBB: 100, seed: sd, hands: 2500, env: 'neu', pool: cond.pool || null })));
+    const range = (a, n) => Array.from({ length: n }, (_, i) => a + i);
+    if (name === 'dev25') { const HS = ['gR', 'gD1', 'gD2', 'coach201-gto']; G('eD25', HS, { comp: 'p25:D25' }, range(25201, 6)); G('eE', HS, { comp: 'bots', pool: 'E' }, range(25211, 4)); }
+    if (name === 'sel25') { const HS = ['gR', process.env.PT_SEL25 || 'gD1', 'coach201-gto']; G('sV25', HS, { comp: 'p25:V25' }, range(25301, 6)); G('sV', HS, { comp: 'bots', pool: 'V' }, range(25311, 4)); }
+    if (name === 'fin25') {
+      G('fF1', ['c232', 'coach210'], { comp: 'p25:F25' }, range(25501, 40));
+      G('fF1', ['coach220'], { comp: 'p25:F25' }, range(25501, 6));   /* F2: gleiche Seeds wie F1 */
+      G('fF3', ['gR', 'coach201-gto'].concat(process.env.PT_FIN25_GTO ? [process.env.PT_FIN25_GTO] : []), { comp: 'p25:F25' }, range(25541, 24));
+      if (process.env.PT_FIN25_GTO) G('fP4N', [process.env.PT_FIN25_GTO, 'coach201-gto'], { comp: 'bots' }, range(25601, 24));
+    }
+  }
   if (name === 'tune23') {
     // 2.3 Abstimmung freier Parameter des Modells C nur auf Trainingsgruppen (Tr23 und Gegner-KI E)
     const G = (group, heroes, cond, seeds) => seeds.forEach(sd => heroes.forEach(hk => jobs.push({ group, hero: hk, comp: cond.comp, difficulty: 'gemischt', startBB: 100, seed: sd, hands: 2500, env: 'neu', pool: cond.pool || null })));
@@ -147,7 +164,7 @@ function plan(name) {
     ['polar', 'sizetell', 'trapper', 'ipaggro', 'nitlag', 'minraiser'].forEach((k, i) => G('a1final', HS, { comp: 'final:' + k }, [23001 + i]));
     G('a1V', HS, { comp: 'bots', pool: 'V' }, [23101, 23102, 23103, 23104]);
   }
-  if (name === 'v23' || name === 'sel23' || name === 'abl23' || name === 'tune23' || name === 'dev24' || name === 'val24' || name === 'dev24b' || name === 'val24b') { /* Pläne 2.3 oben */ } else if (name === 'v22') {
+  if (name === 'v23' || name === 'sel23' || name === 'abl23' || name === 'tune23' || name === 'dev24' || name === 'val24' || name === 'dev24b' || name === 'val24b' || name === 'dev25' || name === 'sel25' || name === 'fin25') { /* Pläne 2.3 oben */ } else if (name === 'v22') {
     // 2.2: Plan vor den Läufen festgelegt (docs/ABNAHMEKRITERIEN_2.2.md). Seeds 22001 ff. kommen in keiner Entwicklung vor.
     const G = (group, heroes, cond, seeds, env) => seeds.forEach(sd => heroes.forEach(hk => jobs.push({ group, hero: hk, comp: cond.comp, difficulty: cond.difficulty, startBB: cond.startBB, seed: sd, hands: 2500, env: env || 'neu', pool: cond.pool || null })));
     const range = (a, n) => Array.from({ length: n }, (_, i) => a + i);
@@ -292,6 +309,11 @@ function aggregate(planName, runs, h) {
   if (planName === 'val24') { compare('P4s', "P4': gleichgewichtsnah 2.3.1 gegen 2.0.1, neue Seeds", 'vG', 'coach23-gto', 'coach201-gto', [], 8); compare('G3', 'G3: gleichgewichtsnah 2.3.1 gegen 2.0.1, synth23 Ka23', 'vKa', 'coach23-gto', 'coach201-gto', []); }
   if (planName === 'dev24b') ['dTr', 'dVa'].forEach(g => { compare(g + '-R0', g + ': g24-R gegen g24-0', g, 'g24-R', 'g24-0', []); compare(g + '-R201', g + ': g24-R gegen 2.0.1', g, 'g24-R', 'coach201-gto', []); compare(g + '-0201', g + ': g24-0 gegen 2.0.1', g, 'g24-0', 'coach201-gto', []); });
   if (planName === 'val24b') { compare('P4R', 'P4R: g24-R gegen 2.0.1, neue Seeds', 'vR', 'g24-R', 'coach201-gto', [], 8); compare('vR-0', 'g24-R gegen g24-0, neue Seeds', 'vR', 'g24-R', 'g24-0', []); }
+  if (planName === 'dev25') ['gD1', 'gD2', 'coach201-gto'].forEach(b => ['eD25', 'eE'].forEach(g => compare(g + '-' + b, g + ': ' + (b === 'coach201-gto' ? 'R gegen 2.0.1' : HEROES[b].name + ' gegen R'), g, b === 'coach201-gto' ? 'gR' : b, b === 'coach201-gto' ? 'coach201-gto' : 'gR', [])));
+  if (planName === 'sel25') { const c = process.env.PT_SEL25 || 'gD1'; ['sV25', 'sV'].forEach(g => { compare(g + '-c', g + ': ' + HEROES[c].name + ' gegen R', g, c, 'gR', []); compare(g + '-201', g + ': R gegen 2.0.1', g, 'gR', 'coach201-gto', []); compare(g + '-c201', g + ': ' + HEROES[c].name + ' gegen 2.0.1', g, c, 'coach201-gto', []); }); }
+  if (planName === 'fin25') { const gt = process.env.PT_FIN25_GTO || 'gR';
+    compare('F1', 'F1: Coach 2.3.2 gegen 2.1.0, F25', 'fF1', 'c232', 'coach210', [], 5); compare('F2', 'F2: Coach 2.3.2 gegen 2.2.0, F25', 'fF1', 'c232', 'coach220', []);
+    compare('F3', 'F3: gleichgewichtsnah gegen 2.0.1, F25', 'fF3', gt, 'coach201-gto', [], 8); if (gt !== 'gR') { compare('F4', 'F4: gleichgewichtsnah neu gegen R, F25', 'fF3', gt, 'gR', []); compare('P4N', 'P4N: gleichgewichtsnah neu gegen 2.0.1, Gegner-KI', 'fP4N', gt, 'coach201-gto', [], 8); } }
   if (planName === 'tune23') ['t-C', 't-w0', 't-z', 't-zr', 't-zsq', 't-z1', 'varC7'].forEach(a => { compare('tuTr-' + a, 'Abstimmung Tr23: ' + HEROES[a].name + ' gegen 2.1.0', 'tuTr', a, 'coach210', []); compare('tuE-' + a, 'Abstimmung Gegner-KI E: ' + HEROES[a].name + ' gegen 2.1.0', 'tuE', a, 'coach210', []); });
   if (planName === 'sel23') {
     [['varA', 'coach210'], ['varB', 'coach210'], ['varC', 'coach210'], ['varS', 'coach210'], ['varC2', 'coach210'], ['varC', 'varB'], ['varC', 'varA'], ['varB', 'varA'], ['varS', 'varB'], ['varC2', 'varB'], ['varC3', 'coach210'], ['varC3', 'varB'], ['varC5', 'coach210'], ['varC5', 'varB'], ['varC5', 'varC'], ['varCz', 'coach210'], ['varCz', 'varB'], ['varCz', 'varA'], ['varCz1', 'coach210'], ['varCz1', 'varB'], ['varCz1', 'varA'], ['varC7', 'coach210'], ['varC7', 'varB7'], ['varC7', 'varCz'], ['varB7', 'varB']].forEach(([a, b]) => {
